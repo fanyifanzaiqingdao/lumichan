@@ -53,13 +53,13 @@ try {
         support_query("UPDATE support_conversations SET state='ai',assignee='',updated_at=UTC_TIMESTAMP() WHERE id=?",[$id]);
         support_message($id,'system',support_content_language($row['language'])==='zh'?'会话已返回自动咨询模式。':'This conversation has returned to automated support.');
     } elseif ($action==='notify') {
-        support_query("UPDATE support_conversations SET notification_status='pending',notification_attempts=0,notification_due=UTC_TIMESTAMP() WHERE id=?",[$id]);
+        support_notification_queue($id,'manual');
     } elseif ($action==='delete') {
         if(!$staff['admin']) api_json(403,['ok'=>false,'error'=>'仅管理员可删除']);
         support_query('DELETE FROM support_conversations WHERE id=?',[$id]); db()->commit(); api_json(200,['ok'=>true]);
     } else throw new InvalidArgumentException('Invalid action');
     support_audit($id,$staff['email'],$action); db()->commit();
-    if ($action==='notify') support_notify($id);
+    if ($action==='notify') support_notify_after_response($id);
     api_json(200,['ok'=>true,'conversation'=>support_snapshot(support_conversation($id),true)]);
 } catch (InvalidArgumentException $e) { if(db()->inTransaction()) db()->rollBack(); api_json(400,['ok'=>false,'error'=>$e->getMessage()]); }
 catch (Throwable $e) { if(db()->inTransaction()) db()->rollBack(); api_json(503,['ok'=>false,'error'=>'客服数据库未就绪，请导入 support-schema.sql 并检查配置']); }

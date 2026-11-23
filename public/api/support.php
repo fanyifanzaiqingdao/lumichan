@@ -30,7 +30,7 @@ try {
     }
     if ($action==='handoff') {
         if ($row['state']==='closed') throw new InvalidArgumentException('This conversation is closed');
-        support_handoff($id); db()->commit(); support_notify($id);
+        support_handoff($id); db()->commit(); support_notify_after_response($id);
         api_json(200,['ok'=>true,'conversation'=>support_snapshot(support_conversation($id))]);
     }
     if ($action!=='message' || $row['state']==='closed') throw new InvalidArgumentException('Conversation is closed or action is invalid');
@@ -40,7 +40,10 @@ try {
         db()->commit(); api_json(200,['ok'=>true,'conversation'=>support_snapshot($row)]);
     }
     if ((int)support_query('SELECT COUNT(*) FROM support_messages WHERE conversation_id=?',[$id])->fetchColumn()>=400) throw new InvalidArgumentException('Conversation limit reached. Please email the team.');
-    support_message($id,'visitor',$text,'',$request); db()->commit();
+    support_message($id,'visitor',$text,'',$request);
+    $first=(int)support_query("SELECT COUNT(*) FROM support_messages WHERE conversation_id=? AND role='visitor'",[$id])->fetchColumn()===1;
+    support_notification_queue($id,$first?'first':'messages');
+    db()->commit();
     $replyInfo=['mode'=>'knowledge_base','source'=>'none','reason'=>$row['state']==='waiting'?'waiting_for_staff':'human_active','ai'=>['called'=>false,'status'=>'not_called'],'matched_ids'=>[]];
     if ($row['state']==='ai') {
         $entries=array_filter(support_knowledge(),static fn($e)=>$e['published']);
@@ -74,10 +77,7 @@ try {
         else { $replyInfo['source']='none'; $replyInfo['reason']='state_changed'; }
         db()->commit();
     }
-    if (in_array($row['state'],['waiting','human'],true)) {
-        support_query("UPDATE support_conversations SET notification_status='pending',notification_attempts=0,notification_due=UTC_TIMESTAMP() WHERE id=? AND notification_status='sent' AND notification_due<=UTC_TIMESTAMP()",[$id]);
-    }
-    support_notify($id);
+    support_notify_after_response($id);
     api_json(200,['ok'=>true,'reply_info'=>$replyInfo,'conversation'=>support_snapshot(support_conversation($id))]);
 } catch (InvalidArgumentException $e) {
     if (db()->inTransaction()) db()->rollBack();

@@ -66,3 +66,25 @@
 本地自动测试使用独立临时数据库，禁止连接生产库。运行 `php tests/support-unit.php`、`node tests/support-integration.mjs`（需要本地测试服务，脚本内有环境变量说明）、`npm run build:dev`。
 
 上线后仍须用真实配置验证：企业邮箱验证码送达、DeepSeek 返回、企业微信通知与链接、计划任务删除、HTTPS 下访客到人工双向回复。后台「已配置」只代表填写配置，不代表服务已连通。
+
+
+## 2026-11-23：首条消息、人工及后续合并通知
+
+导入 `api/support-notifications-schema.sql`（只新增队列表）。队列以 `support_public_url` 的 SHA256 作为站点键；共享 MySQL 时，测试和正式站的 public URL 必须分别配置。不会回放历史会话。
+
+- 打开聊天窗口或创建空会话不通知；首条客户消息通知一次。
+- 明确转人工立即排队提醒；若首条消息本身要求人工，合并为一条人工提醒。
+- 后续消息按上次成功通知后的 5 分钟合并，AI、待接待、人工模式均适用。
+- PHP-FPM 下先返回访客响应再尝试通知；每次请求最多等待外部接口 5 秒。
+- 计划任务每分钟处理到期队列，因此合并通知通常在 5–6 分钟内送出。失败最多重试 5 次，间隔 5 分钟；客服会话详情可手动重试。
+- 使用租约防止并发 worker 重复发送，发送期间到达的消息不会被确认掉。外部接口超时但实际已收件时，重试仍可能重复，无法保证第三方传输严格 exactly-once。
+- 仅通知会话编号、站点、事件数量和需登录的后台链接，不传聊天正文或邮箱；群内回复不回传网站。
+- `support-maintenance.php` 只做原有到期清理；通知任务独立运行，不会触发清理历史数据。
+
+宝塔 Shell 计划任务（每分钟，实际 PHP 路径以服务器为准）：
+
+```sh
+/www/server/php/82/bin/php /www/wwwroot/test.lumichan.com.cn/api/support-notifications.php
+```
+
+本地队列测试：`php tests/support-notifications.php`，仅连接 127.0.0.1:33079 的 lumichan_notification_test；HTTP 发送由测试替身处理，不发送企业微信消息。

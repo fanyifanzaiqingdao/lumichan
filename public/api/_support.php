@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
 require_once __DIR__ . '/_homepage.php';
+require_once __DIR__ . '/_support_notifications.php';
 
 const SUPPORT_CONSENT = 'support-2026-10-22';
 const SUPPORT_EMAIL = 'jin.lu@lumichan.com.cn';
@@ -113,12 +114,13 @@ function support_snapshot(array $row, bool $staff=false): array {
     if (!$staff) foreach ($messages as &$m) $m['author'] = $m['role'] === 'agent' ? 'Lumichan team' : '';
     $result = ['id'=>$row['id'],'language'=>$row['language'],'state'=>$row['state'],'email'=>$row['email'],'expires_at'=>$row['expires_at'],'messages'=>$messages];
     $result['automation']=['mode'=>'knowledge_base','ai_consent'=>(bool)$row['ai_consent'],'can_call_ai'=>$row['state']==='ai' && (bool)$row['ai_consent'],'office_open'=>support_hours()];
-    if ($staff) $result += ['assignee'=>$row['assignee'],'created_at'=>$row['created_at'],'notification_status'=>$row['notification_status'],
+    if ($staff) $result += ['assignee'=>$row['assignee'],'created_at'=>$row['created_at'],'notification_status'=>support_notification_status($row['id'],$row['notification_status']),
         'audit'=>support_query('SELECT actor,action,created_at FROM support_audit WHERE conversation_id=? ORDER BY id DESC LIMIT 60',[$row['id']])->fetchAll()];
     return $result;
 }
 function support_handoff(string $id): void {
-    support_query("UPDATE support_conversations SET state='waiting', notification_status='pending', notification_attempts=0, notification_due=UTC_TIMESTAMP(),updated_at=UTC_TIMESTAMP() WHERE id=? AND state='ai'",[$id]);
+    $changed=support_query("UPDATE support_conversations SET state='waiting',updated_at=UTC_TIMESTAMP() WHERE id=? AND state='ai'",[$id])->rowCount();
+    if ($changed) support_notification_queue($id,'handoff');
 }
 function support_http(string $url, array $payload, array $headers=[], ?array &$diagnostic=null): ?array {
     if (!function_exists('curl_init')) { $diagnostic=['status'=>'unavailable']; return null; }
@@ -128,16 +130,6 @@ function support_http(string $url, array $payload, array $headers=[], ?array &$d
     $diagnostic = ["http_status"=>$status,"duration_ms"=>(int)round(curl_getinfo($ch,CURLINFO_TOTAL_TIME)*1000),"status"=>curl_errno($ch)===28?"timeout":(curl_errno($ch)?"network_error":($status>=200 && $status<300?"success":"upstream_error"))]; curl_close($ch);
     $decoded = is_string($raw) && $status>=200 && $status<300 ? json_decode($raw,true) : null;
     return is_array($decoded) ? $decoded : null;
-}
-function support_notify(string $id): void {
-    $c = api_config(); $hook = $c['support_wecom_webhook'] ?? ''; $base = rtrim($c['support_public_url'] ?? '', '/');
-    $claimed = support_query("UPDATE support_conversations SET notification_status='sending',notification_attempts=notification_attempts+1,notification_due=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 5 MINUTE) WHERE id=? AND expires_at>UTC_TIMESTAMP() AND state IN ('waiting','human') AND notification_status IN ('pending','failed','sending') AND notification_due<=UTC_TIMESTAMP() AND notification_attempts<5",[$id])->rowCount();
-    if (!$claimed) return;
-    if (!preg_match('~^https://qyapi\.weixin\.qq\.com/cgi-bin/webhook/send\?key=[a-zA-Z0-9_-]+$~',$hook) || !filter_var($base,FILTER_VALIDATE_URL) || !str_starts_with($base,'https://')) {
-        support_query("UPDATE support_conversations SET notification_status='unconfigured' WHERE id=?",[$id]); return;
-    }
-    $result = support_http($hook,['msgtype'=>'markdown','markdown'=>['content'=>"待处理网站咨询：" . substr($id,0,8) . "\n[查看并回复](".$base.'/support?conversation='.$id.")\n请登录客服工作台查看。"]]);
-    support_query('UPDATE support_conversations SET notification_status=? WHERE id=?',[($result['errcode'] ?? -1)===0?'sent':'failed',$id]);
 }
 function support_redact(string $text): string {
     $text = preg_replace('/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i','[email removed]',$text);
