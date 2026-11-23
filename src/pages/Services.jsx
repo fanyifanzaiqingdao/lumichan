@@ -1,3 +1,4 @@
+import SoftImage from '../components/SoftImage.jsx'
 import { publicContent } from '../lib/publicContent.js'
 import { t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
@@ -19,7 +20,7 @@ function ServiceImage({ image, className = '', eager = false }) {
   const media = visibleServiceMedia(image)
   if (!media) return <div className={'sp-image-empty ' + className} aria-hidden="true"><Compass /></div>
   return <div className={'sp-image ' + className}>
-    <img src={media.src} alt={t(media.alt)} style={{ objectPosition: media.focalPoint }} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
+    <SoftImage src={media.src} alt={t(media.alt)} style={{ objectPosition: media.focalPoint }} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
     {media.aiGenerated && <span className="sp-image-label">{t("AI illustration")}</span>}
   </div>
 }

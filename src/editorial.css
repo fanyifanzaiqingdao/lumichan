@@ -1,5 +1,5 @@
 /* Lumichan 4.0 public presentation. Scoped to .page: admin/support retain their themes. */
-@font-face{font-family:Newsreader;src:url('/fonts/newsreader/Newsreader.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Newsreader;src:url('/fonts/newsreader/Newsreader.woff2') format('woff2');font-display:swap}
 .page,.page.theme-dark{--font-serif:Newsreader,Georgia,serif;--font-sans:'DM Sans',system-ui,sans-serif;--v4-paper:#f2efe8;--v4-cream:#fffdf8;--v4-ink:#20372e;--v4-forest:#173d32;--v4-clay:#a85138;--v4-muted:#59685e;--v4-line:#d9d7cd;background:var(--v4-paper);color:var(--v4-ink);font-family:var(--font-sans);line-height:1.6;position:relative;padding-top:1px}
 .page .page-main :is(h1,h2,h3,h4){font-family:var(--font-serif);font-weight:400;letter-spacing:-.035em;text-wrap:pretty;color:inherit}
 .page .page-main [id]{scroll-margin-top:130px}

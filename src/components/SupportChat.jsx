@@ -32,9 +32,9 @@ function readSession() {
   return null
 }
 
-export default function SupportChat() {
+export default function SupportChat({ initiallyOpen = false }) {
   const { pathname } = useLocation()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(initiallyOpen)
   const [session, setSession] = useState(readSession)
   const [settings, setSettings] = useState(null)
   const [chat, setChat] = useState(null)

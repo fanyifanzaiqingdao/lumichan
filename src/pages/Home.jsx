@@ -106,7 +106,7 @@ export default function Home() {
     <div className="home home--reference home--v22">
       <section className="home-hero"><img className="v4-slogan v4-slogan--hero" src="/images/lumichan-v4/brand-slogan.webp" alt="More than just seeing" />
         <div className="home-hero__media" aria-hidden="true">
-          <picture>{hero.mobileImage && <source media="(max-width: 767px)" srcSet={hero.mobileImage} />}<SoftImage src={hero.image || defaultHomepage.hero.image} style={{ objectPosition: hero.imageFocalPoint || "50% 50%" }} alt={t("")} loading="eager" fetchPriority="high" width={1920} height={1080} /></picture>
+          <SoftImage mobileSrc={hero.mobileImage} src={hero.image || defaultHomepage.hero.image} style={{ objectPosition: hero.imageFocalPoint || "50% 50%" }} alt={t("")} loading="eager" fetchPriority="high" width={1920} height={1080} />
         </div>
         <div className="section home-hero__content">
           <p className="eyebrow">{t(hero.eyebrow)}</p>
