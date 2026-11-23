@@ -208,7 +208,7 @@
       "number": "03",
       "title": "Signature Private Journey",
       "summary": "A personal itinerary, private arrangements and cultural experiences shaped around what matters to you.",
-      "image": "/images/home-v22/ai_signature_welcome_concept.webp",
+      "image": "/images/lumichan-v4/signature-arrival-ai.webp",
       "imageAlt": "AI illustration of travelers welcomed beside a private vehicle",
       "price": "From USD 699",
       "booking": "One free date change with 14+ days’ notice.",
@@ -351,8 +351,8 @@
         "Food",
         "Local Life"
       ],
-      "image": "/images/experiences/chengdu-teahouse-card.jpg",
-      "imageAlt": "Guests at a Chengdu tea house",
+      "image": "/images/journeys-v7/gateway-hero-hero.webp",
+      "imageAlt": "Illustrative city and local culture scene",
       "price": null,
       "groupBasis": null,
       "showHomepagePrice": false
@@ -369,8 +369,8 @@
         "Road Trip",
         "Tibetan Culture"
       ],
-      "image": "/images/journeys/western-sichuan-card.jpg",
-      "imageAlt": "Mountain valley in Western Sichuan",
+      "image": "/images/journeys-v7/road-hero-illustrative-hero.webp",
+      "imageAlt": "Illustrative mountain road in Western Sichuan",
       "price": null,
       "groupBasis": null,
       "showHomepagePrice": false
@@ -387,8 +387,8 @@
         "Cultural Exploration",
         "Deep Connection"
       ],
-      "image": "/culture/tibetan-monastery.jpg",
-      "imageAlt": "Monastery in a mountain landscape",
+      "image": "/images/journeys-v7/culture-hero-hero.webp",
+      "imageAlt": "Illustrative heritage architecture",
       "price": null,
       "groupBasis": null,
       "showHomepagePrice": false

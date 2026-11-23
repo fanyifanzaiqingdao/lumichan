@@ -17,7 +17,7 @@ export function setLanguage(value) {
 const catalogs = { en }
 const loading = new Map()
 const loaders = {
-  zh: () => import('./zh.json', { with: { type: 'json' } }),
+  zh: () => import('./zh.json'),
   ja: () => import('./ja.json'), es: () => import('./es.json'), 'zh-TW': () => import('./zh-TW.json'),
   ko: () => import('./ko.json'), fr: () => import('./fr.json'), de: () => import('./de.json'), it: () => import('./it.json'),
 }

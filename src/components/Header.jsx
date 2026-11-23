@@ -1,7 +1,7 @@
 import { t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from '../i18n/router.jsx'
-import SoftImage from './SoftImage.jsx'
+import BrandLogo from './BrandLogo.jsx'
 import { track } from '../lib/analytics.js'
 import './Header.css'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
@@ -58,8 +58,7 @@ export default function Header({ transparent = false, dark = false }) {
     >
       <div className="site-header__inner section">
         <Link to="/traveler" className="brand" onClick={() => setOpen(false)}>
-          <SoftImage src="/lumichan-logo.png" alt={t("")} className="brand__mark" loading="eager" width={40} height={40} />
-          <span className="brand__name text-gold">{t("Lumichan")}</span>
+          <BrandLogo />
         </Link>
 
         <nav ref={menuRef} id="primary-navigation" className={`nav ${open ? 'is-open' : ''}`} aria-label={t("Main navigation")}>

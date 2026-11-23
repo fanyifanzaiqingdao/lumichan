@@ -3,7 +3,7 @@ import { t } from '../i18n/runtime.js'
 import { useEffect, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
 import { SITE } from '../config/site.js'
-import SoftImage from './SoftImage.jsx'
+import BrandLogo from './BrandLogo.jsx'
 import './Footer.css'
 
 /** Lucide-style icons — same as lumichan.com/traveler footer */
@@ -51,8 +51,7 @@ export default function Footer({ dark = false }) {
       <div className="section site-footer__grid">
         <div>
           <div className="brand footer-brand">
-            <SoftImage src="/lumichan-logo.png" alt={t("")} className="brand__mark" loading="lazy" width={40} height={40} />
-            <span className="brand__name text-gold">{t("Lumichan")}</span>
+            <BrandLogo />
           </div>
           <p className="footer-contact"><a href={`mailto:${contact.email || SITE.contactEmail}`}>{contact.email || SITE.contactEmail}</a></p>
         </div>

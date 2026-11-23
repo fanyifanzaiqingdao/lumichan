@@ -7,8 +7,6 @@ import SoftImage from '../components/SoftImage.jsx'
 import defaultHomepage from '../data/homepage.js'
 import { track } from '../lib/analytics.js'
 import BookingPolicy from '../components/BookingPolicy.jsx'
-import JourneyGallery from '../components/JourneyGallery.jsx'
-import JourneyStories from '../components/JourneyStories.jsx'
 import servicesPageSeed, { safeServiceLink } from '../lib/servicesPage.js'
 import { ChevronDown } from 'lucide-react'
 import { journeyPriceBadge, normalizeHomepage, publishedReviews, serviceImage } from '../lib/homepageContent.js'
@@ -98,7 +96,7 @@ export default function Home() {
   const hero = { ...defaultHomepage.hero, ...content.hero }
   const copy = Object.fromEntries(Object.entries(defaultHomepage.copy).map(([key, value]) => [key, { ...value, ...content.copy?.[key] }]))
   const services = safeList(content.services, defaultHomepage.services)
-  const journeys = safeList(content.journeys, defaultHomepage.journeys)
+  const journeys = [...safeList(content.journeys, defaultHomepage.journeys)].sort((a,b) => Number(b.slug.includes('western-sichuan')) - Number(a.slug.includes('western-sichuan')))
   const whyItems = safeList(content.whyItems, defaultHomepage.whyItems)
   const steps = safeList(content.process?.steps, defaultHomepage.process.steps).slice().sort((a, b) => a.order - b.order)
   const faqs = safeList(content.faqs, defaultHomepage.faqs)
@@ -106,7 +104,7 @@ export default function Home() {
 
   return (
     <div className="home home--reference home--v22">
-      <section className="home-hero">
+      <section className="home-hero"><img className="v4-slogan v4-slogan--hero" src="/images/lumichan-v4/brand-slogan.webp" alt="More than just seeing" />
         <div className="home-hero__media" aria-hidden="true">
           <picture>{hero.mobileImage && <source media="(max-width: 767px)" srcSet={hero.mobileImage} />}<SoftImage src={hero.image || defaultHomepage.hero.image} style={{ objectPosition: hero.imageFocalPoint || "50% 50%" }} alt={t("")} loading="eager" fetchPriority="high" width={1920} height={1080} /></picture>
         </div>
@@ -136,6 +134,7 @@ export default function Home() {
               <article className="journey-card" key={journey.slug}>
                 <div className="journey-card__media">
                   <SoftImage src={journey.image} alt={t(journey.imageAlt || journey.title)} loading="lazy" width={640} height={480} />
+                  {['/images/journeys-v7/gateway-hero-hero.webp','/images/journeys-v7/road-hero-illustrative-hero.webp','/images/journeys-v7/culture-hero-hero.webp'].includes(journey.image) && <small className="journey-card__illustration">{t("AI ILLUSTRATION")}</small>}
                   {journey.showHomepagePrice === true && journeyPriceBadge(journey) && <span>{t(journeyPriceBadge(journey))}</span>}
                 </div>
                 <div className="journey-card__body">
@@ -150,7 +149,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="section-cta"><Link to="/traveler/contact" className="btn btn-forest">{t("Plan my journey ")}<span aria-hidden="true">→</span></Link></div>
+          <div className="section-cta"><Link to="/journeys" className="text-gold-link">{t("Explore all journeys ")}<span aria-hidden="true">→</span></Link></div>
         </div>
       </section>
 
@@ -162,18 +161,19 @@ export default function Home() {
           <p>{t(copy.services.intro)}</p>
         </div>
         <div className="service-feature-list">
-          {[...services].sort((a, b) => ["road-trip", "planning", "signature", "education"].indexOf(a.id) - ["road-trip", "planning", "signature", "education"].indexOf(b.id)).map((service, index) => {
+          {[...services].sort((a, b) => ["planning", "road-trip", "signature", "education"].indexOf(a.id) - ["planning", "road-trip", "signature", "education"].indexOf(b.id)).map((service, index) => {
             const image = serviceMediaReady ? serviceImage(service) : null
             const imageAlt = service.imageAlt || service.title
             const detail = serviceDetails.find((item) => item.id === service.id)
             const href = safeServiceLink(service.detailPageUrl || service.href)
+            const featured = ['road-trip','signature'].includes(service.id)
             const linkedTitle = service.id !== 'education' && service.titleLinkEnabled !== false
             const linkedImage = service.id !== 'education' && service.imageLinkEnabled !== false
             const Visual = linkedImage ? Link : 'div'
             return (
             <article className={`service-feature service-feature--${service.id}${serviceMediaReady && !image ? ' service-feature--text-only' : ''}`} key={service.id}>
               <div className="service-feature__copy">
-                <h3 className="font-serif">{linkedTitle ? <Link to={href}>{t(service.title)}</Link> : t(service.title)}</h3>
+                {(!featured || !image) && <h3 className="font-serif">{linkedTitle ? <Link to={href}>{t(service.title)}</Link> : t(service.title)}</h3>}
                 <p>{t(service.summary)}</p>
                 <ul className="service-feature__highlights">{safeList(service.includedHighlights, []).map((item) => <li key={item}>{t(item)}</li>)}</ul>
                 <div className="service-feature__price"><strong>{t(service.price)}</strong><span>{t(service.unit)}</span></div>
@@ -190,6 +190,7 @@ export default function Home() {
               </div>
               {(!serviceMediaReady || image) && <Visual to={linkedImage ? href : undefined} aria-label={t(linkedImage ? `View ${service.title}` : undefined)} className="service-feature__visual">
                 {image && <SoftImage src={image} alt={t(imageAlt)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={800} height={900} />}
+                {featured && <div className="service-feature__photo-title"><h3>{t(service.title)}</h3></div>}
                 <span className="service-feature__number" aria-hidden="true">{t(service.number || String(index + 1).padStart(2, '0'))}</span>
                 {service.media?.aiGenerated && <span className="ai-image-label">{t("AI-generated illustration")}</span>}
 
@@ -205,10 +206,10 @@ export default function Home() {
       </section>
 
       <section className="home-why section section-pad" id="why">
-        <div className="home-why__media"><JourneyGallery images={content.whyGallery || defaultHomepage.whyGallery} /></div>
+        <img className="v4-slogan v4-slogan--why" src="/images/lumichan-v4/brand-slogan.webp" alt="More than just seeing" loading="lazy" />
         <div className="home-why__copy">
           <p className="eyebrow">{t(copy.why.eyebrow)}</p>
-          <h2 className="font-serif"><HeadingText text={copy.why.title} accent="Travel Plan" /></h2>
+          <h2 className="font-serif"><HeadingText text={copy.why.title} accent="Room to Explore." /></h2>
           <p>{t(copy.why.intro)}</p>
           <div className="home-why__items">
             {whyItems.slice(0, 4).map(([title, body]) => <article key={title}><h3>{t(title)}</h3><p>{t(body)}</p></article>)}
@@ -227,7 +228,7 @@ export default function Home() {
           <ol className="home-timeline">
             {steps.map(({ number, title, body, reassurance }) => <li key={number}><span className="home-timeline__number">{t(number)}</span><div><h3>{t(title)}</h3><p>{t(body)}</p><small>{t(reassurance)}</small></div></li>)}
           </ol>
-          <JourneyStories stories={content.storySequences || defaultHomepage.storySequences} copy={copy.stories} />
+
         </div>
       </section>
 

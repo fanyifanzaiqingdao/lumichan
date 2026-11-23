@@ -25,6 +25,7 @@ export default function Layout() {
     return () => window.clearTimeout(timer)
   }, [pathname, hash, search, key])
   const isHome = pathname === '/' || pathname === '/traveler' || pathname === '/traveler/'
+  const hasHero = isHome || /\/(?:services|journeys|about)(?:\/|$)/.test(pathname)
   const dark =
     isHome ||
     pathname.includes('ai-planner') ||
@@ -41,7 +42,7 @@ export default function Layout() {
     pathname.includes('/terms')
 
   return (
-    <div className={`page ${dark ? 'theme-dark' : ''} ${isHome ? 'page--homepage' : ''}`}>
+    <div className={`page ${dark ? 'theme-dark' : ''} ${isHome ? 'page--homepage' : ''} ${hasHero ? 'page--hero' : ''}`}>
       <Header transparent={isHome} dark={dark} />
       <main className="page-main">
         <Outlet />

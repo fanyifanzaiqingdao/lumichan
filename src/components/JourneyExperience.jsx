@@ -3,7 +3,7 @@ import { Pause, Play } from 'lucide-react'
 import { t } from '../i18n/runtime.js'
 import JourneyMedia from './JourneyMedia.jsx'
 export default function JourneyExperience({item,index}) {
-  const slides = item.slides?.length === 4 ? item.slides : [item.image]
+  const slides = item.slides?.length === 4 ? [item.image, ...item.slides.filter(media => media.src !== item.image.src)] : [item.image]
   const [active,setActive] = useState(0), [paused,setPaused] = useState(false), [hover,setHover] = useState(false), [focus,setFocus] = useState(false), [hidden,setHidden] = useState(document.hidden), [reduced,setReduced] = useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(media.matches), visibility=()=>setHidden(document.hidden);media.addEventListener('change',change);document.addEventListener('visibilitychange',visibility);return()=>{media.removeEventListener('change',change);document.removeEventListener('visibilitychange',visibility)}},[])
   useEffect(()=>{if(slides.length<2||paused||hover||focus||hidden||reduced)return;const timer=setInterval(()=>setActive(value=>(value+1)%slides.length),4200);return()=>clearInterval(timer)},[slides.length,paused,hover,focus,hidden,reduced])

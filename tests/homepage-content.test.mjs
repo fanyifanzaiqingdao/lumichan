@@ -9,9 +9,9 @@ import { approvedPolicy, journeyPriceBadge, normalizeHomepage, publishedReviews,
 
 const seed = JSON.parse(await readFile(new URL('../public/api/data/homepage.json', import.meta.url), 'utf8'))
 
-test('all legal copy, including escaped metadata, uses the approved company and address', async () => {
+test('contact address follows V4 while legal registration wording remains unchanged', async () => {
   const address = 'No. 140, Annex of Tianfu Avenue, Chengdu High-tech Zone, Chengdu, Sichuan, China'
-  assert.ok((await readFile(new URL('../src/config/site.js', import.meta.url), 'utf8')).includes(address))
+  assert.ok((await readFile(new URL('../src/config/site.js', import.meta.url), 'utf8')).includes('No. 140, Annex to No. 198 Shijicheng Road, Chengdu High-tech Zone, Chengdu, Sichuan, China'))
   for (const content of [bookingTerms, privacyPolicy, termsOfUse]) {
     const text = JSON.stringify(content)
     assert.doesNotMatch(text, /成都麓米禅分公司|Shijicheng Road/)

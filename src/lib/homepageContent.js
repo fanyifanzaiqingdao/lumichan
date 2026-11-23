@@ -60,6 +60,14 @@ export function normalizeHomepage(saved = {}) {
     if ((saved.process?.steps || []).some((step) => ['Inquiry', 'Booking', 'Before you travel'].includes(step.title))) homepage.process.steps = defaults.process.steps
     homepage.homepageLayoutRevision = defaults.homepageLayoutRevision
   }
+  // Upgrade only bundled legacy illustrations; leave uploaded/custom images intact.
+  const legacyJourneyImages = ['/images/experiences/chengdu-teahouse-card.jpg', '/images/journeys/western-sichuan-card.jpg', '/culture/tibetan-monastery.jpg']
+  homepage.journeys = (homepage.journeys || defaults.journeys).map(journey => {
+    const seed = defaults.journeys.find(item => item.slug === journey.slug)
+    return seed && legacyJourneyImages.includes(journey.image) ? {...journey, image: seed.image, imageAlt: seed.imageAlt} : journey
+  })
+  homepage.services = homepage.services.map(service => service.id === 'signature' && service.image === '/images/home-v22/ai_signature_welcome_concept.webp' && service.media?.authorized !== true
+    ? {...service, image: '/images/lumichan-v4/signature-arrival-ai.webp'} : service)
   homepage.footer = { ...defaults.footer, ...saved.footer }
   homepage.legalIdentity = { ...defaults.legalIdentity, ...saved.legalIdentity }
   homepage.storySequences ??= defaults.storySequences

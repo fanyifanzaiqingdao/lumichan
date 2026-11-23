@@ -11,10 +11,20 @@ export function verifiedServiceReview(review) {
   return review?.status === 'published' && review.verified === true && review.aiSample !== true && !!review.source?.trim() && !!review.permission?.trim() && !!review.text?.trim() && (!review.image?.src || review.image.authorized === true && review.image.aiGenerated !== true && !!review.image.licenseRecord?.trim())
 }
 export function normalizeServicesPage(saved = {}) {
+  const legacyGallery = ['/images/services/road-trip.webp','/images/services/interior.webp','/images/services/driver.webp','/images/services/signature.webp','/images/services/planning.webp']
+  const replaceLegacyGallery = saved.visualRevision !== '4.0' && Array.isArray(saved.gallery) && saved.gallery.length === legacyGallery.length && saved.gallery.every((image,index) => image.src === legacyGallery[index] && image.authorized !== true && image.published !== false)
+
   return { ...seed, ...saved,
     modules: seed.modules.map((module) => ({ ...module, ...saved.modules?.find((item) => item.id === module.id) })).sort((a, b) => a.order - b.order),
-    services: seed.services.map((service) => ({ ...service, ...saved.services?.find((item) => item.id === service.id) })).sort((a, b) => a.order - b.order),
-    gallery: Array.isArray(saved.gallery) ? saved.gallery : seed.gallery,
+    services: seed.services.map((service) => {
+      const current = saved.services?.find(item => item.id === service.id)
+      const merged = {...service, ...current}
+      const legacy = {planning:'/images/services/planning.webp', 'road-trip':'/images/services/road-trip.webp', signature:'/images/services/signature.webp'}
+      if (saved.visualRevision !== '4.0' && current?.image && current.image.src === legacy[service.id] && current.image.authorized !== true && current.image.aiGenerated === true) merged.image = {...service.image, published:current.image.published, focalPoint:current.image.focalPoint}
+      return merged
+    }).sort((a, b) => a.order - b.order),
+    gallery: replaceLegacyGallery ? seed.gallery : Array.isArray(saved.gallery) ? saved.gallery : seed.gallery,
+    visualRevision: '4.0',
     reviews: (saved.reviews || []).filter(verifiedServiceReview),
   }
 }

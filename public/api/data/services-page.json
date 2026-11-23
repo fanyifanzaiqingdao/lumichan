@@ -191,7 +191,7 @@
       ],
       "bestFor": "Independent travelers who want freedom with a trusted local contact.",
       "image": {
-        "src": "/images/services/planning.webp",
+        "src": "/images/home-v22/ai_teahouse_planning.webp",
         "alt": "AI illustration: Journey Planning & Local Support",
         "focalPoint": "50% 50%",
         "aiGenerated": true,
@@ -200,7 +200,16 @@
         "published": true
       },
       "ctaLabel": "Plan My Trip",
-      "ctaUrl": "/traveler/contact?service=planning"
+      "ctaUrl": "/traveler/contact?service=planning",
+      "detailImage": {
+        "src": "/images/services/planning.webp",
+        "alt": "AI illustration: Journey Planning & Local Support",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      }
     },
     {
       "id": "road-trip",
@@ -226,7 +235,7 @@
       ],
       "bestFor": "Travelers who want private transport and a flexible pace, especially on routes where local driving support helps.",
       "image": {
-        "src": "/images/services/road-trip.webp",
+        "src": "/images/home-v22/ai_private_road_trip_offroad_v2.webp",
         "alt": "AI illustration: Private Road Trip",
         "focalPoint": "50% 50%",
         "aiGenerated": true,
@@ -235,7 +244,16 @@
         "published": true
       },
       "ctaLabel": "Plan My Trip",
-      "ctaUrl": "/traveler/contact?service=road-trip"
+      "ctaUrl": "/traveler/contact?service=road-trip",
+      "detailImage": {
+        "src": "/images/services/interior.webp",
+        "alt": "AI illustration of a private vehicle interior",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      }
     },
     {
       "id": "signature",
@@ -260,7 +278,7 @@
       ],
       "bestFor": "Travelers seeking privacy, flexibility and carefully coordinated cultural experiences.",
       "image": {
-        "src": "/images/services/signature.webp",
+        "src": "/images/lumichan-v4/signature-arrival-ai.webp",
         "alt": "AI illustration: Signature Private Journey",
         "focalPoint": "50% 50%",
         "aiGenerated": true,
@@ -269,7 +287,16 @@
         "published": true
       },
       "ctaLabel": "Plan My Trip",
-      "ctaUrl": "/traveler/contact?service=signature"
+      "ctaUrl": "/traveler/contact?service=signature",
+      "detailImage": {
+        "src": "/images/services/signature.webp",
+        "alt": "AI illustration: Signature Private Journey",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      }
     },
     {
       "id": "education",
@@ -299,13 +326,22 @@
         "published": true
       },
       "ctaLabel": "Plan My Journey",
-      "ctaUrl": "/traveler/contact?service=education"
+      "ctaUrl": "/traveler/contact?service=education",
+      "detailImage": {
+        "src": "/images/journeys-v7/culture-hero-hero.webp",
+        "alt": "AI illustration of a cultural heritage visit",
+        "focalPoint": "50% 60%",
+        "aiGenerated": true,
+        "licenseRecord": "Generated for Lumichan on 2026-10-23; docs/HOMEPAGE-REVISION-2.md",
+        "authorized": false,
+        "published": true
+      }
     }
   ],
   "gallery": [
     {
       "src": "/images/services/road-trip.webp",
-      "alt": "AI concept of an SUV exterior on a mountain road",
+      "alt": "AI illustration: Private vehicle in mountain scenery",
       "focalPoint": "50% 50%",
       "aiGenerated": true,
       "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
@@ -314,7 +350,7 @@
     },
     {
       "src": "/images/services/interior.webp",
-      "alt": "AI concept of a premium SUV interior",
+      "alt": "AI illustration: Private vehicle interior",
       "focalPoint": "50% 50%",
       "aiGenerated": true,
       "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
@@ -323,7 +359,7 @@
     },
     {
       "src": "/images/services/driver.webp",
-      "alt": "AI concept of a driver and SUV in Western Sichuan",
+      "alt": "AI illustration: Driver and private vehicle",
       "focalPoint": "50% 50%",
       "aiGenerated": true,
       "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
@@ -331,8 +367,8 @@
       "published": true
     },
     {
-      "src": "/images/services/signature.webp",
-      "alt": "AI concept of a private journey welcome",
+      "src": "/images/home-v22/why-vehicle.webp",
+      "alt": "AI illustration: Vehicle for a private journey",
       "focalPoint": "50% 50%",
       "aiGenerated": true,
       "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
@@ -340,8 +376,17 @@
       "published": true
     },
     {
-      "src": "/images/services/planning.webp",
-      "alt": "AI concept of a traveler exploring with a map",
+      "src": "/images/lumichan-v4/signature-arrival-ai.webp",
+      "alt": "AI illustration: Travelers welcomed by a driver and guide",
+      "focalPoint": "50% 50%",
+      "aiGenerated": true,
+      "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+      "authorized": false,
+      "published": true
+    },
+    {
+      "src": "/images/home-v22/ai_private_road_trip_offroad_v2.webp",
+      "alt": "AI illustration: Private vehicle on a mountain road",
       "focalPoint": "50% 50%",
       "aiGenerated": true,
       "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
@@ -349,5 +394,6 @@
       "published": true
     }
   ],
-  "reviews": []
+  "reviews": [],
+  "visualRevision": "4.0"
 }

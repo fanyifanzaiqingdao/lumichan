@@ -23,7 +23,7 @@ export default function About() {
             <p className="eyebrow">{t(ABOUT_INTRO.eyebrow)}</p>
             <h1 className="font-serif">{t(ABOUT_INTRO.title)}</h1>
             <div className="about-prose">
-              {ABOUT_INTRO.paragraphs.map((p) => (
+              {ABOUT_INTRO.paragraphs.slice(0, 2).map((p) => (
                 <p key={p.slice(0, 32)}>{t(p)}</p>
               ))}
             </div>
@@ -39,13 +39,17 @@ export default function About() {
         </div>
       </section>
 
+      <section className="about-approach section">
+        <div><p className="eyebrow">{t("Our Approach")}</p><h2>{t("Experience more deeply.")}</h2><div className="about-prose">{ABOUT_INTRO.paragraphs.slice(2).map(p => <p key={p}>{t(p)}</p>)}</div></div>
+        <blockquote>“{t(ABOUT_VISION.paragraphs.at(-1))}”</blockquote>
+      </section>
       <section className="about-vision section-block">
         <div className="section about-vision__inner">
           <div className="about-split__copy">
             <p className="eyebrow">{t(ABOUT_VISION.eyebrow)}</p>
             <h2 className="font-serif">{t(ABOUT_VISION.title)}</h2>
             <div className="about-prose">
-              {ABOUT_VISION.paragraphs.map((p) => (
+              {ABOUT_VISION.paragraphs.slice(0, -1).map((p) => (
                 <p key={p.slice(0, 32)}>{t(p)}</p>
               ))}
             </div>

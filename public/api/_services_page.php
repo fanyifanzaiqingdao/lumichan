@@ -4,11 +4,27 @@ declare(strict_types=1);
 function services_page_load(): array
 {
     $page = content_load('services-page',[__DIR__.'/data/services-page.live.json',__DIR__.'/data/services-page.json']);
-    // Add the new education record without overwriting saved CMS content.
-    if (!in_array('education', array_column($page['services'] ?? [], 'id'), true)) {
-        $seed = json_decode(file_get_contents(__DIR__.'/data/services-page.json'), true);
-        foreach ($seed['services'] as $service) if ($service['id'] === 'education') $page['services'][] = $service;
+    return services_page_with_defaults($page);
+}
+function services_page_with_defaults(array $page): array
+{
+    $seed = json_decode(file_get_contents(__DIR__.'/data/services-page.json'), true);
+    $legacy = ['planning'=>'/images/services/planning.webp','road-trip'=>'/images/services/road-trip.webp','signature'=>'/images/services/signature.webp'];
+    $upgrade = ($page['visualRevision'] ?? '') !== '4.0';
+    foreach ($seed['services'] as $default) {
+        $index = array_search($default['id'], array_column($page['services'], 'id'), true);
+        if ($index === false) { $page['services'][] = $default; continue; }
+        $service = &$page['services'][$index];
+        if (!isset($service['detailImage'])) $service['detailImage'] = $default['detailImage'];
+        $image = $service['image'];
+        if ($upgrade && isset($legacy[$service['id']]) && $image['src'] === $legacy[$service['id']] && ($image['aiGenerated'] ?? false) === true && ($image['authorized'] ?? false) !== true) {
+            $service['image'] = array_merge($default['image'], ['published'=>$image['published'], 'focalPoint'=>$image['focalPoint']]);
+        }
+        unset($service);
     }
+    $legacyGallery = ['/images/services/road-trip.webp','/images/services/interior.webp','/images/services/driver.webp','/images/services/signature.webp','/images/services/planning.webp'];
+    if ($upgrade && array_column($page['gallery'], 'src') === $legacyGallery && !array_filter($page['gallery'], fn($image) => ($image['authorized'] ?? false) || ($image['published'] ?? true) === false)) $page['gallery'] = $seed['gallery'];
+    $page['visualRevision'] = '4.0';
     return $page;
 }
 function services_page_media_error(mixed $media): ?string
@@ -76,6 +92,7 @@ function services_page_validate(array $page): ?string
         foreach (['title','subtitle','bestFor','ctaLabel','ctaUrl'] as $key) if (!is_string($service[$key] ?? null)) return 'Invalid service text';
         foreach (['points','included'] as $key) if (!is_array($service[$key] ?? null) || !array_is_list($service[$key]) || count($service[$key]) > 25 || count(array_filter($service[$key], 'is_string')) !== count($service[$key])) return 'Invalid service list';
         if (($error = services_page_media_error($service['image'] ?? null)) !== null) return $error;
+        if (isset($service['detailImage']) && ($error = services_page_media_error($service['detailImage'])) !== null) return $error;
     }
     foreach ($page['gallery'] as $image) if (($error = services_page_media_error($image)) !== null) return $error;
     foreach ($page['reviews'] as $review) {
