@@ -28,12 +28,13 @@ function inquiry_validate(array $input): array
     if (!in_array($contact, ['Email', 'Ins', 'WeChat'], true)) throw new InvalidArgumentException('Invalid preferred_contact');
     $handle = inquiry_text($input, 'contact_handle', 80);
     if ($contact !== 'Email' && $handle === '') throw new InvalidArgumentException('Contact handle required');
-    $travelers = filter_var($input['travelers'] ?? null, FILTER_VALIDATE_INT);
-    if ($travelers === false || $travelers < 1 || $travelers > 999) throw new InvalidArgumentException('Invalid travelers');
+    $rawTravelers = $input['travelers'] ?? null;
+    $travelers = ($rawTravelers === null || $rawTravelers === '') ? null : filter_var($rawTravelers, FILTER_VALIDATE_INT);
+    if ($travelers !== null && ($travelers === false || $travelers < 1 || $travelers > 999)) throw new InvalidArgumentException('Invalid travelers');
     $service = inquiry_text($input, 'preferred_service', 100);
     $allowedServices = ['Not sure yet', 'Journey Planning & Local Support', 'Private Road Trip', 'Signature Private Journey', 'Educational & Cultural Journeys'];
     if ($service !== '' && !in_array($service, $allowedServices, true)) throw new InvalidArgumentException('Invalid preferred_service');
-    if ($service === 'Educational & Cultural Journeys' && $travelers < 6) throw new InvalidArgumentException('Educational journeys require six travelers');
+    if ($service === 'Educational & Cultural Journeys' && $travelers !== null && $travelers < 6) throw new InvalidArgumentException('Educational journeys require six travelers');
     if (($input['privacy_consent'] ?? false) !== true) throw new InvalidArgumentException('Privacy consent required');
     $consentVersion = inquiry_text($input, 'consent_version', 80, true);
     $interests = $input['interests'] ?? [];
@@ -62,7 +63,7 @@ function inquiry_validate(array $input): array
     if ($journeyId !== '' && !isset($journeys[$journeyId])) throw new InvalidArgumentException('Invalid journey_id');
     $journeyName = inquiry_text($input, 'journey_name', 100);
     $sourcePage = inquiry_text($input, 'source_page', 255, true);
-    if (!in_array($sourcePage, ['/', '/traveler', '/journeys'], true) && !in_array($sourcePage, array_map(fn($slug) => '/journeys/' . $slug, array_keys($journeys)), true)) throw new InvalidArgumentException('Invalid source_page');
+    if (!in_array($sourcePage, ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/about', '/journeys'], true) && !in_array($sourcePage, array_map(fn($slug) => '/journeys/' . $slug, array_keys($journeys)), true)) throw new InvalidArgumentException('Invalid source_page');
     // Preserve attribution in existing JSON storage without changing the insert schema.
     $cleanUtm['journey'] = ['id' => $journeyId, 'name' => $journeyId === '' ? '' : ($journeyName ?: $journeys[$journeyId]), 'source_page' => $sourcePage];
 
@@ -72,9 +73,9 @@ function inquiry_validate(array $input): array
         'email' => $email,
         'preferred_contact' => $contact,
         'contact_handle' => $contact === 'Email' ? '' : $handle,
-        'country' => inquiry_text($input, 'country', 100),
+        'country' => inquiry_text($input, 'country', 100, true),
         'travelers' => $travelers,
-        'travel_dates' => inquiry_text($input, 'travel_dates', 100, true),
+        'travel_dates' => inquiry_text($input, 'travel_dates', 100),
         'destinations' => inquiry_text($input, 'destinations', 200),
         'preferred_service' => $service ?: 'Not sure yet',
         'traveling_with_children' => $children ? 1 : 0,
@@ -98,7 +99,7 @@ function inquiry_journey_metadata(array $row): array
     $allowed = ['cultural-gateway', 'western-sichuan-private-road-trip', 'deep-cultural-journey'];
     try {
         $source = inquiry_text(['source_page' => $row['source_page'] ?? $stored['source_page'] ?? ''], 'source_page', 255);
-        if (in_array($source, ['/', '/traveler', '/journeys'], true) || in_array($source, array_map(fn($id) => '/journeys/' . $id, $allowed), true)) $result['source_page'] = $source;
+        if (in_array($source, ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/about', '/journeys'], true) || in_array($source, array_map(fn($id) => '/journeys/' . $id, $allowed), true)) $result['source_page'] = $source;
     } catch (InvalidArgumentException $e) { /* Ignore malformed historical metadata. */ }
     try {
         $id = inquiry_text($stored, 'id', 64);
@@ -122,6 +123,8 @@ function inquiry_notify(PDO $pdo, string $inquiryId): bool
     if (!$row) return false;
     $config = api_config();
     $to = (string) ($config['to_email'] ?? '');
+    $row['travelers'] = $row['travelers'] ?? 'Not specified';
+    $row['travel_dates'] = $row['travel_dates'] ?: 'Not specified';
     $body = "Inquiry ID: {$row['inquiry_id']}\nName: {$row['name']}\nEmail: {$row['email']}\nPreferred contact: {$row['preferred_contact']} {$row['contact_handle']}\nCountry: {$row['country']}\nTravelers: {$row['travelers']}\nTravel dates: {$row['travel_dates']}\nDestinations: {$row['destinations']}\nService: {$row['preferred_service']}\nChildren: " . ($row['traveling_with_children'] ? 'Yes' : 'No') . "\nGuide: {$row['english_guide']}\nInterests: {$row['interests_json']}\n\nMessage:\n{$row['message']}\n";
     $journey = inquiry_journey_metadata($row);
     $body .= "\nJourney ID: {$journey['id']}\nJourney name: {$journey['name']}\nSource page: {$journey['source_page']}\n";

@@ -41,7 +41,7 @@ export default function Services() {
   const [fullImage, setFullImage] = useState(null)
   const dialog = useRef(null)
   const opener = useRef(null)
-  const gallery = useRef(null)
+  const [galleryPage, setGalleryPage] = useState(0)
   const location = useLocation()
   useEffect(() => {
     const controller = new AbortController()
@@ -65,10 +65,13 @@ export default function Services() {
     element.showModal()
     return () => { element.close(); document.body.style.overflow = overflow; opener.current?.focus() }
   }, [fullImage])
+  const galleryImages = content.gallery.filter(image => visibleServiceMedia(image))
+  const galleryPages = galleryImages.length > 3 ? [galleryImages.slice(0, Math.ceil(galleryImages.length / 2)), galleryImages.slice(Math.ceil(galleryImages.length / 2))] : [galleryImages]
+  const activeGalleryPage = Math.min(galleryPage, galleryPages.length - 1)
   function moveGallery(direction) {
-    const element = gallery.current
-    element?.scrollBy({ left: direction * element.clientWidth * 0.75, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    setGalleryPage(Math.max(0, Math.min(galleryPages.length - 1, activeGalleryPage + direction)))
   }
+  const [expandedService, setExpandedService] = useState(null)
   const reviews = content.reviews.length ? content.reviews : servicesPreview ? previewReviews : []
   const moduleCta = (module) => <div className="sp-section-cta"><Action label={module.ctaLabel} to={module.ctaUrl} section={module.id} /></div>
   const render = {
@@ -81,19 +84,20 @@ export default function Services() {
       const shared = home.services.find((item) => item.id === service.id)
       const price = shared?.price || ''
       const note = service.id === 'planning' ? shared?.priceNote : shared?.unit && shared.unitApproved === true ? shared.unit : 'Starting reference · pricing basis confirmed in your written quote'
-      return <article key={service.id} id={service.anchor} className="sp-service">
+      const expanded = expandedService === service.id
+      return <article key={service.id} id={service.anchor} className={`sp-service${expanded ? ' is-expanded' : ''}`}>
         <ServiceImage image={service.image} className="sp-service-image" />
-        <div className="sp-service-copy"><div className="sp-number">{t(String(i + 1).padStart(2, '0'))}<span /></div><h3>{t(service.title)}</h3><p>{t(service.subtitle)}</p><ul className="sp-points">{service.points.map((item) => <li key={item}>{t(item)}</li>)}</ul>
-          <details><summary>{t("See what's included")}</summary><div className="sp-detail-body"><ul>{service.included.map((item) => <li key={item}>{t(item)}</li>)}</ul><p><strong>{t("Best for:")}</strong> {t(service.bestFor)}</p></div></details>
-          <details><summary>{t("Flexible booking")}</summary><div className="sp-detail-body"><BookingPolicy service={{...shared, title:service.title}} version={home.bookingPolicyVersion} plain /><p>{t("Refund calculations, date cut-offs and any non-refundable third-party costs are confirmed in your written agreement.")}</p><Link to="/traveler/booking-terms">{t("Read Booking Terms →")}</Link></div></details>
-        </div><div className="sp-price"><span>{t("From")}</span><strong>{t(price.replace(/^From\s+/i, ''))}</strong><p>{t(note)}</p><Action label={service.ctaLabel} to={service.ctaUrl} section={service.id} /></div>
+        <div className="sp-service-copy"><div className="sp-number">{String(i + 1).padStart(2, '0')}</div><h3>{t(service.title)}</h3><p>{t(service.subtitle)}</p><p><strong>{t('Best for:')}</strong> {t(service.bestFor)}</p><p>{service.points.map(point => t(point)).join(' · ')}</p></div>
+        <div className="sp-price"><span>{t('Starting reference')}</span><strong>{t(price.replace(/^From\s+/i, '') || 'Custom quote')}</strong><p>{t(note)}</p></div>
+        <button type="button" className="btn sp-service-toggle" aria-expanded={expanded} aria-controls={`service-panel-${service.id}`} onClick={() => setExpandedService(expanded ? null : service.id)}>{t(expanded ? 'Close details' : 'View details')} {expanded ? '−' : '+'}</button>
+        <div id={`service-panel-${service.id}`} className="sp-service-panel" hidden={!expanded}><ServiceImage image={service.image} className="sp-service-panel-image" /><div><h4>{t("What's included")}</h4><ul>{service.included.map(item => <li key={item}>{t(item)}</li>)}</ul><h4>{t('Flexible booking')}</h4><BookingPolicy service={{...shared, title:service.title}} version={home.bookingPolicyVersion} plain /><p>{t('Refund calculations, date cut-offs and any non-refundable third-party costs are confirmed in your written agreement.')}</p><Link to="/traveler/booking-terms">{t('Read Booking Terms →')}</Link><div className="sp-section-cta"><Action label={service.ctaLabel} to={`/traveler/contact?service=${service.id}&sourcePage=/traveler/services`} section={service.id} /></div></div></div>
       </article>
     })}</div><p className="sp-note sp-price-note">{t(m.note.replace(/USD (?:99|299|699)\b/g, (amount) => {
       const id = { 'USD 99':'planning', 'USD 299':'road-trip', 'USD 699':'signature' }[amount]
       return (home.services.find((service) => service.id === id)?.price || amount).replace(/^From\s+/i, '')
     }))}</p><p className="sp-education" id="educational-cultural-journeys">{t("Planning an educational or cultural group journey? ")}<Link to="/traveler/contact?service=education">{t("Discuss a tailored program →")}</Link></p></div></section>,
     pricing: (m) => <section className="sp-section sp-pricing"><div className="sp-container"><SectionHead module={m} centered /><ol className="sp-four-grid sp-pricing-steps">{m.items.map((item, i) => <li key={i}><span className="sp-step-icon">{t(icons(pricingIcons, i))}</span><h3>{t(item.title)}</h3><p>{t(item.body)}</p></li>)}</ol><div className="sp-direct"><div><ShieldCheck aria-hidden="true" /><div><strong>{t(m.stripTitle)}</strong><p>{t(m.stripBody)}</p></div></div><Action label={m.ctaLabel} to={m.ctaUrl} section="pricing" /></div></div></section>,
-    vehicles: (m) => <section className="sp-section sp-vehicles"><div className="sp-container"><SectionHead module={m} centered /><div className="sp-four-grid sp-vehicle-points">{m.points.map((point, i) => <div key={point}>{t(icons(vehicleIcons, i))}<span>{t(point)}</span></div>)}</div><div className="sp-gallery-wrap"><button type="button" className="sp-gallery-arrow is-prev" aria-label={t("Previous vehicle images")} onClick={() => moveGallery(-1)}><ChevronLeft /></button><div ref={gallery} className="sp-gallery" tabIndex={0} role="region" aria-label={t("Vehicle and journey illustrations")} onKeyDown={(event) => { if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); moveGallery(event.key === 'ArrowLeft' ? -1 : 1) } }}>{content.gallery.filter((image) => visibleServiceMedia(image)).map((image, i) => <ServiceImage key={i} image={image} />)}</div><button type="button" className="sp-gallery-arrow is-next" aria-label={t("Next vehicle images")} onClick={() => moveGallery(1)}><ChevronRight /></button></div><p className="sp-note">{t(m.note)}</p>{t(moduleCta(m))}</div></section>,
+    vehicles: (m) => <section className="sp-section sp-vehicles"><div className="sp-container"><SectionHead module={m} centered /><div className="sp-four-grid sp-vehicle-points">{m.points.map((point, i) => <div key={point}>{t(icons(vehicleIcons, i))}<span>{t(point)}</span></div>)}</div><div className="sp-gallery-wrap"><button type="button" className="sp-gallery-arrow is-prev" aria-label={t("Previous vehicle images")} disabled={activeGalleryPage === 0} onClick={() => moveGallery(-1)}><ChevronLeft /></button><div className="sp-gallery sp-gallery--paged" tabIndex={0} role="region" aria-label={t("Vehicle and journey illustrations")} onKeyDown={(event) => { if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); moveGallery(event.key === 'ArrowLeft' ? -1 : 1) } }}>{galleryPages[activeGalleryPage].map((image, i) => <ServiceImage key={i} image={image} />)}</div><button type="button" className="sp-gallery-arrow is-next" aria-label={t("Next vehicle images")} disabled={activeGalleryPage === galleryPages.length - 1} onClick={() => moveGallery(1)}><ChevronRight /></button><span className="sp-gallery-page" role="status" aria-live="polite">{activeGalleryPage + 1} / {galleryPages.length}</span></div><p className="sp-note">{t(m.note)}</p>{t(moduleCta(m))}</div></section>,
     idea: (m) => <section className="sp-section sp-idea"><ServiceImage image={m.image} className="sp-idea-image" /><div className="sp-container"><SectionHead module={m} /><div className="sp-idea-steps">{m.items.map((item, i) => <article key={i}>{t(icons(pricingIcons, i))}<div><h3>{t(item.title)}</h3><p>{t(item.body)}</p></div></article>)}</div>{t(moduleCta(m))}</div></section>,
     reviews: (m) => <section className="sp-section sp-reviews"><div className="sp-container"><SectionHead module={m} />{!content.reviews.length && servicesPreview && <p className="sp-sample-notice">{t(m.note)}</p>}<div className="sp-review-grid">{reviews.map((review, i) => <article key={i}>{visibleServiceMedia(review.image) && <button className="sp-review-image" aria-label={t(`View full ${content.reviews.length ? 'traveler photo' : 'illustration'} ${i + 1}`)} onClick={(event) => { opener.current = event.currentTarget; setFullImage(review.image) }}><ServiceImage image={review.image} /></button>}<div>{!content.reviews.length && <strong className="sp-sample-label">{t("AI SAMPLE · NOT A REAL REVIEW")}</strong>}<blockquote>“{t(review.text)}”</blockquote>{content.reviews.length > 0 && review.displayName && <p>{t(review.displayName)}</p>}</div></article>)}</div>{!reviews.length && <p className="sp-review-empty">{t(m.emptyText)}</p>}</div></section>,
     final: (m) => <section className="sp-section sp-final"><div className="sp-container"><h2>{m.title.split(/(Adventure)/).map((part, i) => <span key={i} className={part === 'Adventure' ? 'text-gold' : ''}>{t(part)}</span>)}</h2><p>{t(m.body)}</p><div><Action label={m.primaryLabel} to={m.primaryUrl} section="services_final" /><Link className="btn btn-outline" to={safeServiceLink(m.secondaryUrl, '/traveler/itineraries')}>{t(m.secondaryLabel)}</Link></div></div></section>,

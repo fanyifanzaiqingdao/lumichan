@@ -5,7 +5,11 @@ import { useLocation } from '../i18n/router.jsx'
 import { SITE, whatsappUrl } from '../config/site.js'
 import defaultHomepage from '../data/homepage.js'
 import { canonicalServiceId } from '../lib/servicesPage.js'
+import InquiryForm from './InquiryForm.jsx'
+import { publicContent } from '../lib/publicContent.js'
+import { track } from '../lib/analytics.js'
 import './Contact.css'
+import './PlanJourney.css'
 
 const CONTACT_API = import.meta.env.VITE_CONTACT_API || '/api/contact.php'
 
@@ -27,7 +31,7 @@ const SOCIALS = [
   { label: 'WeChat', handle: SITE.wechatHandle },
 ]
 
-export default function Contact() {
+function GuideContact() {
   const { state, search } = useLocation()
   const requested = canonicalServiceId(new URLSearchParams(search).get('service') || '')
   const requestedService = defaultHomepage.services.find((item) => item.id === requested)
@@ -259,4 +263,21 @@ export default function Contact() {
       </section>
     </div>
   )
+}
+
+export default function Contact() {
+  const { state } = useLocation()
+  const [content, setContent] = useState(defaultHomepage)
+  useEffect(() => {
+    const controller = new AbortController()
+    publicContent('/api/homepage.php', { signal: controller.signal }).then(response => response.ok ? response.json() : Promise.reject()).then(json => { if (json.homepage && !controller.signal.aborted) setContent(json.homepage) }).catch(() => {})
+    return () => controller.abort()
+  }, [])
+  if (state?.guide) return <GuideContact />
+  return <div className="plan-v4"><aside className="plan-v4__intro">
+    <img src="/images/destinations/qingcheng-forest-walk-card.jpg" alt={t("Forest stairway on Mount Qingcheng")} />
+    <p className="eyebrow">{t("Plan My Journey · Private Journeys in China")}</p>
+    <h1>{t("Tell us what kind of journey feels like yours.")}</h1>
+    <div className="plan-v4__contacts"><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a><a href="tel:+8613551117121">{SITE.phoneDisplay}</a><h2>{t("Follow Us")}</h2><div>{SOCIALS.filter(item => item.label !== 'WhatsApp').map(item => item.url ? <a key={item.label} href={item.url} target="_blank" rel="noopener noreferrer"><strong>{item.label}</strong><span>{item.handle}</span></a> : <p key={item.label}><strong>{item.label}</strong><span>{item.handle}</span></p>)}</div></div>
+  </aside><section className="plan-v4__form"><p className="eyebrow">{t("Let's plan together")}</p><h2>{t("Your Journey Starts Here.")}</h2><p>{t("Tell us a little about your travel plans. We'll help you find the right way to experience China.")}</p><InquiryForm services={content.services || defaultHomepage.services} track={track} config={{ ...defaultHomepage.formConfig, ...content.formConfig }} /></section></div>
 }

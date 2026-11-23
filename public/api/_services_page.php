@@ -3,7 +3,13 @@ declare(strict_types=1);
 
 function services_page_load(): array
 {
-    return content_load('services-page',[__DIR__.'/data/services-page.live.json',__DIR__.'/data/services-page.json']);
+    $page = content_load('services-page',[__DIR__.'/data/services-page.live.json',__DIR__.'/data/services-page.json']);
+    // Add the new education record without overwriting saved CMS content.
+    if (!in_array('education', array_column($page['services'] ?? [], 'id'), true)) {
+        $seed = json_decode(file_get_contents(__DIR__.'/data/services-page.json'), true);
+        foreach ($seed['services'] as $service) if ($service['id'] === 'education') $page['services'][] = $service;
+    }
+    return $page;
 }
 function services_page_media_error(mixed $media): ?string
 {
@@ -27,9 +33,9 @@ function services_page_validate(array $page): ?string
 {
     if (($page['schemaVersion'] ?? null) !== 1) return 'Unsupported services page version';
     foreach (['modules', 'services', 'gallery', 'reviews'] as $key) if (!isset($page[$key]) || !is_array($page[$key]) || !array_is_list($page[$key]) || count($page[$key]) > 50) return 'Invalid ' . $key;
-    if (count($page['modules']) !== 8 || count($page['services']) !== 3) return 'Keep all eight modules and three service records; use visibility to hide them';
+    if (count($page['modules']) !== 8 || count($page['services']) !== 4) return 'Keep all eight modules and four service records; use visibility to hide them';
     $moduleIds = ['hero','why','services','pricing','vehicles','idea','reviews','final'];
-    $serviceIds = ['planning','road-trip','signature'];
+    $serviceIds = ['planning','road-trip','signature','education'];
     foreach (['modules' => $moduleIds, 'services' => $serviceIds] as $collection => $allowed) {
         $seen = [];
         foreach ($page[$collection] as $item) {
@@ -64,7 +70,7 @@ function services_page_validate(array $page): ?string
         $required = match ($module['id']) { 'hero','services','vehicles' => ['note'], 'pricing' => ['stripTitle','stripBody'], 'reviews' => ['note','emptyText'], 'final' => ['primaryLabel','primaryUrl','secondaryLabel','secondaryUrl'], default => [] };
         foreach ($required as $key) if (!is_string($module[$key] ?? null)) return 'Missing module field: ' . $key;
     }
-    $anchors = ['planning'=>'planning-support','road-trip'=>'private-road-trip','signature'=>'signature-private-journey'];
+    $anchors = ['planning'=>'planning-support','road-trip'=>'private-road-trip','signature'=>'signature-private-journey','education'=>'educational-cultural-journeys'];
     foreach ($page['services'] as $service) {
         if (($service['anchor'] ?? null) !== $anchors[$service['id']]) return 'Service anchors are fixed to preserve existing links';
         foreach (['title','subtitle','bestFor','ctaLabel','ctaUrl'] as $key) if (!is_string($service[$key] ?? null)) return 'Invalid service text';

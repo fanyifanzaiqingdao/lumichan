@@ -1,6 +1,6 @@
 import { t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from '../i18n/router.jsx'
+import { Link, NavLink } from '../i18n/router.jsx'
 import SoftImage from './SoftImage.jsx'
 import { track } from '../lib/analytics.js'
 import './Header.css'
@@ -8,19 +8,15 @@ import LanguageSwitcher from './LanguageSwitcher.jsx'
 
 const NAV = [
   { name: 'Home', path: '/traveler' },
-  { name: 'About', path: '/traveler/about' },
-  // { name: 'AI Planning', path: '/traveler/ai-planner' }, // temporarily hidden
-  // { name: 'Find Guides', path: '/traveler/guides' }, // temporarily hidden
-  { name: 'Services', path: '/traveler/services' },
   { name: 'Journeys', path: '/journeys' },
-  // { name: 'Contact', path: '/traveler/contact' }, // temporarily hidden
+  { name: 'Services', path: '/traveler/services' },
+  { name: 'About', path: '/traveler/about' },
   { name: 'Become a Guide', path: '/guide' },
 ]
 
 export default function Header({ transparent = false, dark = false }) {
   const [open, setOpen] = useState(false)
-  const servicePage = useLocation().pathname === '/traveler/services'
-  const inquiryHref = servicePage ? '/traveler/contact' : '/traveler#inquiry'
+  const inquiryHref = '/traveler/contact'
   const menuRef = useRef(null)
   const toggleRef = useRef(null)
 

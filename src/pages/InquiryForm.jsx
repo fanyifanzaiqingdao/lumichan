@@ -1,14 +1,16 @@
+import { canonicalJourneyId } from '../lib/inquiryNavigation.js'
+import { canonicalServiceId } from '../lib/servicesPage.js'
 import { getLanguage, t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '../i18n/router.jsx'
 
 const INTERESTS = ['Flexibility', 'Comfort', 'Culture', 'Nature', 'Budget clarity', 'Easy planning']
 const JOURNEYS = {
-  'cultural-gateway': 'Cultural Gateway',
-  'western-sichuan-private-road-trip': 'Western Sichuan Private Road Trip',
-  'deep-cultural-journey': 'Deep Cultural Journey',
+  'cultural-gateway': 'City Discovery',
+  'western-sichuan-private-road-trip': 'Western Sichuan Road Trip',
+  'deep-cultural-journey': 'Heritage Journey',
 }
-const journeySource = (value) => value === '/journeys' || /^\/journeys\/(cultural-gateway|western-sichuan-private-road-trip|deep-cultural-journey)$/.test(value || '') ? value : '/traveler'
+const journeySource = (value) => ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/about', '/journeys'].includes(value) || /^\/journeys\/(cultural-gateway|western-sichuan-private-road-trip|deep-cultural-journey)$/.test(value || '') ? value : '/traveler'
 const CONTACTS = ['Email', 'Ins', 'WeChat']
 
 function ErrorText({ message, field }) {
@@ -20,6 +22,9 @@ export default function InquiryForm({ services, track, config }) {
   const preferencesRef = useRef(null)
   const requestId = useRef(null)
   const started = useRef(false)
+  const sending = useRef(false)
+  const [months, setMonths] = useState([])
+  const [monthYear, setMonthYear] = useState(new Date().getFullYear())
   const [journey, setJourney] = useState('')
   const [journeyName, setJourneyName] = useState('')
   const [sourcePage, setSourcePage] = useState('/traveler')
@@ -32,7 +37,7 @@ export default function InquiryForm({ services, track, config }) {
   const location = useLocation()
   useEffect(() => {
     const params = new URLSearchParams(location.search)
-    const id = params.get('journey') || ''
+    const id = canonicalJourneyId(params.get('journey') || '')
     const valid = Object.hasOwn(JOURNEYS, id)
     const display = (params.get('journey_name') || '').trim()
     setJourney(valid ? id : '')
@@ -40,10 +45,9 @@ export default function InquiryForm({ services, track, config }) {
     setSourcePage(journeySource(params.get('sourcePage')))
   }, [location.search])
   useEffect(() => {
-    const selected = services.find((item) => item.id === new URLSearchParams(location.search).get('service'))
+    const selected = services.find((item) => item.id === canonicalServiceId(new URLSearchParams(location.search).get('service') || ''))
     if (!selected) return
     setService(selected.title)
-    preferencesRef.current.open = true
     formRef.current.elements.name.focus({ preventScroll: true })
   }, [location.key, location.search, services])
 
@@ -58,26 +62,28 @@ export default function InquiryForm({ services, track, config }) {
     })
     if (!started.current) {
       started.current = true
-      track('form_start', { source_section: 'homepage' })
+      track('form_start', { source_section: 'contact' })
     }
   }
 
   async function submit(event) {
     event.preventDefault()
-    if (status === 'sending') return
+    if (sending.current) return
     const form = formRef.current
     const values = new FormData(form)
     const nextErrors = {}
     const name = String(values.get('name') || '').trim()
     const email = String(values.get('email') || '').trim()
-    const travelers = Number(values.get('travelers'))
-    const dates = String(values.get('travel_dates') || '').trim()
+    const rawTravelers = String(values.get('travelers') || '').trim()
+    const travelers = rawTravelers ? Number(rawTravelers) : null
+    const country = String(values.get('country') || '').trim()
+    const dates = months.slice().sort().join(',')
     const handle = String(values.get('contact_handle') || '').trim()
     if (name.length < 2 || name.length > 100) nextErrors.name = 'Enter a name between 2 and 100 characters.'
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = 'Enter a valid email address.'
     if (contact !== 'Email' && !handle) nextErrors.contact_handle = `Enter your ${contact} account.`
-    if (!Number.isInteger(travelers) || travelers < 1) nextErrors.travelers = 'Enter at least one traveler.'
-    if (!dates) nextErrors.travel_dates = 'Enter dates or an approximate month.'
+    if (rawTravelers && (!Number.isInteger(travelers) || travelers < 1 || travelers > 999)) nextErrors.travelers = 'Enter at least one traveler.'
+    if (!country) nextErrors.country = 'Enter your country or region.'
     if (!values.has('privacy_consent')) nextErrors.privacy_consent = 'Please agree to the Privacy Policy.'
     if (service === 'Educational & Cultural Journeys' && travelers > 0 && travelers < 6) nextErrors.travelers = 'Educational journeys require at least six travelers.'
     setErrors(nextErrors)
@@ -115,6 +121,7 @@ export default function InquiryForm({ services, track, config }) {
       language: getLanguage(),
       website: String(values.get('website') || ''),
     }
+    sending.current = true
     setStatus('sending')
     setServerError('')
     try {
@@ -134,12 +141,15 @@ export default function InquiryForm({ services, track, config }) {
       setJourneyName('')
       setService('')
       setChildren(false)
+      setMonths([])
       preferencesRef.current.open = false
       started.current = false
     } catch (error) {
       setStatus('error')
       setServerError(config.errorMessage)
       track('form_error', { error_code: error.message === 'Failed to fetch' ? 'network' : 'server' })
+    } finally {
+      sending.current = false
     }
   }
 
@@ -148,15 +158,19 @@ export default function InquiryForm({ services, track, config }) {
       {t(status === 'success' && <div className="inquiry-success" role="status"><h3>{t(config.successTitle)}</h3><p>{t(config.successBody)}</p></div>)}
       <label>{t("Full name *")}<input required name="name" autoComplete="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'error-name' : undefined} /><ErrorText field="name" message={errors.name} /></label>
       <label>{t("Email *")}<input required name="email" type="email" autoComplete="email" maxLength={200} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'error-email' : undefined} /><ErrorText field="email" message={errors.email} /></label>
-      <label>{t("Number of travelers *")}<input required name="travelers" type="number" min="1" step="1" inputMode="numeric" aria-invalid={!!errors.travelers} aria-describedby={errors.travelers ? 'error-travelers' : undefined} /><ErrorText field="travelers" message={errors.travelers} /></label>
-      <label>{t("Travel dates or month *")}<input required name="travel_dates" placeholder={t("Exact dates or approximate month")} maxLength={100} aria-invalid={!!errors.travel_dates} aria-describedby={errors.travel_dates ? 'error-travel_dates' : undefined} /><ErrorText field="travel_dates" message={errors.travel_dates} /></label>
+      <label>{t("Country / region *")}<input required name="country" autoComplete="country-name" maxLength={100} aria-invalid={!!errors.country} aria-describedby={errors.country ? 'error-country' : undefined} /><ErrorText field="country" message={errors.country} /></label>
+      <details className="inquiry-months"><summary>{t("Travel months (optional)")}{months.length > 0 ? ` · ${months.length}` : ''}</summary>
+        <div className="inquiry-months__year"><button type="button" aria-label={t("Previous year")} disabled={monthYear <= new Date().getFullYear()} onClick={() => setMonthYear(monthYear - 1)}>←</button><strong>{monthYear}</strong><button type="button" aria-label={t("Next year")} onClick={() => setMonthYear(monthYear + 1)}>→</button></div>
+        <div className="inquiry-months__grid">{Array.from({ length: 12 }, (_, i) => { const value = `${monthYear}-${String(i + 1).padStart(2, '0')}`; return <button type="button" key={value} aria-pressed={months.includes(value)} disabled={!months.includes(value) && months.length >= 12} onClick={() => setMonths(current => current.includes(value) ? current.filter(item => item !== value) : [...current, value])}>{new Intl.DateTimeFormat(getLanguage(), { month: 'short' }).format(new Date(monthYear, i, 1))}</button> })}</div>
+      </details>
+      {months.length > 0 && <div className="inquiry-months__selected inquiry-form__wide">{months.slice().sort().map(month => <button type="button" key={month} aria-label={`${t('Remove')} ${month}`} onClick={() => setMonths(current => current.filter(item => item !== month))}>{month} ×</button>)}</div>}
       <label>{t("Journey (optional)")}<select name="journey_id" value={journey} onChange={(event) => { setJourney(event.target.value); setJourneyName(JOURNEYS[event.target.value] || '') }}><option value="">{t("No journey / Not sure yet")}</option>{Object.entries(JOURNEYS).map(([id, title]) => <option key={id} value={id}>{t(title)}</option>)}</select></label>
       {journey && <label>{t("Journey name")}<input name="journey_name" value={journeyName} onChange={(event) => setJourneyName(event.target.value)} maxLength={100} /></label>}
       <details className="inquiry-preferences inquiry-form__wide" ref={preferencesRef}>
         <summary>{t("More travel preferences ")}<span>{t("(optional)")}</span></summary>
         <div className="inquiry-preferences__fields">
       <label>{t("Preferred contact")}<select name="preferred_contact" value={contact} onChange={(event) => setContact(event.target.value)}>{t(CONTACTS.map((option) => <option key={option} value={option}>{t(option)}</option>))}</select></label>
-      <label>{t("Country / region")}<input name="country" autoComplete="country-name" maxLength={100} /></label>
+      <label>{t("Number of travelers (optional)")}<input name="travelers" type="number" min="1" max="999" step="1" aria-invalid={!!errors.travelers} /><ErrorText field="travelers" message={errors.travelers} /></label>
       {t(contact !== 'Email' && <label>{t(contact)}{t(" account *")}<input required name="contact_handle" autoComplete="off" maxLength={80} aria-invalid={!!errors.contact_handle} aria-describedby={errors.contact_handle ? 'error-contact_handle' : undefined} /><ErrorText field="contact_handle" message={errors.contact_handle} /></label>)}
       <label>{t("Destinations")}<input name="destinations" placeholder={t("Not sure yet")} maxLength={200} /></label>
       <label>{t("Preferred service")}<select name="preferred_service" value={service} onChange={(event) => setService(event.target.value)}><option value="">{t("Not sure yet")}</option>{t(services.map((item) => <option key={item.id} value={item.title}>{t(item.title)}</option>))}</select></label>

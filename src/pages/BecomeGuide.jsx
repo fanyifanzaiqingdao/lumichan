@@ -3,7 +3,8 @@ import { t } from '../i18n/runtime.js'
 import { useMemo, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
 import './BecomeGuide.css'
-import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
+import Header from '../components/Header.jsx'
+import Footer from '../components/Footer.jsx'
 
 const LANGUAGES = [
   'English',
@@ -191,19 +192,9 @@ export default function BecomeGuide() {
   }
 
   return (
-    <div className="bg-page">
-      <header className="bg-topbar">
-        <div className="bg-topbar__inner">
-          <Link to="/traveler" className="bg-brand">
-            <img src="/lumichan-logo.png" alt={t("")} loading="lazy" decoding="async" width={40} height={40} />
-            <span className="text-gold font-serif">{t("Lumichan")}</span>
-          </Link>
-          <LanguageSwitcher />
-          <Link to="/traveler" className="bg-back">{t("← Back to Home")}</Link>
-        </div>
-      </header>
-
-      <main className="bg-main">
+    <div className="page bg-page">
+      <Header />
+      <main className="page-main bg-main">
         <div className="bg-intro">
           <h1 className="font-serif">{t("Become a ")}<span className="text-gold">{t("Guide")}</span>
           </h1>
@@ -447,6 +438,7 @@ export default function BecomeGuide() {
           )}
         </div>
       </main>
+      <Footer />
     </div>
   )
 }

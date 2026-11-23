@@ -1,6 +1,6 @@
 import { t } from '../i18n/runtime.js'
 import { Link } from '../i18n/router.jsx'
-import { ABOUT_INTRO, ABOUT_TEAM, ABOUT_VISION, ABOUT_EXPERTISE } from '../data/about.js'
+import { ABOUT_INTRO, ABOUT_TEAM, ABOUT_VISION } from '../data/about.js'
 import SoftImage from '../components/SoftImage.jsx'
 import './About.css'
 
@@ -60,14 +60,6 @@ export default function About() {
         </div>
       </section>
 
-      <section className="about-expertise section-block" aria-labelledby="expertise-heading">
-        <div className="section">
-          <p className="eyebrow">{t("Local Expertise")}</p>
-          <h2 id="expertise-heading" className="font-serif">{t("More than a travel itinerary.")}</h2>
-          <div className="about-facts-grid">{ABOUT_EXPERTISE.map(([title, body]) => <article key={title}><h3>{t(title)}</h3><p>{t(body)}</p></article>)}</div>
-        </div>
-      </section>
-
       <section className="about-team section-block" id="team">
         <div className="section">
           <div className="about-team__head">
@@ -76,7 +68,7 @@ export default function About() {
           </div>
           <div className="about-team__grid">
             {ABOUT_TEAM.map((member) => (
-              <article key={member.name} className="about-member">
+              <article key={member.name} className={`about-member${member.name === 'Jin Lu' ? ' about-member--jin' : ''}`}>
                 <div className={`about-member__avatar${member.photo ? ' has-photo' : ''}`}>
                   {member.photo ? (
                     <img src={member.photo} alt={t(member.name)} loading="lazy" decoding="async" />

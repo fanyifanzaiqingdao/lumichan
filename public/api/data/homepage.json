@@ -62,7 +62,7 @@
     "image": "/home/hero-sichuan.jpg",
     "primaryCta": {
       "label": "Plan my journey",
-      "href": "#inquiry"
+      "href": "/traveler/contact"
     },
     "secondaryCta": {
       "label": "Explore services",

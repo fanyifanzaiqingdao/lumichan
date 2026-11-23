@@ -1135,7 +1135,7 @@
   "Why 条目（每行：标题 | 描述）": "Elementos del bloque Por qué (uno por línea: título | descripción)",
   "Permanently delete this conversation and your saved contact details?": "¿Eliminar de forma permanente esta conversación y tus datos de contacto guardados?",
   "Trail hike": "Caminata por senderos",
-  "Starting reference": "Referencia inicial",
+  "Starting reference": "Precio inicial orientativo",
   "Kashgar City Center": "Centro de Kashgar",
   "Full name *": "Nombre completo *",
   "图片授权记录": "Registro de permisos de imagen",
@@ -2230,5 +2230,17 @@
   "精选旅程简介": "Introducción de viajes destacados",
   "Private Road Journey": "Viaje privado por carretera",
   "Flexible Route": "Ruta flexible",
-  "Customizable Duration": "Duración personalizable"
+  "Customizable Duration": "Duración personalizable",
+  "Country / region *": "País / región *",
+  "Enter your country or region.": "Introduce tu país o región.",
+  "Travel months (optional)": "Meses de viaje (opcional)",
+  "Number of travelers (optional)": "Número de viajeros (opcional)",
+  "Previous year": "Año anterior",
+  "Next year": "Año siguiente",
+  "Remove": "Eliminar",
+  "City Discovery": "Descubrimiento urbano",
+  "Heritage Journey": "Viaje al patrimonio",
+  "Close details": "Cerrar detalles",
+  "Custom quote": "Presupuesto personalizado",
+  "Popular Cities": "Ciudades populares"
 }

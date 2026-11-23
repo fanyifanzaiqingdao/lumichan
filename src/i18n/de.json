@@ -1135,7 +1135,7 @@
   "Why 条目（每行：标题 | 描述）": "Warum-Einträge (eine pro Zeile: Titel | Beschreibung)",
   "Permanently delete this conversation and your saved contact details?": "Diese Unterhaltung und Ihre gespeicherten Kontaktdaten endgültig löschen?",
   "Trail hike": "Wanderung",
-  "Starting reference": "Ausgangsreferenz",
+  "Starting reference": "Unverbindlicher Einstiegspreis",
   "Kashgar City Center": "Stadtzentrum von Kashgar",
   "Full name *": "Vollständiger Name *",
   "图片授权记录": "Bildrechte-Nachweis",
@@ -2230,5 +2230,17 @@
   "Ancient Shu — AI illustration": "Antikes Shu — KI-Illustration",
   "Private Road Journey": "Private Rundreise",
   "Flexible Route": "Flexible Route",
-  "Customizable Duration": "Individuelle Reisedauer"
+  "Customizable Duration": "Individuelle Reisedauer",
+  "Country / region *": "Land / Region *",
+  "Enter your country or region.": "Bitte geben Sie Ihr Land oder Ihre Region ein.",
+  "Travel months (optional)": "Reisemonate (optional)",
+  "Number of travelers (optional)": "Anzahl der Reisenden (optional)",
+  "Previous year": "Vorheriges Jahr",
+  "Next year": "Nächstes Jahr",
+  "Remove": "Entfernen",
+  "City Discovery": "Städte entdecken",
+  "Heritage Journey": "Kulturerbe entdecken",
+  "Close details": "Details schließen",
+  "Custom quote": "Individuelles Angebot",
+  "Popular Cities": "Beliebte Städte"
 }

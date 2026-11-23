@@ -2,7 +2,7 @@ export default [
   {
     "text": "The planning guidance made the route feel easier to understand while leaving room for our own pace.",
     "image": {
-      "src": "/images/services/planning.webp",
+      "src": "/images/lumichan-v4/service-review-tea-v4.webp",
       "alt": "AI illustrative travel scene, not a customer photograph",
       "focalPoint": "50% 50%",
       "aiGenerated": true,
@@ -14,7 +14,7 @@ export default [
   {
     "text": "English-language support on the road would let us focus more on the journey and less on logistics.",
     "image": {
-      "src": "/images/services/driver.webp",
+      "src": "/images/lumichan-v4/service-review-road-v4.webp",
       "alt": "AI illustrative road trip scene, not a customer photograph",
       "focalPoint": "50% 50%",
       "aiGenerated": true,
@@ -26,7 +26,7 @@ export default [
   {
     "text": "The mix of flexible travel and local help is exactly the kind of experience we would look for.",
     "image": {
-      "src": "/images/services/landscape.webp",
+      "src": "/images/lumichan-v4/service-review-craft-v4.webp",
       "alt": "Illustrative landscape, not a customer photograph",
       "focalPoint": "50% 50%",
       "aiGenerated": false,

@@ -24,7 +24,7 @@
     {
       "id": "why",
       "order": 2,
-      "visible": true,
+      "visible": false,
       "title": "Why Travelers Choose Lumichan",
       "eyebrow": "",
       "body": "",
@@ -62,7 +62,7 @@
     },
     {
       "id": "pricing",
-      "order": 4,
+      "order": 5,
       "visible": true,
       "title": "How Pricing Works",
       "eyebrow": "How pricing works",
@@ -92,7 +92,7 @@
     },
     {
       "id": "vehicles",
-      "order": 5,
+      "order": 4,
       "visible": true,
       "title": "Our Vehicles & Drivers",
       "eyebrow": "Vehicles & drivers",
@@ -110,7 +110,7 @@
     {
       "id": "idea",
       "order": 6,
-      "visible": true,
+      "visible": false,
       "title": "You Bring the Idea.\nWe Help With the Rest.",
       "eyebrow": "Why it feels easy",
       "body": "Traveling in China can feel overwhelming if you’re doing everything on your own. With Lumichan, you can stay flexible while getting the local support you actually need.",
@@ -270,6 +270,36 @@
       },
       "ctaLabel": "Plan My Trip",
       "ctaUrl": "/traveler/contact?service=signature"
+    },
+    {
+      "id": "education",
+      "anchor": "educational-cultural-journeys",
+      "order": 4,
+      "visible": true,
+      "title": "Educational & Cultural Journeys",
+      "subtitle": "Travel that goes beyond visiting — into learning and exchange.",
+      "points": [
+        "Custom study curriculum",
+        "Cultural exchange",
+        "Dedicated coordination"
+      ],
+      "included": [
+        "Custom study curriculum",
+        "Cultural exchange",
+        "Dedicated coordination"
+      ],
+      "bestFor": "Universities, schools, cultural organizations and institutional groups.",
+      "image": {
+        "src": "/images/home-revision2/education.jpg",
+        "alt": "AI-generated illustration of European students learning Chinese calligraphy",
+        "focalPoint": "50% 60%",
+        "aiGenerated": true,
+        "licenseRecord": "Generated for Lumichan on 2026-10-23; docs/HOMEPAGE-REVISION-2.md",
+        "authorized": false,
+        "published": true
+      },
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact?service=education"
     }
   ],
   "gallery": [

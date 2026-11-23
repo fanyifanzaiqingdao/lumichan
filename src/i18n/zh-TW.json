@@ -1135,7 +1135,7 @@
   "Why 条目（每行：标题 | 描述）": "為何選擇項目（每行一項：標題 | 說明）",
   "Permanently delete this conversation and your saved contact details?": "要永久刪除此對話及您儲存的聯絡資訊嗎？",
   "Trail hike": "步道健行",
-  "Starting reference": "起始參考價",
+  "Starting reference": "參考起價",
   "Kashgar City Center": "喀什市中心",
   "Full name *": "全名 *",
   "图片授权记录": "圖片授權紀錄",
@@ -2230,5 +2230,17 @@
   "精选旅程简介": "精選旅程簡介",
   "Private Road Journey": "私人公路旅行",
   "Flexible Route": "彈性路線",
-  "Customizable Duration": "行程長度可訂製"
+  "Customizable Duration": "行程長度可訂製",
+  "Country / region *": "國家 / 地區 *",
+  "Enter your country or region.": "請填寫您的國家或地區。",
+  "Travel months (optional)": "出行月份（選填）",
+  "Number of travelers (optional)": "出行人數（選填）",
+  "Previous year": "上一年",
+  "Next year": "下一年",
+  "Remove": "移除",
+  "City Discovery": "城市探索",
+  "Heritage Journey": "文化尋蹤之旅",
+  "Close details": "收起詳情",
+  "Custom quote": "訂製報價",
+  "Popular Cities": "熱門城市"
 }

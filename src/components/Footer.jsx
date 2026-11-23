@@ -54,35 +54,14 @@ export default function Footer({ dark = false }) {
             <SoftImage src="/lumichan-logo.png" alt={t("")} className="brand__mark" loading="lazy" width={40} height={40} />
             <span className="brand__name text-gold">{t("Lumichan")}</span>
           </div>
-          <div className="footer-socials">
-            {SOCIALS.map(({ label, url, Icon }) => (
-              <a
-                key={label}
-                href={url}
-                className="footer-social"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t(label)}
-              >
-                <Icon />
-              </a>
-            ))}
-          </div>
-          <p className="footer-contact">
-            <a href={`mailto:${contact.email}`}>{t(contact.email)}</a>
-            {contact.contactAddress ? (
-              <>
-                <br />
-                <span>{t(contact.contactAddress)}</span>
-              </>
-            ) : null}
-          </p>
+          <p className="footer-contact"><a href={`mailto:${contact.email || SITE.contactEmail}`}>{contact.email || SITE.contactEmail}</a></p>
         </div>
 
         <div>
           <h3>{t("Company")}</h3>
           <Link to="/traveler/about">{t("About Us")}</Link>
           <Link to="/traveler/contact">{t("Contact Us")}</Link>
+          <Link to="/guide">{t("Become a Guide")}</Link>
           <Link to="/traveler/careers">{t("Careers")}</Link>
         </div>
 
@@ -95,11 +74,12 @@ export default function Footer({ dark = false }) {
 
         <div>
           <h3>{t("Explore")}</h3>
-          <Link to="/traveler#how">{t("How it works")}</Link>
-          <Link to="/traveler/itineraries">{t("Itineraries")}</Link>
-          <Link to="/guide">{t("Become a Guide")}</Link>
+          <Link to="/journeys">{t("Journeys")}</Link>
+          <Link to="/traveler/services">{t("Services")}</Link>
+
         </div>
       </div>
+      <div className="section site-footer__contact-row"><div className="footer-socials">{SOCIALS.map(({ label, url, Icon }) => <a key={label} href={url} className="footer-social" target="_blank" rel="noopener noreferrer" aria-label={t(label)}><Icon /></a>)}</div><address>{t(contact.contactAddress && !contact.contactAddress.includes('Annex of Tianfu Avenue') ? contact.contactAddress : SITE.address)}</address></div>
       <div className="section site-footer__bottom">
         <p>© {t(new Date().getFullYear())}{t(" Lumichan. All rights reserved.")}</p>
         <p>{t("Crafted with care for adventurous souls worldwide")}</p>

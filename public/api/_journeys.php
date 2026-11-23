@@ -19,7 +19,16 @@ function journeys_record(): array {
         $insert->execute([$scope, json_encode($page, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)]);
         $query->execute([$scope]); $row = $query->fetch(PDO::FETCH_ASSOC);
     }
-    return ['page'=>json_decode($row['payload'], true, 64, JSON_THROW_ON_ERROR), 'revision'=>(int)$row['revision']];
+    $page = json_decode($row['payload'], true, 64, JSON_THROW_ON_ERROR);
+    // Add the new editable V4 panel to legacy records; preserve all saved content.
+    $seed = json_decode(file_get_contents(__DIR__.'/data/journeys.json'), true);
+    foreach ($page['journeys'] as &$journey) {
+        if ($journey['slug'] === 'cultural-gateway' && count($journey['experience']['items']) === 3) {
+            foreach ($seed['journeys'] as $default) if ($default['slug'] === 'cultural-gateway') $journey['experience']['items'][] = $default['experience']['items'][3];
+        }
+    }
+    unset($journey);
+    return ['page'=>$page, 'revision'=>(int)$row['revision']];
 }
 function journeys_load(): array { return journeys_record()['page']; }
 function journeys_save(array $page, int $revision): bool {
@@ -65,8 +74,8 @@ function journeys_validate(array $page): ?string {
             $media($j['hero']??null);$fields($j['intro']??null,'eyebrow title');$strings($j['intro']['paragraphs']??null);$strings($j['intro']['regionCues']??null);
             if(isset($j['travelInformation']))$strings($j['travelInformation']);
             $gateway=$j['slug']==='cultural-gateway';$fields($j['experience']??null,'eyebrow title body');$items=$list($j['experience']['items']??null);
-            if(count($items)!==($gateway?3:6))throw new Exception('Incorrect experience count');
-            foreach($items as $i){$fields($i,'title body');if(!is_int($i['order']??null)||$i['order']<0)throw new Exception('Invalid order');$media($i['image']??null);if($gateway||isset($i['slides'])){if(count($list($i['slides']??null))!==4)throw new Exception('Exactly four slides required');foreach($i['slides'] as $m)$media($m);}}
+            if($gateway ? !in_array(count($items),[3,4],true) : count($items)!==6)throw new Exception('Incorrect experience count');
+            foreach($items as $i){$fields($i,'title body');if(!is_int($i['order']??null)||$i['order']<0)throw new Exception('Invalid order');$media($i['image']??null);if(isset($i['layout']) && $i['layout']!=='panorama')throw new Exception('Invalid experience layout');if(($gateway && ($i['layout']??'')!=='panorama')||isset($i['slides'])){if(count($list($i['slides']??null))!==4)throw new Exception('Exactly four slides required');foreach($i['slides'] as $m)$media($m);}}
             $fields($j['gallery']??null,'eyebrow title body');$gallery=$list($j['gallery']['items']??null);if(!$gateway&&count($gallery)!==6)throw new Exception('Six gallery images required');foreach($gallery as $m)$media($m);
             $fields($j['story']??null,'eyebrow title');$strings($j['story']['paragraphs']??null);$media($j['story']['image']??null);
             $gtk=$list($j['goodToKnow']??null);if(count($gtk)!==($gateway?5:4))throw new Exception('Incorrect good-to-know count');foreach($gtk as $i)$fields($i,'title body icon');

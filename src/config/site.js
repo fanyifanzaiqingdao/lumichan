@@ -9,7 +9,7 @@ export const SITE = {
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '',
   // Contact location; legal registration is separately reviewed in homepage.legalIdentity.
   address:
-    'No. 140, Annex of Tianfu Avenue, Chengdu High-tech Zone, Chengdu, Sichuan, China',
+    'No. 140, Annex to No. 198 Shijicheng Road, Chengdu High-tech Zone, Chengdu, Sichuan, China',
   whatsappPrefill: "Hi Lumichan! I'd like to book a consultation.",
 }
 

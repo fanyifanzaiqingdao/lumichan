@@ -458,6 +458,28 @@
                 "replacementStatus": "concept"
               }
             ]
+          },
+          {
+            "title": "Popular Cities",
+            "body": "Other destinations in China, including Shanghai, Xinjiang, Yunnan and Guizhou, may also be tailored on request after local arrangements are checked.",
+            "order": 4,
+            "layout": "panorama",
+            "image": {
+              "assetId": "v4-popular-cities",
+              "src": "/images/lumichan-v4/city-discovery-popular-cities.webp",
+              "mobileSrc": "",
+              "alt": "Illustrated panorama of Shanghai, Xinjiang, Yunnan and Guizhou",
+              "caption": "Shanghai · Xinjiang · Yunnan · Guizhou",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Lumichan 4.0 handoff, 2026-11-20; AI illustration",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
           }
         ]
       },

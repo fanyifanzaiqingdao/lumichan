@@ -1,10 +1,11 @@
+import { canonicalJourneyId } from './inquiryNavigation.js'
 export const JOURNEY_SLUGS = ['cultural-gateway', 'western-sichuan-private-road-trip', 'deep-cultural-journey']
-export const journeySlug = value => value === 'chengdu-cultural-gateway' ? 'cultural-gateway' : value
+export const journeySlug = canonicalJourneyId
 export function journeyPath(slug) { return '/journeys' + (slug ? '/' + journeySlug(slug) : '') }
 export function journeyInquiry(journey, sourcePage = journeyPath(journey?.slug)) {
   const params = new URLSearchParams({ sourcePage })
   if (journey) { params.set('journey', journey.inquiryJourneyId || journey.slug); params.set('journey_name', journey.title) }
-  return '/traveler?' + params.toString() + '#inquiry'
+  return '/traveler/contact?' + params.toString()
 }
 export const ordered = list => [...(list || [])].sort((a,b) => (a.order || 0) - (b.order || 0))
 export function usableJourneysPage(page) {

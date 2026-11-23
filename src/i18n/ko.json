@@ -1135,7 +1135,7 @@
   "Why 条目（每行：标题 | 描述）": "항목 (한 줄에 하나: 제목 | 설명)",
   "Permanently delete this conversation and your saved contact details?": "이 대화와 저장된 연락처 정보를 영구적으로 삭제하시겠습니까?",
   "Trail hike": "트레일 하이킹",
-  "Starting reference": "시작 참고가",
+  "Starting reference": "참고 시작 가격",
   "Kashgar City Center": "카슈가르 시내 중심",
   "Full name *": "성명 *",
   "图片授权记录": "이미지 사용 권한 기록",
@@ -2230,5 +2230,17 @@
   "精选旅程简介": "추천 여정 소개",
   "Private Road Journey": "프라이빗 로드 여행",
   "Flexible Route": "유연한 경로",
-  "Customizable Duration": "맞춤 여행 기간"
+  "Customizable Duration": "맞춤 여행 기간",
+  "Country / region *": "국가 / 지역 *",
+  "Enter your country or region.": "국가 또는 지역을 입력해 주세요.",
+  "Travel months (optional)": "여행 월 (선택)",
+  "Number of travelers (optional)": "여행 인원 (선택)",
+  "Previous year": "이전 연도",
+  "Next year": "다음 연도",
+  "Remove": "삭제",
+  "City Discovery": "도시 탐방",
+  "Heritage Journey": "문화유산 여행",
+  "Close details": "상세 닫기",
+  "Custom quote": "맞춤 견적",
+  "Popular Cities": "인기 도시"
 }

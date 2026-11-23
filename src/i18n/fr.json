@@ -1135,7 +1135,7 @@
   "Why 条目（每行：标题 | 描述）": "Éléments Pourquoi (un par ligne : titre | description)",
   "Permanently delete this conversation and your saved contact details?": "Supprimer définitivement cette conversation et vos coordonnées enregistrées ?",
   "Trail hike": "Randonnée sur sentier",
-  "Starting reference": "Référence de départ",
+  "Starting reference": "Prix de départ indicatif",
   "Kashgar City Center": "Centre-ville de Kashgar",
   "Full name *": "Nom complet *",
   "图片授权记录": "Registre d'autorisation d'image",
@@ -2230,5 +2230,17 @@
   "首屏图片": "Image d'écran d'accueil",
   "Private Road Journey": "Voyage privé par la route",
   "Flexible Route": "Itinéraire flexible",
-  "Customizable Duration": "Durée personnalisable"
+  "Customizable Duration": "Durée personnalisable",
+  "Country / region *": "Pays / région *",
+  "Enter your country or region.": "Indiquez votre pays ou région.",
+  "Travel months (optional)": "Mois de voyage (facultatif)",
+  "Number of travelers (optional)": "Nombre de voyageurs (facultatif)",
+  "Previous year": "Année précédente",
+  "Next year": "Année suivante",
+  "Remove": "Supprimer",
+  "City Discovery": "Découverte des villes",
+  "Heritage Journey": "Voyage au cœur du patrimoine",
+  "Close details": "Fermer les détails",
+  "Custom quote": "Devis personnalisé",
+  "Popular Cities": "Villes populaires"
 }

@@ -6,7 +6,6 @@ import { Link } from '../i18n/router.jsx'
 import SoftImage from '../components/SoftImage.jsx'
 import defaultHomepage from '../data/homepage.js'
 import { track } from '../lib/analytics.js'
-import InquiryForm from './InquiryForm.jsx'
 import BookingPolicy from '../components/BookingPolicy.jsx'
 import JourneyGallery from '../components/JourneyGallery.jsx'
 import JourneyStories from '../components/JourneyStories.jsx'
@@ -53,7 +52,7 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState(0)
   const [content, setContent] = useState(defaultHomepage)
   const [serviceDetails, setServiceDetails] = useState(servicesPageSeed.services)
-  const [serviceMediaReady, setServiceMediaReady] = useState(false)
+  const [serviceMediaReady, setServiceMediaReady] = useState(true)
 
   useEffect(() => {
     let cancelled = false
@@ -116,7 +115,7 @@ export default function Home() {
           <h1 className="font-serif"><SentenceLines text={hero.title} /></h1>
           <p className="home-hero__subtitle">{t(hero.subtitle)}</p>
           <div className="home-hero__actions">
-            <Link to={hero.primaryCta?.href || '/traveler#inquiry'} className="btn btn-gold" onClick={() => track('cta_click', { label: 'Plan my journey', destination: '/traveler#inquiry', section: 'hero' })}>{t(hero.primaryCta?.label || 'Plan my journey')}</Link>
+            <Link to={hero.primaryCta?.href || '/traveler/contact'} className="btn btn-gold" onClick={() => track('cta_click', { label: 'Plan my journey', destination: '/traveler/contact', section: 'hero' })}>{t(hero.primaryCta?.label || 'Plan my journey')}</Link>
             <Link to={hero.secondaryCta?.href || '/traveler/services'} className="btn btn-ghost" onClick={() => track('cta_click', { label: 'Explore services', destination: '/traveler/services', section: 'hero' })}>{t(hero.secondaryCta?.label || 'Explore services')}</Link>
           </div>
           <ul className="home-hero__trust">
@@ -151,7 +150,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="section-cta"><Link to="/traveler#inquiry" className="btn btn-forest">{t("Plan my journey ")}<span aria-hidden="true">→</span></Link></div>
+          <div className="section-cta"><Link to="/traveler/contact" className="btn btn-forest">{t("Plan my journey ")}<span aria-hidden="true">→</span></Link></div>
         </div>
       </section>
 
@@ -214,7 +213,7 @@ export default function Home() {
           <div className="home-why__items">
             {whyItems.slice(0, 4).map(([title, body]) => <article key={title}><h3>{t(title)}</h3><p>{t(body)}</p></article>)}
           </div>
-          <div className="home-why__cta"><Link to="/traveler#inquiry" className="btn btn-gold">{t("Plan my journey ")}<span aria-hidden="true">→</span></Link></div>
+          <div className="home-why__cta"><Link to="/traveler/contact" className="btn btn-gold">{t("Plan my journey ")}<span aria-hidden="true">→</span></Link></div>
         </div>
       </section>
 
@@ -260,7 +259,7 @@ export default function Home() {
           <p><SentenceLines text={copy.inquiry.intro} /></p>
           <p><SentenceLines text={copy.inquiry.reassurance} /></p>
         </div>
-        <details className="home-inquiry__expand"><summary className="btn btn-forest">{t("Start planning my journey")} →</summary><InquiryForm services={services} track={track} config={{ ...defaultHomepage.formConfig, ...content.formConfig }} /></details>
+        <Link className="btn btn-forest" to="/traveler/contact">{t("Start planning my journey")} →</Link>
         </div>
       </section>
     </div>

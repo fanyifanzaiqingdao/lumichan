@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS `inquiries` (
   `preferred_contact` varchar(20) NOT NULL,
   `contact_handle` varchar(80) NOT NULL DEFAULT '',
   `country` varchar(100) NOT NULL DEFAULT '',
-  `travelers` smallint unsigned NOT NULL,
+  `travelers` smallint unsigned DEFAULT NULL,
   `travel_dates` varchar(100) NOT NULL,
   `destinations` varchar(200) NOT NULL DEFAULT '',
   `preferred_service` varchar(100) NOT NULL DEFAULT '',
