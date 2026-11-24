@@ -34,7 +34,9 @@ try {
     }
     $id=support_text($b['id'] ?? '',32,true);
     db()->beginTransaction(); $row=support_conversation($id,true);
-    if ($action==='claim') {
+    if ($action==='reopen') {
+        support_reopen($row,$staff);
+    } elseif ($action==='claim') {
         if ($row['state']==='closed') throw new InvalidArgumentException('会话已结束');
         if ($row['assignee']!=='' && $row['assignee']!==$staff['email']) throw new InvalidArgumentException('会话已由其他员工接待');
         if ($row['state']==='human' && $row['assignee']===$staff['email']) { db()->commit(); api_json(200,['ok'=>true,'conversation'=>support_snapshot($row,true)]); }
@@ -44,7 +46,10 @@ try {
         if ($row['state']!=='human' || $row['assignee']!==$staff['email']) throw new InvalidArgumentException('请先接管会话');
         $text=support_text($b['text'] ?? '',4000,true); $request=support_text($b['request_id'] ?? '',64,true);
         if(!preg_match('/^[a-zA-Z0-9-]{16,64}$/',$request)) throw new InvalidArgumentException('Invalid message ID');
-        if(!support_query('SELECT id FROM support_messages WHERE conversation_id=? AND request_id=?',[$id,$request])->fetchColumn()) support_message($id,'agent',$text,$staff['email'],$request);
+        if(!support_query('SELECT id FROM support_messages WHERE conversation_id=? AND request_id=?',[$id,$request])->fetchColumn()) {
+            support_message($id,'agent',$text,$staff['email'],$request);
+            if (filter_var($row['email'],FILTER_VALIDATE_EMAIL)) support_followup_queue($id);
+        }
     } elseif ($action==='close') {
         if ($row['assignee']!=='' && $row['assignee']!==$staff['email']) throw new InvalidArgumentException('仅当前接待人可结束会话');
         support_query("UPDATE support_conversations SET state='closed',updated_at=UTC_TIMESTAMP() WHERE id=?",[$id]);

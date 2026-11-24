@@ -7,9 +7,9 @@
     "services": {
       "eyebrow": "Our Services",
       "title": "Travel Your Way.",
-      "intro": "Choose the level of help that fits you, from an independent plan to a private journey with every detail coordinated.",
-      "reassurance": "Flexible plans. Clear costs. Fewer worries.",
-      "disclaimer": "Booking and cancellation terms vary by service. View the applicable terms before booking."
+      "intro": "Choose the level of support that suits your journey, from independent planning to a private road trip or a fully tailored experience.",
+      "reassurance": "",
+      "disclaimer": "Planning is priced per trip. Road Trip and Signature show starting references; the final pricing basis, inclusions and booking terms are confirmed in your written quote."
     },
     "journeys": {
       "eyebrow": "Discover China",
@@ -82,14 +82,14 @@
       "id": "planning",
       "number": "01",
       "title": "Journey Planning & Local Support",
-      "summary": "A practical itinerary, pre-trip guidance and a local contact when you need help on the road.",
+      "summary": "A personalized itinerary, digital planning booklet and online help for travelers who lead their own trip.",
       "image": "/images/home-v22/ai_teahouse_planning.webp",
       "imageAlt": "AI illustration of a traveler discussing plans in a teahouse",
       "price": "From USD 99",
       "booking": "One free date change before your trip starts.",
       "href": "/traveler/services#planning-support",
       "unit": "/ trip",
-      "priceNote": "1–5 days: USD 99 · 6–10 days: USD 199",
+      "priceNote": "Final price depends on trip length.",
       "imageCaption": "I plan. You support.",
       "includedHighlights": [
         "Personalized itinerary",
@@ -136,25 +136,26 @@
       },
       "detailPageUrl": "/traveler/services#planning-support",
       "titleLinkEnabled": true,
-      "imageLinkEnabled": true
+      "imageLinkEnabled": true,
+      "ctaLabel": "Explore planning"
     },
     {
       "id": "road-trip",
       "number": "02",
       "title": "Private Road Trip",
-      "summary": "Your own car. Your own pace. We plan the route, arrange private transport and coordinate the local details so you can focus on the journey.",
+      "summary": "Explore Tibetan culture across Western Sichuan with easier travel between remote stops. For a family city break, enjoy more comfort and flexibility at your own pace.",
       "image": "/images/home-v22/ai_private_road_trip_offroad_v2.webp",
       "imageAlt": "AI illustration of an off-road SUV on a winding road in Western Sichuan",
       "price": "From USD 299",
       "booking": "One free date change with 7+ days’ notice.",
       "href": "/traveler/services#private-road-trip",
       "unit": "Starting reference",
-      "priceNote": "Final pricing basis confirmed in your written quote",
+      "priceNote": "Final pricing basis and inclusions are confirmed in your written quote.",
       "imageCaption": "Give me the car.",
       "includedHighlights": [
-        "Private vehicle",
+        "Your own SUV",
         "English-speaking driver",
-        "Pre-trip & road support"
+        "Independent small group"
       ],
       "imageFocalPoint": "50% 50%",
       "media": {
@@ -201,25 +202,46 @@
       "unitApproved": false,
       "detailPageUrl": "/traveler/services#private-road-trip",
       "titleLinkEnabled": true,
-      "imageLinkEnabled": true
+      "imageLinkEnabled": true,
+      "ctaLabel": "Plan my road trip",
+      "photoEyebrow": "02 / Independent small-group travel",
+      "photoSubtitle": "Take the open road at your own pace.",
+      "introEyebrow": "A journey that moves with you",
+      "facts": [
+        {
+          "label": "Vehicle",
+          "title": "Your own SUV",
+          "body": "Dedicated to your group on the agreed journey."
+        },
+        {
+          "label": "People",
+          "title": "English-speaking driver",
+          "body": "With you throughout the confirmed route."
+        },
+        {
+          "label": "Journey",
+          "title": "Independent small group",
+          "body": "Your route, pace and stops planned around you."
+        }
+      ]
     },
     {
       "id": "signature",
       "number": "03",
       "title": "Signature Private Journey",
-      "summary": "A personal itinerary, private arrangements and cultural experiences shaped around what matters to you.",
+      "summary": "Elevated with tailored comfort, expert guidance and local access. Ideal for hosting business guests, seeking specialist local connections, or simply traveling with greater ease.",
       "image": "/images/lumichan-v4/signature-arrival-ai.webp",
       "imageAlt": "AI illustration of travelers welcomed beside a private vehicle",
       "price": "From USD 699",
       "booking": "One free date change with 14+ days’ notice.",
       "href": "/traveler/services#signature-private-journey",
       "unit": "Starting reference",
-      "priceNote": "Final pricing basis confirmed in your written quote",
+      "priceNote": "Final pricing basis and inclusions are confirmed in your written quote.",
       "imageCaption": "Design it all.",
       "includedHighlights": [
-        "One-to-one planning",
-        "Private vehicle",
-        "Personal cultural experiences"
+        "Vehicle & driver",
+        "English-speaking guide",
+        "Local connections"
       ],
       "imageFocalPoint": "50% 50%",
       "media": {
@@ -266,13 +288,34 @@
       "unitApproved": false,
       "detailPageUrl": "/traveler/services#signature-private-journey",
       "titleLinkEnabled": true,
-      "imageLinkEnabled": true
+      "imageLinkEnabled": true,
+      "ctaLabel": "Design my journey",
+      "photoEyebrow": "03 / Elevated private travel",
+      "photoSubtitle": "More personal. More possible.",
+      "introEyebrow": "Designed around your brief",
+      "facts": [
+        {
+          "label": "Vehicle",
+          "title": "Vehicle & driver",
+          "body": "Carefully selected English-speaking driver and vehicle, as quoted."
+        },
+        {
+          "label": "Guide",
+          "title": "English-speaking guide",
+          "body": "Special-interest guidance shaped around your plans."
+        },
+        {
+          "label": "Access",
+          "title": "Local connections",
+          "body": "Introductions and resources coordinated for your requests."
+        }
+      ]
     },
     {
       "id": "education",
       "number": "04",
       "title": "Educational & Cultural Journeys",
-      "summary": "Tailored learning, cultural exchange and meaningful encounters in China. Minimum 6 travelers; program pricing by quotation.",
+      "summary": "Tailored learning and cultural exchange for schools, universities and organizations.",
       "image": "/images/home-revision2/education.jpg",
       "imageAlt": "AI-generated illustration of European students learning Chinese calligraphy",
       "price": "Custom pricing",
@@ -280,7 +323,7 @@
       "href": "/traveler/services#educational-cultural-journeys",
       "limitedBadge": true,
       "unit": "Minimum 6 travelers",
-      "priceNote": "Programs for universities, schools and organizations",
+      "priceNote": "Minimum 6 travelers",
       "imageCaption": "We come to learn.",
       "includedHighlights": [
         "Custom study curriculum",
@@ -335,13 +378,14 @@
       },
       "detailPageUrl": "/traveler/services#educational-cultural-journeys",
       "titleLinkEnabled": false,
-      "imageLinkEnabled": false
+      "imageLinkEnabled": false,
+      "ctaLabel": "Discuss a program"
     }
   ],
   "journeys": [
     {
       "slug": "chengdu-cultural-gateway",
-      "title": "Cultural gateway",
+      "title": "City Discovery",
       "priceBadge": "From USD 299",
       "priceBadgeApproved": true,
       "duration": "1 day",
@@ -359,11 +403,11 @@
     },
     {
       "slug": "western-sichuan-private-road-trip",
-      "title": "Western Sichuan Private Road Trip",
+      "title": "Western Sichuan Road Trip",
       "priceBadge": "From USD 899",
       "priceBadgeApproved": true,
       "duration": "5 days",
-      "summary": "Discover Tibetan culture and dramatic mountain scenery at your own pace.",
+      "summary": "Explore mountain valleys, open grasslands and Kham Tibetan culture at your own pace.",
       "tags": [
         "Nature",
         "Road Trip",
@@ -377,7 +421,7 @@
     },
     {
       "slug": "deep-cultural-journey",
-      "title": "Deep Cultural Journey",
+      "title": "Heritage Journey",
       "priceBadge": "",
       "priceBadgeApproved": false,
       "duration": "7-10 days",
@@ -397,19 +441,19 @@
   "whyItems": [
     [
       "Designed around you",
-      "We shape the route around your interests, pace and practical needs."
+      "Travel shaped around your interests and pace."
     ],
     [
-      "Clear scope from the start",
-      "Your proposal sets out the services, inclusions and price before booking."
+      "Clear scope",
+      "Services, inclusions and price explained before booking."
     ],
     [
       "Local coordination",
-      "We organize agreed transport, experiences and on-the-ground details."
+      "Agreed transport and experiences arranged locally."
     ],
     [
       "Support as you go",
-      "You know who to contact before and during your journey."
+      "A local contact before and during your journey."
     ]
   ],
   "whyImage": "/home/why-choose-travelers.jpg",
@@ -660,5 +704,6 @@
     "reviewedBy": "",
     "reviewedAt": "",
     "effectiveDate": ""
-  }
+  },
+  "sampleCopyRevision": "2026-11-24"
 }

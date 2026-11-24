@@ -1,3 +1,4 @@
+import { applySampleCopy } from '../lib/sampleCopy.js'
 import { publicContent } from '../lib/publicContent.js'
 import { useEffect, useState } from 'react'
 import { CalendarDays, MapPin, Mountain, Compass, BedDouble, Route, Landmark, SlidersHorizontal, ArrowUpRight, Check, CircleHelp } from 'lucide-react'
@@ -30,7 +31,7 @@ function Detail({journey:j}) {return <div className="jv-page jv-detail" data-jou
   </div>}
 export default function Journeys() {
  const {slug}=useParams(),location=useLocation();const [page,setPage]=useState(seed)
- useEffect(()=>{const controller=new AbortController();publicContent('/api/journeys.php',{signal:controller.signal}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(usableJourneysPage(data.page))setPage(data.page)}).catch(()=>{});return()=>controller.abort()},[])
+ useEffect(()=>{const controller=new AbortController();publicContent('/api/journeys.php',{signal:controller.signal}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(usableJourneysPage(data.page))setPage(applySampleCopy(data.page, 'journeys'))}).catch(()=>{});return()=>controller.abort()},[])
  const journeys=page.journeys.filter(j=>j.status==='published').map(j => ({...j, title: ({'Cultural Gateway':'City Discovery','Western Sichuan Private Road Trip':'Western Sichuan Road Trip','Deep Cultural Journey':'Heritage Journey'})[j.title] || j.title})), normalized=journeySlug(slug),selected=journeys.find(j=>j.slug===normalized)
  if(slug&&slug!==normalized)return <Navigate replace to={journeyPath(normalized)+location.search+location.hash}/>
  if(slug&&!selected)return <div className="jv-page jv-not-found"><h1>{t('Journey unavailable')}</h1><p>{t('This journey is not currently published. Explore our other journeys or contact us for help.')}</p><Link className="btn btn-gold" to="/journeys">{t('All Journeys')}</Link></div>

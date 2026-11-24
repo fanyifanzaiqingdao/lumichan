@@ -1,3 +1,4 @@
+import { applySampleCopy } from './sampleCopy.js'
 import defaults from '../data/homepage.js'
 
 export function normalizeHomepage(saved = {}) {
@@ -71,7 +72,7 @@ export function normalizeHomepage(saved = {}) {
   homepage.footer = { ...defaults.footer, ...saved.footer }
   homepage.legalIdentity = { ...defaults.legalIdentity, ...saved.legalIdentity }
   homepage.storySequences ??= defaults.storySequences
-  return homepage
+  return applySampleCopy({ ...homepage, sampleCopyRevision: saved.sampleCopyRevision }, 'homepage')
 }
 
 export function journeyPriceBadge(journey) {

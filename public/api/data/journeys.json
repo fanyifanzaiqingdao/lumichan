@@ -133,9 +133,9 @@
         }
       }
     ],
-    "finalTitle": "We’re here to help you find the right journey.",
-    "finalBody": "Tell us what draws you to China. We will help shape a private journey around your interests.",
-    "ctaLabel": "Plan This Journey",
+    "finalTitle": "Your Journey Starts Here.",
+    "finalBody": "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there.",
+    "ctaLabel": "Start planning my journey",
     "finalImage": {
       "assetId": "road-footer-illustrative",
       "src": "/images/journeys-v7/road-footer-illustrative-hero.webp",
@@ -156,12 +156,12 @@
   "journeys": [
     {
       "slug": "cultural-gateway",
-      "title": "Cultural Gateway",
-      "eyebrow": "SICHUAN · CHONGQING · CULTURAL EXPERIENCES",
+      "title": "City Discovery",
+      "eyebrow": "CITY LIFE & LOCAL EXPERIENCES",
       "subtitle": "",
-      "body": "From Chengdu’s panda encounters and tea houses to Chongqing’s riverside neighborhoods, explore Sichuan and Chongqing through food, performance and nearby heritage at a pace shaped around you.",
-      "seoTitle": "Cultural Gateway",
-      "seoDescription": "From Chengdu’s panda encounters and tea houses to Chongqing’s riverside neighborhoods, explore Sichuan and Chongqing through food, performance and nearby heritage at a pace shaped around you.",
+      "body": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights.",
+      "seoTitle": "City Discovery",
+      "seoDescription": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights.",
       "status": "published",
       "inquiryJourneyId": "cultural-gateway",
       "hero": {
@@ -595,37 +595,37 @@
       },
       "goodToKnow": [
         {
+          "icon": "calendar",
           "title": "Best Time to Go",
-          "body": "Spring (Mar–May) and autumn (Sep–Nov) are popular.",
-          "icon": "sun"
+          "body": "Spring (Mar–May) and autumn (Sep–Nov) are popular."
         },
         {
+          "icon": "route",
           "title": "Trip Duration",
-          "body": "Flexible and shaped around your plans.",
-          "icon": "clock"
+          "body": "Flexible and shaped around your plans."
         },
         {
+          "icon": "start",
           "title": "Starting Point",
-          "body": "Chengdu (also available from Chongqing).",
-          "icon": "map-pin"
+          "body": "Chengdu (also available from Chongqing)."
         },
         {
-          "title": "Inclusions",
-          "body": "Private transport, local guides and selected experiences, as agreed in your proposal.",
-          "icon": "check"
+          "icon": "compass",
+          "title": "Best for",
+          "body": "Families and first-time visitors to Sichuan."
         },
         {
+          "icon": "custom",
           "title": "Can Be Customized",
-          "body": "Yes — tell us your interests and we’ll tailor the journey.",
-          "icon": "adjustments"
+          "body": "Yes — tell us your interests and we’ll tailor the journey."
         }
       ],
       "cta": {
-        "title": "Plan Your Cultural Gateway",
+        "title": "Your Journey Starts Here.",
         "paragraphs": [
-          "Tell us which places and experiences interest you. We will propose a private journey around your plans."
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
         ],
-        "primaryLabel": "Plan This Journey",
+        "primaryLabel": "Start planning my journey",
         "secondaryLabel": "Ask for a Quote",
         "note": "",
         "image": {
@@ -650,12 +650,12 @@
     },
     {
       "slug": "western-sichuan-private-road-trip",
-      "title": "Western Sichuan Private Road Trip",
-      "eyebrow": "A JOURNEY INTO WESTERN SICHUAN",
-      "subtitle": "Where the Road Meets Tibetan Culture.",
-      "body": "Follow the road west from Chengdu into the highlands of western Sichuan. Cross dramatic mountain valleys, open grasslands and Jiarong Tibetan villages, then discover Kham Tibetan traditions around Tagong and Kangding.",
-      "seoTitle": "Western Sichuan Private Road Trip",
-      "seoDescription": "Follow the road west from Chengdu into the highlands of western Sichuan. Cross dramatic mountain valleys, open grasslands and Jiarong Tibetan villages, then discover Kham Tibetan traditions around Tagong and Kangding.",
+      "title": "Western Sichuan Road Trip",
+      "eyebrow": "SCENIC ROADS & HIGHLANDS",
+      "subtitle": "",
+      "body": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace.",
+      "seoTitle": "Western Sichuan Road Trip",
+      "seoDescription": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace.",
       "status": "published",
       "inquiryJourneyId": "western-sichuan-private-road-trip",
       "hero": {
@@ -688,7 +688,7 @@
       },
       "experience": {
         "eyebrow": "WHAT YOU’LL EXPERIENCE",
-        "title": "A Journey Through Mountains, Culture and Freedom.",
+        "title": "A Journey Through Nature & Tibetan Culture",
         "body": "The best part of a road trip is not simply where you arrive, but everything you discover along the way.",
         "items": [
           {
@@ -926,10 +926,8 @@
         "eyebrow": "BEYOND THE VIEW",
         "title": "More Than Just a Road Trip.",
         "paragraphs": [
-          "A road trip is about having the freedom to experience a place, not simply passing through it.",
-          "Pause when a valley opens up. Spend more time in a traditional village. Take in the changing light across the grasslands, or discover a place you never expected to find.",
-          "With a private vehicle and a thoughtfully planned route, you can travel at your own pace, explore beyond the usual stops and experience the landscapes and cultures of Western Sichuan more closely.",
-          "Because sometimes, the most memorable moments happen between destinations."
+          "A road trip is more than the miles you cover. Stop for a mountain view, wander through a traditional village, or watch the light shift across the grasslands.",
+          "With a private vehicle and a flexible route, explore Western Sichuan at your own pace — and make room for the moments in between."
         ],
         "image": {
           "assetId": "road-grassland-illustrative",
@@ -950,33 +948,37 @@
       },
       "goodToKnow": [
         {
-          "title": "Best Season",
-          "body": "Weather and scenery change throughout the year. We’ll help you choose suitable travel dates and plan your route around seasonal conditions.",
-          "icon": "sun"
+          "icon": "calendar",
+          "title": "Best Time to Go",
+          "body": "We’ll help you choose travel dates around seasonal weather and road conditions."
         },
         {
+          "icon": "route",
           "title": "Altitude",
-          "body": "Some destinations are at high elevation. We plan a sensible travel pace and allow time for adjustment. Let us know about any altitude concerns before your journey.",
-          "icon": "mountain"
+          "body": "Some stops are at high elevation. We build in time to adjust along the way."
         },
         {
-          "title": "Accommodation",
-          "body": "Overnight stays are arranged along the route, with accommodation options selected according to location, availability and your preferred comfort level.",
-          "icon": "home"
+          "icon": "start",
+          "title": "Trip Duration",
+          "body": "Flexible, depending on the route and stops you choose."
         },
         {
-          "title": "Tailor-Made",
-          "body": "This suggested route is a starting point, not a fixed formula. Destinations, stops and travel pace can be adjusted around your interests, schedule and road conditions.",
-          "icon": "adjustments"
+          "icon": "compass",
+          "title": "Starting Point",
+          "body": "Chengdu."
+        },
+        {
+          "icon": "custom",
+          "title": "Best for",
+          "body": "Travelers who enjoy mountain scenery, Tibetan culture and a flexible road trip."
         }
       ],
       "cta": {
-        "title": "Let the Road Take You Further.",
+        "title": "Your Journey Starts Here.",
         "paragraphs": [
-          "From spectacular mountain scenery to meaningful cultural encounters, your Western Sichuan journey starts with the road you choose.",
-          "Tell us what you want to discover. We’ll design a private journey around your interests, travel dates and preferred pace."
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
         ],
-        "primaryLabel": "Plan This Journey",
+        "primaryLabel": "Start planning my journey",
         "secondaryLabel": "Ask for a Quote",
         "note": "All itineraries are subject to weather, road conditions, seasonal access and local arrangements.",
         "image": {
@@ -996,7 +998,7 @@
           "replacementStatus": "concept"
         }
       },
-      "goodToKnowTitle": "Travel With Confidence.",
+      "goodToKnowTitle": "Good to Know",
       "featuredBody": "Explore mountain roads, Jiarong villages and Kham culture around Tagong and Kangding at your own pace.",
       "travelInformation": [
         "Private Road Journey",
@@ -1006,12 +1008,12 @@
     },
     {
       "slug": "deep-cultural-journey",
-      "title": "Deep Cultural Journey",
-      "eyebrow": "A DEEPER WAY TO DISCOVER CHINESE CULTURE",
+      "title": "Heritage Journey",
+      "eyebrow": "HISTORY & LIVING HERITAGE",
       "subtitle": "Discover China's Cultural Depth Through Sichuan.",
-      "body": "From the ancient Shu civilization and the legacy of Shu-Han to Daoist philosophy, Buddhist heritage and the living traditions of western Sichuan, explore the many cultural layers that make this region a remarkable window into China.",
-      "seoTitle": "Deep Cultural Journey",
-      "seoDescription": "From the ancient Shu civilization and the legacy of Shu-Han to Daoist philosophy, Buddhist heritage and the living traditions of western Sichuan, explore the many cultural layers that make this region a remarkable window into China.",
+      "body": "Discover the ancient Shu civilization, the Shu-Han legacy, Daoist philosophy, Buddhist heritage and the living traditions that reveal China's cultural depth.",
+      "seoTitle": "Heritage Journey",
+      "seoDescription": "Discover the ancient Shu civilization, the Shu-Han legacy, Daoist philosophy, Buddhist heritage and the living traditions that reveal China's cultural depth.",
       "status": "published",
       "inquiryJourneyId": "deep-cultural-journey",
       "hero": {
@@ -1043,8 +1045,8 @@
       },
       "experience": {
         "eyebrow": "WHAT YOU’LL EXPERIENCE",
-        "title": "Explore the Cultural Layers of Sichuan",
-        "body": "Discover the civilizations, philosophies and traditions that have shaped this remarkable region.",
+        "title": "One Region. Many Cultural Worlds.",
+        "body": "Explore Sichuan’s ancient legacies and sacred traditions, alongside the living cultures of Tibetan and Qiang communities.",
         "items": [
           {
             "title": "Ancient Shu Civilization",
@@ -1304,32 +1306,37 @@
       },
       "goodToKnow": [
         {
-          "title": "Best Time to Travel",
-          "body": "We recommend the best timing based on the regions, cultural sites and experiences you want to explore. Seasonal conditions and local schedules may influence the final itinerary.",
-          "icon": "sun"
+          "icon": "calendar",
+          "title": "Best Time to Go",
+          "body": "Spring (Mar–May) and autumn (Sep–Nov) are popular."
         },
         {
-          "title": "Travel Between Regions",
-          "body": "Cultural highlights are spread across the Sichuan Basin and surrounding highlands. We carefully plan routes and travel times to connect different destinations without making the journey feel rushed.",
-          "icon": "mountain"
+          "icon": "route",
+          "title": "Trip Duration",
+          "body": "Flexible and shaped around your plans."
         },
         {
-          "title": "Access & Activities",
-          "body": "Site access, cultural visits and hands-on activities depend on local opening hours, availability and permission. We coordinate arrangements in advance and respect local customs and traditions.",
-          "icon": "home"
+          "icon": "start",
+          "title": "Starting Point",
+          "body": "Chengdu (also available from Chongqing)."
         },
         {
-          "title": "Tailor-Made",
-          "body": "Your journey is shaped around your interests, travel dates and preferred pace. From cultural themes to destinations and experiences, we work with you to create a journey that feels personal and meaningful.",
-          "icon": "adjustments"
+          "icon": "compass",
+          "title": "Best for",
+          "body": "Travelers seeking to explore Chinese culture in greater depth."
+        },
+        {
+          "icon": "custom",
+          "title": "Can Be Customized",
+          "body": "Yes — tell us your interests and we’ll tailor the journey."
         }
       ],
       "cta": {
-        "title": "Plan Your Deep Cultural Journey",
+        "title": "Your Journey Starts Here.",
         "paragraphs": [
-          "Tell us which cultural layers interest you. We will shape a practical journey around the places, stories and experiences that matter to you."
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
         ],
-        "primaryLabel": "PLAN THIS JOURNEY",
+        "primaryLabel": "Start planning my journey",
         "secondaryLabel": "ASK FOR A QUOTE",
         "note": "",
         "image": {
@@ -1349,8 +1356,9 @@
           "replacementStatus": "concept"
         }
       },
-      "goodToKnowTitle": "A Thoughtful Journey, Planned Around You.",
+      "goodToKnowTitle": "Good to Know",
       "featuredBody": "Explore Daoist heritage, Tibetan traditions and Shu-Han/Bashu history across Sichuan."
     }
-  ]
+  ],
+  "sampleCopyRevision": "2026-11-24"
 }

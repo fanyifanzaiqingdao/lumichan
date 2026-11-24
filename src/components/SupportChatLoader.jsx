@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MessageCircle } from 'lucide-react'
 import { useLocation } from '../i18n/router.jsx'
 import { t } from '../i18n/runtime.js'
@@ -18,6 +18,9 @@ export default function SupportChatLoader() {
       setChat(() => module.default)
     } catch { setError(true) } finally { setLoading(false) }
   }
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('chat') === '1') open()
+  }, [])
   if (Chat) return <Chat initiallyOpen />
   if (!(pathname === '/' || pathname.startsWith('/traveler'))) return null
   return <div className="lc-chat">

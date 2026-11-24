@@ -26,6 +26,15 @@ function safeList(items, fallback) {
   return Array.isArray(items) ? items : fallback
 }
 
+function HeroTitle({ text }) {
+  const translated = String(t(text))
+  const standard = translated.replace(/\s+/g, ' ').trim()
+  if (/^Explore China More Deeply\.\s*Travel With Confidence\.?$/i.test(standard)) {
+    return <><span>Explore China</span><span>More Deeply.</span><em><span>Travel With</span><span>Confidence.</span></em></>
+  }
+  return <SentenceLines text={text} />
+}
+
 function SentenceLines({ text }) {
   return String(t(text)).split(/\n+|(?<=[.!?])\s+/).map((line, index) => (
     <span className="sentence-line" key={index}>{t(index > 0 && ' ')}{t(line)}</span>
@@ -110,11 +119,11 @@ export default function Home() {
         </div>
         <div className="section home-hero__content">
           <p className="eyebrow">{t(hero.eyebrow)}</p>
-          <h1 className="font-serif"><SentenceLines text={hero.title} /></h1>
-          <p className="home-hero__subtitle">{t(hero.subtitle)}</p>
+          <h1 className="font-serif"><HeroTitle text={hero.title} /></h1>
+          <p className="home-hero__subtitle sr-only">{t(hero.subtitle)}</p>
           <div className="home-hero__actions">
-            <Link to={hero.primaryCta?.href || '/traveler/contact'} className="btn btn-gold" onClick={() => track('cta_click', { label: 'Plan my journey', destination: '/traveler/contact', section: 'hero' })}>{t(hero.primaryCta?.label || 'Plan my journey')}</Link>
-            <Link to={hero.secondaryCta?.href || '/traveler/services'} className="btn btn-ghost" onClick={() => track('cta_click', { label: 'Explore services', destination: '/traveler/services', section: 'hero' })}>{t(hero.secondaryCta?.label || 'Explore services')}</Link>
+            <Link to={hero.primaryCta?.href || '/traveler/contact'} className="btn btn-gold" onClick={() => track('cta_click', { label: 'Plan my journey', destination: '/traveler/contact', section: 'hero' })}>{t(hero.primaryCta?.label || 'Plan my journey')}<span aria-hidden="true">↗</span></Link>
+            <Link to={hero.secondaryCta?.href || '/traveler/services'} className="btn btn-ghost" onClick={() => track('cta_click', { label: 'Explore services', destination: '/traveler/services', section: 'hero' })}>{t(hero.secondaryCta?.label || 'Explore services')}<span aria-hidden="true">↗</span></Link>
           </div>
           <ul className="home-hero__trust">
             {safeList(hero.trustPoints, defaultHomepage.hero.trustPoints).map((point) => <li key={point}>{t(point)}</li>)}
@@ -174,8 +183,8 @@ export default function Home() {
             <article className={`service-feature service-feature--${service.id}${serviceMediaReady && !image ? ' service-feature--text-only' : ''}`} key={service.id}>
               <div className="service-feature__copy">
                 {(!featured || !image) && <h3 className="font-serif">{linkedTitle ? <Link to={href}>{t(service.title)}</Link> : t(service.title)}</h3>}
-                <p>{t(service.summary)}</p>
-                <ul className="service-feature__highlights">{safeList(service.includedHighlights, []).map((item) => <li key={item}>{t(item)}</li>)}</ul>
+                <p>{service.introEyebrow && <span className="eyebrow">{t(service.introEyebrow)}</span>}{t(service.summary)}</p>
+                <ul className="service-feature__highlights">{service.facts?.length ? service.facts.map(item => <li key={item.label}><span className="service-fact-label">{t(item.label)}</span><strong>{t(item.title)}</strong><p>{t(item.body)}</p></li>) : safeList(service.includedHighlights, []).map(item => <li key={item}>{t(item)}</li>)}</ul>
                 <div className="service-feature__price"><strong>{t(service.price)}</strong><span>{t(service.unit)}</span></div>
                 <p className="service-feature__price-note">{t(service.priceNote)}</p>
                 <details className="service-feature__policy">
@@ -184,13 +193,13 @@ export default function Home() {
                   <BookingPolicy service={service} version={content.bookingPolicyVersion} summary />
                 </details>
                 <div className="service-feature__actions">
-                  <Link to={`/traveler/contact?service=${encodeURIComponent(service.id)}`} className="btn btn-gold" onClick={() => track('cta_click', { service_id: service.id, section: 'services' })}>{t("Plan my journey ")}<span aria-hidden="true">→</span></Link>
+                  <Link to={`/traveler/contact?service=${encodeURIComponent(service.id)}`} className="btn btn-gold" onClick={() => track('cta_click', { service_id: service.id, section: 'services' })}>{t(service.ctaLabel || "Plan my journey")}<span aria-hidden="true">→</span></Link>
 
                 </div>
               </div>
               {(!serviceMediaReady || image) && <Visual to={linkedImage ? href : undefined} aria-label={t(linkedImage ? `View ${service.title}` : undefined)} className="service-feature__visual">
                 {image && <SoftImage src={image} alt={t(imageAlt)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={800} height={900} />}
-                {featured && <div className="service-feature__photo-title"><h3>{t(service.title)}</h3></div>}
+                {featured && <div className="service-feature__photo-title">{service.photoEyebrow && <p className="eyebrow">{t(service.photoEyebrow)}</p>}<h3>{t(service.title)}</h3>{service.photoSubtitle && <p>{t(service.photoSubtitle)}</p>}</div>}
                 <span className="service-feature__number" aria-hidden="true">{t(service.number || String(index + 1).padStart(2, '0'))}</span>
                 {service.media?.aiGenerated && <span className="ai-image-label">{t("AI-generated illustration")}</span>}
 
@@ -214,7 +223,6 @@ export default function Home() {
           <div className="home-why__items">
             {whyItems.slice(0, 4).map(([title, body]) => <article key={title}><h3>{t(title)}</h3><p>{t(body)}</p></article>)}
           </div>
-          <div className="home-why__cta"><Link to="/traveler/contact" className="btn btn-gold">{t("Plan my journey ")}<span aria-hidden="true">→</span></Link></div>
         </div>
       </section>
 
@@ -228,7 +236,7 @@ export default function Home() {
           <ol className="home-timeline">
             {steps.map(({ number, title, body, reassurance }) => <li key={number}><span className="home-timeline__number">{t(number)}</span><div><h3>{t(title)}</h3><p>{t(body)}</p><small>{t(reassurance)}</small></div></li>)}
           </ol>
-
+          <div className="home-why__cta"><Link to="/traveler/contact" className="btn btn-gold">{t("Plan my journey ")}<span aria-hidden="true">→</span></Link></div>
         </div>
       </section>
 
@@ -256,7 +264,7 @@ export default function Home() {
         <div className="section home-inquiry__layout">
         <div className="home-inquiry__intro">
           <p className="eyebrow">{t(copy.inquiry.eyebrow)}</p>
-          <h2 id="inquiry-heading" tabIndex={-1} className="font-serif"><HeadingText text={copy.inquiry.title} accent="Starts Here" /></h2>
+          <h2 id="inquiry-heading" tabIndex={-1} className="font-serif"><HeadingText text={copy.inquiry.title} accent="Starts Here." /></h2>
           <p><SentenceLines text={copy.inquiry.intro} /></p>
           <p><SentenceLines text={copy.inquiry.reassurance} /></p>
         </div>

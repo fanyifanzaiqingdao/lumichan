@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/_sample_copy.php';
 
 function homepage_is_placeholder(mixed $value): bool
 {
@@ -157,7 +158,7 @@ function homepage_upgrade(array $homepage): array
     $homepage['storySequences'] ??= $seed['storySequences'];
     $homepage['footer'] ??= $seed['footer'];
     $homepage['legalIdentity'] ??= $seed['legalIdentity'];
-    return $homepage;
+    return sample_copy_upgrade($homepage, 'homepage');
 }
 
 function homepage_policy_error(array $service, string $version): ?string

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/_sample_copy.php';
 function journeys_scope(): string {
     $scope = (string)(api_config()['content_environment'] ?? '');
     if (!in_array($scope, ['production', 'staging', 'local'], true)) throw new RuntimeException('Set content_environment in config.php');
@@ -28,7 +29,7 @@ function journeys_record(): array {
         }
     }
     unset($journey);
-    return ['page'=>$page, 'revision'=>(int)$row['revision']];
+    return ['page'=>sample_copy_upgrade($page, 'journeys'), 'revision'=>(int)$row['revision']];
 }
 function journeys_load(): array { return journeys_record()['page']; }
 function journeys_save(array $page, int $revision): bool {

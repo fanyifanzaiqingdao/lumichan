@@ -7,7 +7,7 @@
       "visible": true,
       "title": "Travel Your Way.\nGo Deeper.",
       "eyebrow": "Our travel services",
-      "body": "Three flexible service options for independent travelers, families and small groups.\nClear starting prices. Direct local contact. Tailored to you.",
+      "body": "Four flexible service options for independent travelers, families and groups.\nClear starting prices. Direct local contact. Tailored to you.",
       "ctaLabel": "Explore the services",
       "ctaUrl": "/traveler/services#services",
       "note": "All prices shown are starting references. Final pricing depends on your route, travel dates, group size and service needs.",
@@ -53,42 +53,42 @@
       "id": "services",
       "order": 3,
       "visible": true,
-      "title": "Choose Your Level of Support",
-      "eyebrow": "Travel your way",
-      "body": "From independent planning with local guidance to a fully designed private journey.",
+      "title": "Travel Your Way.",
+      "eyebrow": "Our Services",
+      "body": "Choose the support that fits your journey. Open a card for inclusions, imagery and booking terms.",
       "ctaLabel": "Plan My Journey",
       "ctaUrl": "/traveler/contact",
-      "note": "USD 99, USD 299 and USD 699 are starting references. Road Trip and Signature prices are not per-person or complete-package prices. The pricing basis and service scope are confirmed in your written quote."
+      "note": ""
     },
     {
       "id": "pricing",
       "order": 5,
       "visible": true,
       "title": "How Pricing Works",
-      "eyebrow": "How pricing works",
-      "body": "The prices shown above are starting prices. Your final quotation depends on your route, travel dates, number of travelers, vehicle type and service needs.",
+      "eyebrow": "A clear path to your trip",
+      "body": "",
       "ctaLabel": "Plan My Journey",
       "ctaUrl": "/traveler/contact",
       "items": [
         {
           "title": "Starting Price",
-          "body": "See the general range for each service."
+          "body": ""
         },
         {
           "title": "Your Needs",
-          "body": "Tell us your route, dates, group size and preferences."
+          "body": ""
         },
         {
           "title": "Final Quote",
-          "body": "Receive a clear, customized proposal."
+          "body": ""
         },
         {
           "title": "Confirm & Travel",
-          "body": "Once you’re happy, we confirm the details."
+          "body": ""
         }
       ],
-      "stripTitle": "Direct local booking. Clear service scope.",
-      "stripBody": "You book directly with the team designing and coordinating your journey."
+      "stripTitle": "",
+      "stripBody": ""
     },
     {
       "id": "vehicles",
@@ -96,16 +96,16 @@
       "visible": true,
       "title": "Our Vehicles & Drivers",
       "eyebrow": "Vehicles & drivers",
-      "body": "Road trips and private journeys can include English-speaking drivers and comfortable or premium SUVs selected for your route, group size and comfort needs.",
+      "body": "",
       "ctaLabel": "Plan My Journey",
       "ctaUrl": "/traveler/contact",
       "points": [
-        "Comfortable & Premium SUVs",
-        "English-Speaking Drivers",
-        "Vehicle Class Confirmed in Writing",
-        "On-the-Road Support"
+        "Comfortable SUVs",
+        "English-speaking drivers",
+        "Vehicle class confirmed in writing",
+        "On-the-road support"
       ],
-      "note": "Illustrative concepts only. Vehicle class and availability are confirmed for each route. Li Auto, ONVO L90 and Land Rover are examples, never guaranteed models."
+      "note": "Illustrative images. Vehicle class and availability are confirmed in your written quote."
     },
     {
       "id": "idea",
@@ -144,12 +144,12 @@
       "id": "reviews",
       "order": 7,
       "visible": true,
-      "title": "What Our Travelers Appreciate",
-      "eyebrow": "Guest reviews",
+      "title": "Moments a Journey Could Make Possible",
+      "eyebrow": "Guest reviews / illustrative preview",
       "body": "",
       "ctaLabel": "Plan My Journey",
       "ctaUrl": "/traveler/contact",
-      "note": "AI sample review text for layout preview only. These are not customer testimonials.",
+      "note": "AI-generated images and fictional sample words. These are experience examples, not real guest reviews.",
       "emptyText": "Traveler stories will appear here once their sources and photo permissions have been verified."
     },
     {
@@ -157,13 +157,13 @@
       "order": 8,
       "visible": true,
       "title": "Ready to Start Your Adventure?",
-      "eyebrow": "",
+      "eyebrow": "Your journey, your way",
       "body": "Tell us what you want to experience — we’ll design a private journey around you.",
       "ctaLabel": "Plan My Journey",
       "ctaUrl": "/traveler/contact",
-      "primaryLabel": "Book A Consultation ✦",
+      "primaryLabel": "Plan My Journey",
       "primaryUrl": "/traveler/contact",
-      "secondaryLabel": "Browse Itineraries",
+      "secondaryLabel": "",
       "secondaryUrl": "/traveler/itineraries"
     }
   ],
@@ -181,15 +181,13 @@
         "Better decisions, fewer travel mistakes"
       ],
       "included": [
-        "Personalized itinerary planning",
-        "Digital travel planning booklet",
+        "Personalized itinerary planning and a digital travel planning booklet",
         "Hotel and local transportation recommendations",
         "Help with payments, mobile connectivity and pre-trip preparation",
-        "Guidance on insurance and practical travel questions",
-        "Online assistance during your journey",
-        "Local recommendations when plans change"
+        "Guidance on travel insurance and practical questions",
+        "Online assistance during the journey and local recommendations when plans change"
       ],
-      "bestFor": "Independent travelers who want freedom with a trusted local contact.",
+      "bestFor": "Independent travelers who want freedom with a trusted local contact. Highlights Personal itinerary · Digital booklet · Local online support",
       "image": {
         "src": "/images/home-v22/ai_teahouse_planning.webp",
         "alt": "AI illustration: Journey Planning & Local Support",
@@ -199,7 +197,7 @@
         "authorized": false,
         "published": true
       },
-      "ctaLabel": "Plan My Trip",
+      "ctaLabel": "Plan with local support",
       "ctaUrl": "/traveler/contact?service=planning",
       "detailImage": {
         "src": "/images/services/planning.webp",
@@ -209,7 +207,10 @@
         "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
         "authorized": false,
         "published": true
-      }
+      },
+      "inclusionNote": "Planning support is priced per trip. Transport, hotels, insurance purchases and other third-party services are separate unless listed in your written quote.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Explore independently with a practical route in hand and local guidance when questions arise."
     },
     {
       "id": "road-trip",
@@ -225,15 +226,14 @@
         "A practical choice for families and small groups"
       ],
       "included": [
-        "Personalized route and pre-trip support",
+        "Personalized route planning and pre-trip support",
         "Private vehicle throughout the confirmed journey",
-        "English-speaking driver",
-        "Vehicle matched to route, group size and actual availability",
+        "English-speaking driver and vehicle matched to route, group size and availability",
         "Hotel and restaurant recommendations",
         "Booking assistance and local support on the road",
-        "Insurance, welcome meal and gift only as specified in the written quote"
+        "Insurance, welcome meal or gift only when included in the written quote"
       ],
-      "bestFor": "Travelers who want private transport and a flexible pace, especially on routes where local driving support helps.",
+      "bestFor": "Families and small groups seeking private transport and a flexible pace. Highlights Private vehicle · English-speaking driver · Route support",
       "image": {
         "src": "/images/home-v22/ai_private_road_trip_offroad_v2.webp",
         "alt": "AI illustration: Private Road Trip",
@@ -243,7 +243,7 @@
         "authorized": false,
         "published": true
       },
-      "ctaLabel": "Plan My Trip",
+      "ctaLabel": "Plan my road trip",
       "ctaUrl": "/traveler/contact?service=road-trip",
       "detailImage": {
         "src": "/images/services/interior.webp",
@@ -253,7 +253,10 @@
         "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
         "authorized": false,
         "published": true
-      }
+      },
+      "inclusionNote": "USD 299 is a starting reference, not a per-person or complete-package price. Accommodation, meals and third-party costs are included only when specified in your written quote.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Follow your own pace between destinations, with a dedicated vehicle and driver on the confirmed route."
     },
     {
       "id": "signature",
@@ -269,14 +272,14 @@
         "A smoother, richer travel experience"
       ],
       "included": [
-        "One-to-one journey planning and travel concierge",
+        "One-to-one journey planning and travel coordination",
         "Private vehicle and English-speaking driver in the agreed itinerary",
         "Guide or interpreter when quoted",
         "Selected hotels, restaurants and cultural experiences when quoted",
-        "Local experts and special-interest visits subject to availability",
-        "Insurance, priority support, welcome meal and gift only as specified in the written quote"
+        "Local specialists and special-interest visits subject to availability",
+        "Insurance, priority support, welcome meal or gift only when specified in the written quote"
       ],
-      "bestFor": "Travelers seeking privacy, flexibility and carefully coordinated cultural experiences.",
+      "bestFor": "Travelers seeking privacy, flexibility and deeper cultural experiences. Highlights One-to-one planning · Private arrangements · Cultural access",
       "image": {
         "src": "/images/lumichan-v4/signature-arrival-ai.webp",
         "alt": "AI illustration: Signature Private Journey",
@@ -286,7 +289,7 @@
         "authorized": false,
         "published": true
       },
-      "ctaLabel": "Plan My Trip",
+      "ctaLabel": "Design my journey",
       "ctaUrl": "/traveler/contact?service=signature",
       "detailImage": {
         "src": "/images/services/signature.webp",
@@ -296,7 +299,10 @@
         "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
         "authorized": false,
         "published": true
-      }
+      },
+      "inclusionNote": "USD 699 is a starting reference, not a per-person or complete-package price. Accommodation, meals and special experiences are priced separately unless included in the confirmed written package.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Shape the journey around your interests, with personal coordination and selected local encounters when available."
     },
     {
       "id": "education",
@@ -311,11 +317,15 @@
         "Dedicated coordination"
       ],
       "included": [
-        "Custom study curriculum",
-        "Cultural exchange",
-        "Dedicated coordination"
+        "Customized study-tour curriculum and educational coordination",
+        "University or institutional cooperation when arranged",
+        "Chinese language, traditional arts and heritage learning experiences",
+        "Academic, cultural expert or specialist exchanges when arranged",
+        "Company and institutional visits when available",
+        "Private transportation, accommodation and dining coordination as quoted",
+        "Journey management from preparation through the agreed program"
       ],
-      "bestFor": "Universities, schools, cultural organizations and institutional groups.",
+      "bestFor": "Universities, schools, cultural organizations and institutional groups. Highlights Tailored curriculum · Cultural exchange · Dedicated coordination",
       "image": {
         "src": "/images/home-revision2/education.jpg",
         "alt": "AI-generated illustration of European students learning Chinese calligraphy",
@@ -325,7 +335,7 @@
         "authorized": false,
         "published": true
       },
-      "ctaLabel": "Plan My Journey",
+      "ctaLabel": "Discuss a program",
       "ctaUrl": "/traveler/contact?service=education",
       "detailImage": {
         "src": "/images/journeys-v7/culture-hero-hero.webp",
@@ -335,7 +345,10 @@
         "licenseRecord": "Generated for Lumichan on 2026-10-23; docs/HOMEPAGE-REVISION-2.md",
         "authorized": false,
         "published": true
-      }
+      },
+      "inclusionNote": "Programs are quoted individually for groups of at least six. Transport, accommodation, meals and learning activities are confirmed item by item in the written proposal.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Turn the group's learning goals into shared encounters with Chinese culture and local specialists."
     }
   ],
   "gallery": [
@@ -395,5 +408,6 @@
     }
   ],
   "reviews": [],
-  "visualRevision": "4.0"
+  "visualRevision": "4.0",
+  "sampleCopyRevision": "2026-11-24"
 }

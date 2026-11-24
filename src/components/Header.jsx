@@ -80,12 +80,12 @@ export default function Header({ transparent = false, dark = false }) {
           >{t("Plan My Journey")}</Link>
         </nav>
 
+        <LanguageSwitcher />
         <Link to={inquiryHref} className="btn btn-gold header-cta" aria-label={t("Plan My Journey")} onClick={() => { setOpen(false); track('cta_click', { label: 'Plan My Journey', destination: inquiryHref, section: 'header' }) }}>
           <span className="header-cta__full">{t("Plan My Journey")}</span>
-          <span className="header-cta__short">{t("Plan trip")}</span>
+          <span className="header-cta__short">{t("Plan trip")}</span><span aria-hidden="true">↗</span>
         </Link>
 
-        <LanguageSwitcher />
         <button
           ref={toggleRef}
           type="button"

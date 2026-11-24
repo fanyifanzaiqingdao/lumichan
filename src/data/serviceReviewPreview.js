@@ -1,3 +1,4 @@
+import sampleCopy from './serviceReviewCopy.json'
 export default [
   {
     "text": "English-language support on the road would let us focus more on the journey and less on logistics.",
@@ -35,4 +36,4 @@ export default [
       "published": true
     }
   }
-]
+].map((item, index) => ({ ...item, ...sampleCopy[index] }))

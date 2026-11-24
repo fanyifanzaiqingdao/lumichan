@@ -22,10 +22,15 @@ try {
     $id=support_text($body['id'] ?? '',32,true);
     db()->beginTransaction(); $row=support_visitor($id,true);
     if ($action==='delete') { support_query('DELETE FROM support_conversations WHERE id=?',[$id]); db()->commit(); api_json(200,['ok'=>true]); }
+    if ($action==='seen') {
+        support_followup_seen($id,max(0,(int)($body['message_id']??0))); db()->commit(); api_json(200,['ok'=>true]);
+    }
     if ($action==='contact') {
         $email=support_text($body['email'] ?? '',200);
         if ($email!=='' && !filter_var($email,FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Invalid email');
-        support_query('UPDATE support_conversations SET email=? WHERE id=?',[$email,$id]); db()->commit();
+        support_query('UPDATE support_conversations SET email=? WHERE id=?',[$email,$id]);
+        if ($email!==$row['email']) support_query("UPDATE support_followups SET status='skipped' WHERE site_key=? AND conversation_id=? AND status<>'sending'",[support_notification_site(),$id]);
+        db()->commit();
         api_json(200,['ok'=>true,'conversation'=>support_snapshot(support_conversation($id))]);
     }
     if ($action==='handoff') {

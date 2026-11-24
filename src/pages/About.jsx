@@ -68,7 +68,7 @@ export default function About() {
         <div className="section">
           <div className="about-team__head">
             <p className="eyebrow">{t("Our Team")}</p>
-            <h2 className="font-serif">{t("The people behind the journey.")}</h2>
+            <h2 className="font-serif">{t("The people behind the journey.")}</h2><p>{t("Local knowledge, careful coordination and different cultural perspectives shape the way we work.")}</p>
           </div>
           <div className="about-team__grid">
             {ABOUT_TEAM.map((member) => (

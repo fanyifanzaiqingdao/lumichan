@@ -46,12 +46,13 @@ export default function SupportChat({ initiallyOpen = false }) {
   const [text, setText] = useState('')
   const [email, setEmail] = useState('')
   const [savedEmail, setSavedEmail] = useState(false)
+  const seenMessage = useRef(0)
   const panel = useRef(null), launcher = useRef(null), log = useRef(null), draft = useRef(null), inFlight = useRef(false)
   const visible = open && (pathname === '/' || pathname.startsWith('/traveler'))
 
   function forget() {
     try { localStorage.removeItem(KEY) } catch { /* In-memory session still resets. */ }
-    setSession(null); setChat(null); setReplyInfo(null); setEmail(''); setText(''); setSavedEmail(false); draft.current = null
+    seenMessage.current = 0; setSession(null); setChat(null); setReplyInfo(null); setEmail(''); setText(''); setSavedEmail(false); draft.current = null
   }
   useEffect(() => {
     if (!visible) return
@@ -77,6 +78,14 @@ export default function SupportChat({ initiallyOpen = false }) {
     const timer = setInterval(refresh, 5000)
     return () => { active = false; clearInterval(timer); controller.abort() }
   }, [visible, session])
+  useEffect(() => {
+    const last = chat?.messages?.filter(m => m.role === 'agent').at(-1)?.id
+    if (!visible || document.hidden || !session || !last || seenMessage.current >= Number(last)) return
+    let active = true
+    supportApi('support.php', { token: session.token, body: { action: 'seen', id: session.id, message_id: last } })
+      .then(() => { if (active) seenMessage.current = Number(last) }).catch(() => {})
+    return () => { active = false }
+  }, [visible, session, chat])
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight
   }, [chat?.messages?.length, visible])

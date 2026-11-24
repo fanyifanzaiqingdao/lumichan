@@ -32,8 +32,8 @@ test('revision 2 migrates only changed content and preserves later CMS edits', (
   assert.equal(current.hero.title, old.hero.title)
   assert.equal(current.services[0].price, 'From USD 99')
   assert.equal(current.services[0].details.support, 'Custom support')
-  assert.equal(current.services[0].details.priceDetail, '1–5 days: USD 99 · 6–10 days: USD 199')
-  assert.equal(current.journeys[0].title, 'Cultural gateway')
+  assert.equal(current.services[0].details.priceDetail, 'Final price depends on trip length.')
+  assert.equal(current.journeys[0].title, 'City Discovery')
   assert.equal(current.whyGallery.length, 5)
   current.services[0].price = 'From USD 109'
   current.whyGallery[0] = { src: '/uploads/custom.jpg', alt: 'Custom photo', aiGenerated: false }
@@ -63,7 +63,7 @@ test('homepage fallback and CMS seed share service copy, images and inquiry CTA'
   assert.deepEqual(seed.formConfig, homepage.formConfig)
   assert.equal(homepage.services.length, 4)
   assert.equal(homepage.formConfig.submitLabel, 'Start planning my journey →')
-  assert.ok(homepage.copy.services.disclaimer.includes('vary by service'))
+  assert.ok(homepage.copy.services.disclaimer.includes('confirmed in your written quote'))
 })
 
 test('all default service photos have alt text and both image formats', async () => {

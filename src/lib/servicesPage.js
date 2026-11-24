@@ -1,3 +1,4 @@
+import { applySampleCopy } from './sampleCopy.js'
 import seed from '../../public/api/data/services-page.json'
 
 export const servicesPreview = import.meta.env.DEV || import.meta.env.MODE === 'staging'
@@ -14,7 +15,7 @@ export function normalizeServicesPage(saved = {}) {
   const legacyGallery = ['/images/services/road-trip.webp','/images/services/interior.webp','/images/services/driver.webp','/images/services/signature.webp','/images/services/planning.webp']
   const replaceLegacyGallery = saved.visualRevision !== '4.0' && Array.isArray(saved.gallery) && saved.gallery.length === legacyGallery.length && saved.gallery.every((image,index) => image.src === legacyGallery[index] && image.authorized !== true && image.published !== false)
 
-  return { ...seed, ...saved,
+  return applySampleCopy({ ...seed, ...saved, sampleCopyRevision: saved.sampleCopyRevision,
     modules: seed.modules.map((module) => ({ ...module, ...saved.modules?.find((item) => item.id === module.id) })).sort((a, b) => a.order - b.order),
     services: seed.services.map((service) => {
       const current = saved.services?.find(item => item.id === service.id)
@@ -26,6 +27,6 @@ export function normalizeServicesPage(saved = {}) {
     gallery: replaceLegacyGallery ? seed.gallery : Array.isArray(saved.gallery) ? saved.gallery : seed.gallery,
     visualRevision: '4.0',
     reviews: (saved.reviews || []).filter(verifiedServiceReview),
-  }
+  }, 'services-page')
 }
 export default seed

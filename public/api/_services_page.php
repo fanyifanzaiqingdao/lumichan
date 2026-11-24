@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/_sample_copy.php';
 
 function services_page_load(): array
 {
@@ -25,7 +26,7 @@ function services_page_with_defaults(array $page): array
     $legacyGallery = ['/images/services/road-trip.webp','/images/services/interior.webp','/images/services/driver.webp','/images/services/signature.webp','/images/services/planning.webp'];
     if ($upgrade && array_column($page['gallery'], 'src') === $legacyGallery && !array_filter($page['gallery'], fn($image) => ($image['authorized'] ?? false) || ($image['published'] ?? true) === false)) $page['gallery'] = $seed['gallery'];
     $page['visualRevision'] = '4.0';
-    return $page;
+    return sample_copy_upgrade($page, 'services-page');
 }
 function services_page_media_error(mixed $media): ?string
 {

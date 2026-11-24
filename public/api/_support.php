@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
 require_once __DIR__ . '/_homepage.php';
 require_once __DIR__ . '/_support_notifications.php';
+require_once __DIR__ . '/_support_followup.php';
 
 const SUPPORT_CONSENT = 'support-2026-10-22';
 const SUPPORT_EMAIL = 'jin.lu@lumichan.com.cn';
@@ -115,6 +116,7 @@ function support_snapshot(array $row, bool $staff=false): array {
     $result = ['id'=>$row['id'],'language'=>$row['language'],'state'=>$row['state'],'email'=>$row['email'],'expires_at'=>$row['expires_at'],'messages'=>$messages];
     $result['automation']=['mode'=>'knowledge_base','ai_consent'=>(bool)$row['ai_consent'],'can_call_ai'=>$row['state']==='ai' && (bool)$row['ai_consent'],'office_open'=>support_hours()];
     if ($staff) $result += ['assignee'=>$row['assignee'],'created_at'=>$row['created_at'],'notification_status'=>support_notification_status($row['id'],$row['notification_status']),
+        'email_notification_status'=>support_followup_status($row['id']),
         'audit'=>support_query('SELECT actor,action,created_at FROM support_audit WHERE conversation_id=? ORDER BY id DESC LIMIT 60',[$row['id']])->fetchAll()];
     return $result;
 }
