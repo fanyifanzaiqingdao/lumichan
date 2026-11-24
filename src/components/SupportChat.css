@@ -26,3 +26,10 @@
 .lc-chat-tools { display: flex; justify-content: space-between; margin-top: 5px; }.lc-chat-tools button { font-size: 11px; border: 0; padding: 5px 0; min-height: 30px; }.lc-chat-tools button:last-child { padding: 5px 8px; }
 .lc-chat-note { font-size: 11px; margin: 4px 0 8px; }.lc-chat-expiry { display: block; font-size: 9px; color: #67786d; }
 @media (max-width: 560px) { .lc-chat { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }.lc-chat-panel { position: fixed; inset: 0; width: 100%; height: 100dvh; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }.lc-chat input, .lc-chat textarea { font-size: 16px; }.lc-chat-header { padding-top: max(14px, env(safe-area-inset-top)); }.lc-chat-controls { max-height: 48%; }.lc-chat-launcher span { font-size: 12px; } }
+
+.lc-chat-followup { padding: 10px; margin-bottom: 10px; background: #edf3ef; border: 1px solid #d4e0d8; border-radius: 8px; overflow-wrap: anywhere; }
+.lc-chat-followup > strong { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 8px; }
+.lc-chat-followup .lc-chat-contact { display: grid; gap: 8px; }
+.lc-chat-followup .lc-chat-contact button { background: #284b3c; color: white; font-size: 12px; }
+.lc-chat-followup .lc-chat-note { margin: 6px 0 0; }
+.lc-chat-followup > div > button { margin: 6px 6px 0 0; font-size: 11px; }
