@@ -8,7 +8,7 @@ import defaultHomepage from '../data/homepage.js'
 import { track } from '../lib/analytics.js'
 import BookingPolicy from '../components/BookingPolicy.jsx'
 import servicesPageSeed, { safeServiceLink } from '../lib/servicesPage.js'
-import { ChevronDown } from 'lucide-react'
+import { Car, UserRound, Route, ChevronDown } from 'lucide-react'
 import { journeyPriceBadge, normalizeHomepage, publishedReviews, serviceImage } from '../lib/homepageContent.js'
 import './HomeBase.css'
 
@@ -184,8 +184,8 @@ export default function Home() {
               <div className="service-feature__copy">
                 {(!featured || !image) && <h3 className="font-serif">{linkedTitle ? <Link to={href}>{t(service.title)}</Link> : t(service.title)}</h3>}
                 <p>{service.introEyebrow && <span className="eyebrow">{t(service.introEyebrow)}</span>}{t(service.summary)}</p>
-                <ul className="service-feature__highlights">{service.facts?.length ? service.facts.map(item => <li key={item.label}><span className="service-fact-label">{t(item.label)}</span><strong>{t(item.title)}</strong><p>{t(item.body)}</p></li>) : safeList(service.includedHighlights, []).map(item => <li key={item}>{t(item)}</li>)}</ul>
-                <div className="service-feature__price"><strong>{t(service.price)}</strong><span>{t(service.unit)}</span></div>
+                <ul className="service-feature__highlights">{service.facts?.length ? service.facts.map(item => <li key={item.label}><span className="service-fact-label">{service.id === 'road-trip' && (item.label === 'Vehicle' ? <Car size={14} /> : item.label === 'People' ? <UserRound size={14} /> : <Route size={14} />)}{t(item.label)}</span><strong>{t(item.title)}</strong><p>{t(item.body)}</p></li>) : safeList(service.includedHighlights, []).map(item => <li key={item}>{t(item)}</li>)}</ul>
+                <div className="service-feature__price">{service.id === 'road-trip' ? <><span className="road-price-label">{t(service.unit)}</span><strong><small>{t("From")}</small> {t(service.price.replace(/^From\s+/, ""))}</strong></> : <><strong>{t(service.price)}</strong><span>{t(service.unit)}</span></>}</div>
                 <p className="service-feature__price-note">{t(service.priceNote)}</p>
                 <details className="service-feature__policy">
                   <summary>{t("Service and booking details ")}<ChevronDown size={18} aria-hidden="true" /></summary>
@@ -199,7 +199,7 @@ export default function Home() {
               </div>
               {(!serviceMediaReady || image) && <Visual to={linkedImage ? href : undefined} aria-label={t(linkedImage ? `View ${service.title}` : undefined)} className="service-feature__visual">
                 {image && <SoftImage src={image} alt={t(imageAlt)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={800} height={900} />}
-                {featured && <div className="service-feature__photo-title">{service.photoEyebrow && <p className="eyebrow">{t(service.photoEyebrow)}</p>}<h3>{t(service.title)}</h3>{service.photoSubtitle && <p>{t(service.photoSubtitle)}</p>}</div>}
+                {featured && <div className="service-feature__photo-title">{service.photoEyebrow && <p className="eyebrow">{t(service.photoEyebrow)}</p>}<h3>{service.id === 'road-trip' && t(service.title) === 'Private Road Trip' ? <>Private<br />Road Trip</> : t(service.title)}</h3>{service.photoSubtitle && <p>{t(service.photoSubtitle)}</p>}</div>}
                 <span className="service-feature__number" aria-hidden="true">{t(service.number || String(index + 1).padStart(2, '0'))}</span>
                 {service.media?.aiGenerated && <span className="ai-image-label">{t("AI-generated illustration")}</span>}
 

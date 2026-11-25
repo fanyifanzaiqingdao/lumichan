@@ -79,7 +79,7 @@ function journeys_validate(array $page): ?string {
             foreach($items as $i){$fields($i,'title body');if(!is_int($i['order']??null)||$i['order']<0)throw new Exception('Invalid order');$media($i['image']??null);if(isset($i['layout']) && $i['layout']!=='panorama')throw new Exception('Invalid experience layout');if(($gateway && ($i['layout']??'')!=='panorama')||isset($i['slides'])){if(count($list($i['slides']??null))!==4)throw new Exception('Exactly four slides required');foreach($i['slides'] as $m)$media($m);}}
             $fields($j['gallery']??null,'eyebrow title body');$gallery=$list($j['gallery']['items']??null);if(!$gateway&&count($gallery)!==6)throw new Exception('Six gallery images required');foreach($gallery as $m)$media($m);
             $fields($j['story']??null,'eyebrow title');$strings($j['story']['paragraphs']??null);$media($j['story']['image']??null);
-            $gtk=$list($j['goodToKnow']??null);if(count($gtk)!==($gateway?5:4))throw new Exception('Incorrect good-to-know count');foreach($gtk as $i)$fields($i,'title body icon');
+            $gtk=$list($j['goodToKnow']??null);if(!in_array(count($gtk),$gateway?[5]:[4,5],true))throw new Exception('Incorrect good-to-know count');foreach($gtk as $i)$fields($i,'title body icon');
             $fields($j['cta']??null,'title primaryLabel secondaryLabel note');$strings($j['cta']['paragraphs']??null);$media($j['cta']['image']??null);
         }
         if(count($seen)!==3)throw new Exception('All three journeys required');

@@ -413,3 +413,22 @@
 .page .home.home--v22 .service-feature__photo-title>p{color:#f7efe3;font:400 22px/1.15 Newsreader,serif}
 .page .home.home--v22 .service-feature__photo-title>.eyebrow{font:600 10px/1.3 var(--font-sans);color:#e4c49c;margin-bottom:18px}
 .page .home.home--v22 .service-feature__copy>p>.eyebrow{display:block;margin-bottom:14px;font-size:10px}
+
+/* Road-trip panel: original art-directed reference, scoped to this card. */
+.page .home.home--v22 .service-feature--road-trip{color:#203d33;background:#e9eee7}
+.page .home.home--v22 .service-feature--road-trip .service-feature__photo-title h3{color:#fff;font-weight:400}
+.page .home.home--v22 .service-feature--road-trip .service-feature__highlights li::before{display:none}
+.page .home.home--v22 .service-feature--road-trip .service-fact-label{color:#a85138;gap:8px;align-items:center}
+.page .home.home--v22 .service-feature--road-trip .service-feature__highlights li strong{color:#203d33;font-size:21px;line-height:1.05}
+.page .home.home--v22 .service-feature--road-trip .service-feature__highlights li p{color:#5d6f62}
+.page .home.home--v22 .service-feature--road-trip .service-feature__price{display:block;border-left:1px solid #c6d2c6;padding-left:25px}
+.page .home.home--v22 .service-feature--road-trip .road-price-label{display:block;color:#a85138;font:600 10px/1.35 var(--font-sans);letter-spacing:.13em;text-transform:uppercase}
+.page .home.home--v22 .service-feature--road-trip .service-feature__price strong{display:block;color:#203d33;font:400 37px/.98 Newsreader,serif;margin:16px 0 7px;white-space:nowrap}
+.page .home.home--v22 .service-feature--road-trip .service-feature__price strong small{font:600 11px/1.4 var(--font-sans)}
+.page .home.home--v22 .service-feature--road-trip .service-feature__price-note{color:#617269}
+.page .home.home--v22 .service-feature--road-trip .ai-image-label{top:18px;right:18px;bottom:auto;left:auto}
+@media(min-width:1000px){
+.page .home.home--v22 .service-feature--road-trip .service-feature__copy{grid-template-columns:290fr 480fr 245fr;gap:16px 30px;padding:32px 39px 33px;align-items:start}
+.page .home.home--v22 .service-feature--road-trip .service-feature__copy>p:not([class]){font:400 20px/1.2 Newsreader,serif;color:#345346;border-right:1px solid #c6d2c6;padding-right:28px;min-height:178px}
+.page .home.home--v22 .service-feature--road-trip .service-feature__price-note,.page .home.home--v22 .service-feature--road-trip .service-feature__actions{padding-left:25px}
+}
