@@ -6,8 +6,8 @@
 .language-menu button:hover,.language-menu button[aria-checked=true]{background:#ffffff0b}.language-menu button[aria-checked=true] svg{color:#bac4d3}
 .language-error{position:absolute;top:100%;right:0;max-width:250px;white-space:normal;padding:8px;background:#33252a;border-radius:6px;font-size:12px}
 .locale-loading{display:grid;place-content:center;min-height:60dvh;text-align:center;background:#111820;color:#eee}
-html:is([lang=zh-CN],[lang=zh-TW],[lang=ja],[lang=ko]) body{font-family:'DM Sans','PingFang SC','Microsoft YaHei','Hiragino Sans','Malgun Gothic',sans-serif}
-html:is([lang=zh-CN],[lang=zh-TW],[lang=ja],[lang=ko]) :is(.font-serif,h1,h2,h3){font-family:'Playfair Display','Songti SC','Noto Serif CJK SC','Yu Mincho',serif;word-break:normal;overflow-wrap:break-word}
+html:is([lang=zh-CN],[lang=zh-TW],[lang=ja],[lang=ko]) body{font-family:var(--font-sans)}
+html:is([lang=zh-CN],[lang=zh-TW],[lang=ja],[lang=ko]) :is(.font-serif,h1,h2,h3){font-family:var(--font-serif);word-break:normal;overflow-wrap:break-word}
 html:is([lang=zh-CN],[lang=zh-TW],[lang=ja],[lang=ko]) .eyebrow{letter-spacing:.12em}
 @media(max-width:767px){.language-switcher .language-trigger{padding:7px 5px;gap:3px;font-size:11px}.language-trigger>svg:first-child{display:none}.site-header__inner{column-gap:8px}}
 @media(max-width:480px){.site-header .brand{flex-shrink:0}.site-header .header-cta__full{display:none}.site-header .header-cta__short{display:inline}.site-header .header-cta{padding:.55rem .7rem;white-space:nowrap}.site-header .brand__name{font-size:1.05rem}.site-header .nav-toggle{flex-shrink:0;width:2rem}.site-header .brand__mark{width:1.85rem;height:1.85rem}}

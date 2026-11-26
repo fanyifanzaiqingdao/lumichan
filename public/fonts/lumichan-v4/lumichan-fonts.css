@@ -1,0 +1,30 @@
+/* Integration: symbol fallback precedes SC fallback to avoid large downloads on Latin/JP/KR/TC pages. */
+/* Copy fonts/ and this CSS under public/fonts/lumichan-v4/ in the React project. */
+@font-face{font-family:"Lumichan Newsreader";src:url("./fonts/newsreader-regular.woff2") format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:"Lumichan Newsreader";src:url("./fonts/newsreader-italic.woff2") format("woff2");font-style:italic;font-weight:200 800;font-display:swap}
+@font-face{font-family:"Lumichan DM Sans";src:url("./fonts/dm-sans-400.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Lumichan DM Sans";src:url("./fonts/dm-sans-600.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Lumichan Noto Sans SC";src:url("./fonts/noto-sans-zh.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Serif SC";src:url("./fonts/noto-serif-zh.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Sans TC";src:url("./fonts/noto-sans-zh-tw.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Serif TC";src:url("./fonts/noto-serif-zh-tw.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Sans JP";src:url("./fonts/noto-sans-ja.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Serif JP";src:url("./fonts/noto-serif-ja.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Sans KR";src:url("./fonts/noto-sans-ko.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Serif KR";src:url("./fonts/noto-serif-ko.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
+@font-face{font-family:"Lumichan Noto Symbols";src:url("./fonts/noto-symbols.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+
+
+/* CJK-only fallback avoids probing a second large font for unsupported symbols. */
+@font-face{font-family:"Lumichan Noto Sans SC Fallback";src:url("./fonts/noto-sans-zh.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+2E80-30FF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+20000-2FFFF,U+30000-3FFFF}
+@font-face{font-family:"Lumichan Noto Serif SC Fallback";src:url("./fonts/noto-serif-zh.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap;unicode-range:U+2E80-30FF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+20000-2FFFF,U+30000-3FFFF}
+
+:root{--lumichan-display:"Lumichan Newsreader","Lumichan Noto Symbols","Lumichan Noto Serif SC Fallback",Georgia,serif;--lumichan-body:"Lumichan DM Sans","Lumichan Noto Symbols","Lumichan Noto Sans SC Fallback",Arial,sans-serif}
+html[lang="zh-TW"]{--lumichan-display:"Lumichan Noto Serif TC","Lumichan Noto Symbols","Lumichan Noto Serif SC Fallback",serif;--lumichan-body:"Lumichan Noto Sans TC","Lumichan Noto Symbols","Lumichan Noto Sans SC Fallback",sans-serif}
+html[lang="zh-CN"],html[lang="zh"]{--lumichan-display:"Lumichan Noto Serif SC","Lumichan Noto Symbols",serif;--lumichan-body:"Lumichan Noto Sans SC","Lumichan Noto Symbols",sans-serif}
+html[lang="ja"]{--lumichan-display:"Lumichan Noto Serif JP","Lumichan Noto Symbols","Lumichan Noto Serif SC Fallback",serif;--lumichan-body:"Lumichan Noto Sans JP","Lumichan Noto Symbols","Lumichan Noto Sans SC Fallback",sans-serif}
+html[lang="ko"]{--lumichan-display:"Lumichan Noto Serif KR","Lumichan Noto Symbols","Lumichan Noto Serif SC Fallback",serif;--lumichan-body:"Lumichan Noto Sans KR","Lumichan Noto Symbols","Lumichan Noto Sans SC Fallback",sans-serif}
+
+/* Keep page-specific sizes, line heights and spacing from the approved sample CSS. */
+body,button,input,select,textarea{font-family:var(--lumichan-body)}
+h1,h2,h3,h4{font-family:var(--lumichan-display);font-weight:400}

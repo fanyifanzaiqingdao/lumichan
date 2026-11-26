@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import './index.css'
 import './editorial.css'
+import './editorial-typography.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

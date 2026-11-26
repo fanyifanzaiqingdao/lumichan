@@ -12,6 +12,8 @@ export function LanguageProvider({ children }) {
   const language = isPublicPath(location.pathname) ? pathLanguage(location.pathname) : preferred
   const ready=hasCatalog(language)
   if (ready) setLanguage(language)
+  // The loading message must use the target locale too, before its catalog arrives.
+  else if (typeof document !== 'undefined') document.documentElement.lang = localeFor(language).html
   async function changeLanguage(value) {
     if (changing) return
     const next = isLanguage(value) ? value : 'en'

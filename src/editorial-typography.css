@@ -1,0 +1,114 @@
+/* Approved 4.0 sample typography (1440px canvas), with the 2026-11-25 WOFF2 families.
+   Keep these measures separate from layout; scoped selectors also win over lazy route CSS. */
+.page { --v4-muted: #677168; }
+.page .page-main { font-size: 15px; }
+.page .site-header .nav__link,
+.page .site-header .header-cta,
+.page .page-main .btn { line-height: 1; }
+.page .page-main :is(h1,h2,h3,h4) { font-family: var(--font-serif); font-weight: 400; letter-spacing: -.045em; }
+.page .page-main :is(.eyebrow,.jv-eyebrow) { letter-spacing: .18em; }
+.page .page-main .home.home--v22 { --home-muted: #677168; font: 400 15px/1.6 var(--font-sans); }
+.page .page-main .home .section-head>p:last-child:not(.eyebrow) { font-size: 16px; line-height: 1.7; }
+.page .page-main .home .journey-card h3 { line-height: 1.01; }
+.page .page-main .home .journey-card p { line-height: 1.55; }
+.page .page-main .home .home-why__items h3 { line-height: 1.06; letter-spacing: -.02em; }
+.page .page-main .home .home-why__items p { line-height: 1.5; }
+.page .page-main .home .review-card__body p { font: 400 25px/1.19 var(--font-serif); }
+.page .page-main .home .faq-item h3 button { font: 400 24px/1.16 var(--font-serif); letter-spacing: 0; }
+.page .page-main .home .faq-item>div p { font-size: 12.5px; line-height: 1.58; }
+.page .page-main .home .service-feature__photo-title h3 { letter-spacing: -.055em; }
+.page .page-main .home .service-feature__photo-title>.eyebrow { letter-spacing: .18em; }
+.page .page-main .home .service-feature--road-trip .service-feature__highlights li strong { font-size: 19px; line-height: 1.1; min-height: 42px; }
+.page .page-main .home .service-feature--road-trip .service-fact-label { font-size: 8px; color: #79513e; background: #f4f6ef; }
+.page .page-main .home .service-feature--road-trip .service-feature__price strong { font-size: 38px; line-height: .95; color: #173d32; }
+.page .page-main .home .service-feature--road-trip .service-feature__price strong small { font: 600 12px/1 var(--font-sans); }
+.page .page-main .home .service-feature--road-trip .service-feature__price-note { font-size: 11px; line-height: 1.4; }
+.page .page-main .sp-page { --v4-ink: #1b2922; --v4-muted: #647169; font-size: 16px; line-height: 1.55; }
+.page .page-main .sp-page :is(h1,h2,h3,h4) { line-height: 1.02; }
+.page .page-main .sp-page .eyebrow { letter-spacing: .19em; }
+.page .page-main .sp-page .sp-lead { font-size: 17px; line-height: 1.55; }
+.page .page-main .sp-page .sp-service-copy p { font-size: 13px; line-height: 1.42; color: #526158; }
+.page .page-main .sp-page .sp-price>strong { font-size: 27px; line-height: 1.1; }
+.page .page-main .sp-page .sp-price>p { font-size: 11px; line-height: 1.4; }
+.page .page-main .sp-page .sp-service-panel h4 { font: 400 30px/1.1 var(--font-serif); }
+.page .page-main .sp-page .sp-service-panel :is(p,li) { font-size: 13px; line-height: 1.58; }
+.page .page-main .sp-page .sp-review-grid blockquote { line-height: 1.21; }
+.page .page-main .jv-page { --v4-ink: #17241e; --v4-muted: #657068; font-size: 16px; line-height: 1.55; }
+.page .page-main .jv-page :is(h1,h2,h3) { line-height: 1.04; letter-spacing: -.043em; }
+.page .page-main .jv-page .jv-eyebrow { letter-spacing: .17em; }
+.page .page-main .jv-detail .jv-hero-copy>p:not(.jv-eyebrow) { font-size: 17px; line-height: 1.62; }
+.page .page-main .jv-detail .jv-experience-copy p { font-size: 17px; line-height: 1.7; }
+.page .page-main .jv-detail .jv-know-grid p { font-size: 13px; line-height: 1.65; }
+.page .page-main .about-page .about-prose p { font-size: 16px; line-height: 1.75; }
+.page .page-main .about-page .about-hero .about-prose p { line-height: 1.7; }
+.page .page-main .about-page .about-hero .about-prose p:first-child { font: 400 28px/1.15 var(--font-serif); }
+.page .page-main .about-page .about-approach blockquote { letter-spacing: -.035em; }
+.page .page-main .about-page .about-vision .about-prose p { font-size: 15px; }
+.page .page-main .about-page .about-member__role { font-size: 10px; letter-spacing: .14em; }
+.page .page-main .about-page .about-member__bio p { font-size: 13px; line-height: 1.65; }
+.page .page-main .plan-v4 .inquiry-form label { font-size: 12px; }
+.page .page-main .plan-v4 .inquiry-form :is(input,select,textarea) { font-size: 13px; }
+.page .page-main .plan-v4 .inquiry-form__consent { font-size: 11px; }
+.page .page-main .home .home-inquiry h2,
+.page .page-main :is(.sp-final,.jv-final,.about-cta) h2 { line-height: .96; }
+.page .page-main .sp-final h2 { line-height: 1.02; }
+.page .page-main .jv-final h2 { letter-spacing: -.045em; }
+.page .page-main .jv-landing .jv-final h2 { letter-spacing: -.043em; }
+
+/* Desktop values are taken from the rendered sample, including its final CSS overrides. */
+@media (min-width: 1101px) {
+  .page .page-main .home .home-hero__content h1 { font-size: 86px; line-height: .95; letter-spacing: -.045em; }
+  .page .page-main .home .section-head h2 { font-size: 68px; line-height: .98; }
+  .page .page-main .home .journey-card h3 { font-size: 34px; }
+  .page .page-main .home .journey-card:first-child h3 { font-size: 48px; }
+  .page .page-main .home .service-feature--planning h3 { font-size: 29px; line-height: 1.06; }
+  .page .page-main .home .service-feature--education h3 { font-size: 27px; line-height: 1.08; }
+  .page .page-main .home .service-feature--road-trip .service-feature__copy>p:not([class]) { font-size: 17px; line-height: 1.25; }
+  .page .page-main .home .home-why h2 { font-size: 70px; line-height: .96; }
+  .page .page-main .home .home-reviews h2 { font-size: 60px; line-height: 1; }
+  .page .page-main .home .home-faq h2 { font-size: 63px; line-height: .98; }
+  .page .page-main .home .home-process .section-head h2 { font: 600 11px/1.4 var(--font-sans); letter-spacing: .16em; }
+  .page .page-main .sp-page .sp-hero h1 { font-size: clamp(72px,7.4vw,110px); max-width: 790px; }
+  .page .page-main .sp-page .sp-services h2 { font-size: 70px; }
+  .page .page-main .sp-page :is(.sp-vehicles,.sp-reviews) h2 { font-size: 58px; }
+  .page .page-main .sp-page .sp-final h2 { font-size: 72px; }
+  .page .page-main .jv-landing .jv-hero h1 { font-size: clamp(85px,7vw,116px); }
+  .page .page-main .jv-page .jv-heading h2 { font-size: 64px; }
+  .page .page-main .jv-landing .jv-feature-copy h3 { font-size: 41px; }
+  .page .page-main .jv-detail .jv-hero h1 { font-size: clamp(74px,6vw,102px); max-width: 930px; }
+  .page .page-main .jv-detail .jv-subtitle { font-size: 33px; line-height: 1.15; }
+  .page .page-main .jv-detail .jv-experience-copy h3 { font-size: 53px; }
+  .page .page-main .jv-detail .jv-know .jv-heading h2 { font-size: 52px; }
+  .page .page-main .jv-detail .jv-know-grid h3 { font-size: 27px; }
+  .page .page-main .jv-detail .jv-story h2 { font-size: clamp(38px,3.65vw,54px); }
+  .page .page-main .jv-detail[data-journey="deep-cultural-journey"] #journey-experiences>.jv-heading h2 { font-size: 60px; }
+  .page .page-main .jv-detail[data-journey="deep-cultural-journey"] .jv-story h2 { font-size: 66px; }
+  .page .page-main .about-page .about-hero h1 { font-size: 105px; line-height: .9; }
+  .page .page-main .about-page .about-vision h2 { font-size: 58px; line-height: .99; }
+  .page .page-main .about-page .about-team__head h2 { font-size: 69px; line-height: .98; }
+  .page .page-main .about-page .about-member>h3 { font-size: 35px; line-height: 1.03; }
+  .page .page-main .plan-v4__intro h1 { font-size: 89px; line-height: .91; max-width: 510px; margin-bottom: 30px; }
+  .page .page-main .plan-v4__contacts h2 { font-size: 40px; line-height: 1; }
+  .page .page-main .plan-v4__form>h2 { font-size: 75px; line-height: .95; }
+}
+
+/* CJK glyphs need a readable leading instead of the tight Latin display leading. */
+html:is([lang="zh-CN"],[lang="zh-TW"],[lang="ja"],[lang="ko"]) .page .page-main :is(h1,h2,h3,h4) { line-height: 1.2 !important; letter-spacing: -.02em !important; }
+@media (max-width: 800px) {
+  .page .page-main .home .home-hero__content h1 { font-size: clamp(38px,12.5vw,56px); line-height: .98; max-width: none; }
+  .page .page-main .home .section-head>p:last-child:not(.eyebrow) { font-size: 14px; }
+  .page .page-main .home .faq-item h3 button { font-size: 23px; }
+  .page .page-main .home .service-feature__highlights li strong { min-height: 0; }
+  .page .page-main .sp-page .sp-lead { font-size: 16px; }
+  .page .page-main .jv-detail .jv-experience-copy p { font-size: 15px; }
+  .page .page-main .about-page .about-hero .about-prose p { font-size: 14px; }
+  .page .page-main .about-page .about-hero .about-prose p:first-child { font-size: 26px; }
+  .page .page-main .plan-v4__intro h1 { font-size: 52px; line-height: 1.03; }
+  .page .page-main .plan-v4__form>h2 { font-size: 46px; line-height: 1.02; }
+}
+
+@media (max-width: 359px) {
+  .page .site-header .v4-brand { width: 100px; transform: scale(.56); }
+  .page .site-header .header-cta { min-width: 0; gap: 4px; padding-inline: 8px; font-size: 10px; white-space: normal; }
+  .page .page-main .home .home-why__items { grid-template-columns: minmax(0,1fr); }
+}
