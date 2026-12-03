@@ -3,6 +3,7 @@ import { t } from '../i18n/runtime.js'
 import { useLanguage } from '../i18n/LanguageProvider.jsx'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
+import { homeGalleryPhoto } from '../lib/galleryPhotos.js'
 import SoftImage from '../components/SoftImage.jsx'
 import HomePlanningCard from '../components/HomePlanningCard.jsx'
 import defaultHomepage from '../data/homepage.js'
@@ -103,10 +104,10 @@ export default function Home() {
     return () => script.remove()
   }, [content, language, revision])
 
-  const hero = { ...defaultHomepage.hero, ...content.hero }
+  const hero = homeGalleryPhoto({ ...defaultHomepage.hero, ...content.hero })
   const copy = Object.fromEntries(Object.entries(defaultHomepage.copy).map(([key, value]) => [key, { ...value, ...content.copy?.[key] }]))
-  const services = safeList(content.services, defaultHomepage.services)
-  const journeys = [...safeList(content.journeys, defaultHomepage.journeys)].sort((a,b) => Number(b.slug.includes('western-sichuan')) - Number(a.slug.includes('western-sichuan')))
+  const services = safeList(content.services, defaultHomepage.services).map(homeGalleryPhoto)
+  const journeys = safeList(content.journeys, defaultHomepage.journeys).map(homeGalleryPhoto).sort((a,b) => Number(b.slug.includes('western-sichuan')) - Number(a.slug.includes('western-sichuan')))
   const whyItems = safeList(content.whyItems, defaultHomepage.whyItems)
   const steps = safeList(content.process?.steps, defaultHomepage.process.steps).slice().sort((a, b) => a.order - b.order)
   const faqs = safeList(content.faqs, defaultHomepage.faqs)
@@ -116,7 +117,7 @@ export default function Home() {
     <div className="home home--reference home--v22">
       <section className="home-hero"><img className="v4-slogan v4-slogan--hero" src="/images/lumichan-v4/brand-slogan.webp" alt="More than just seeing" />
         <div className="home-hero__media" aria-hidden="true">
-          <SoftImage mobileSrc={hero.mobileImage} src={hero.image || defaultHomepage.hero.image} style={{ objectPosition: hero.imageFocalPoint || "50% 50%" }} alt={t("")} loading="eager" fetchPriority="high" width={1920} height={1080} />
+          <SoftImage srcSet={hero.imageSrcSet} sizes="100vw" mobileSrc={hero.mobileImage} src={hero.image || defaultHomepage.hero.image} style={{ objectPosition: hero.imageFocalPoint || "50% 50%" }} alt={t("")} loading="eager" fetchPriority="high" width={1920} height={1080} />
         </div>
         <div className="section home-hero__content">
           <p className="eyebrow">{t(hero.eyebrow)}</p>
@@ -143,8 +144,7 @@ export default function Home() {
             {journeys.filter((journey) => journey.published !== false).map((journey) => (
               <article className="journey-card" key={journey.slug}>
                 <div className="journey-card__media">
-                  <SoftImage src={journey.image} alt={t(journey.imageAlt || journey.title)} loading="lazy" width={640} height={480} />
-                  {['/images/journeys-v7/gateway-hero-hero.webp','/images/journeys-v7/road-hero-illustrative-hero.webp','/images/journeys-v7/culture-hero-hero.webp'].includes(journey.image) && <small className="journey-card__illustration">{t("AI ILLUSTRATION")}</small>}
+                  <SoftImage src={journey.image} srcSet={journey.imageSrcSet} sizes="(min-width: 1440px) 660px, (min-width: 768px) 50vw, 100vw" mobileSrc={journey.mobileImage} style={{ objectPosition: journey.imageFocalPoint }} alt={t(journey.imageAlt || journey.title)} loading="lazy" width={640} height={480} />
                   {journey.showHomepagePrice === true && journeyPriceBadge(journey) && <span>{t(journeyPriceBadge(journey))}</span>}
                 </div>
                 <div className="journey-card__body">
@@ -200,7 +200,7 @@ export default function Home() {
                 </div>
               </div>
               {(!serviceMediaReady || image) && <Visual to={linkedImage ? href : undefined} aria-label={t(linkedImage ? `View ${service.title}` : undefined)} className="service-feature__visual">
-                {image && <SoftImage src={image} alt={t(imageAlt)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={800} height={900} />}
+                {image && <SoftImage src={image} srcSet={service.imageSrcSet} sizes="(min-width: 1440px) 1260px, 94vw" mobileSrc={service.mobileImage} alt={t(imageAlt)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={800} height={900} />}
                 {featured && <div className="service-feature__photo-title">{service.photoEyebrow && <p className="eyebrow">{t(service.photoEyebrow)}</p>}<h3>{service.id === 'road-trip' && t(service.title) === 'Private Road Trip' ? <>Private<br />Road Trip</> : t(service.title)}</h3>{service.photoSubtitle && <p>{t(service.photoSubtitle)}</p>}</div>}
                 {service.media?.aiGenerated && <span className="ai-image-label">{t("AI-generated illustration")}</span>}
 

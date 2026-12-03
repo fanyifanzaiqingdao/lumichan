@@ -3,6 +3,8 @@ import { t } from '../i18n/runtime.js'
 /** Prefer WebP when available; lazy-load by default. */
 export default function SoftImage({
   src,
+  srcSet,
+  sizes,
   alt = '',
   className,
   loading = 'lazy',
@@ -20,6 +22,8 @@ export default function SoftImage({
   const img = (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt={t(alt)}
       className={className}
       loading={loading}

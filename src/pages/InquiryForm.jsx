@@ -24,7 +24,18 @@ export default function InquiryForm({ services, track, config }) {
   const started = useRef(false)
   const sending = useRef(false)
   const [months, setMonths] = useState([])
-  const [monthYear, setMonthYear] = useState(new Date().getFullYear())
+  const firstYear = new Date().getFullYear()
+  const [lastYear, setLastYear] = useState(firstYear + 1)
+  const monthFormat = new Intl.DateTimeFormat(getLanguage(), { month: 'long', year: 'numeric' })
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
+
+  function selectMonth(value) {
+    if (value === 'more-years') {
+      setLastYear(year => Math.min(year + 2, 9999))
+    } else if (value) {
+      setMonths(current => current.length < 12 && !current.includes(value) ? [...current, value].sort() : current)
+    }
+  }
   const [journey, setJourney] = useState('')
   const [journeyName, setJourneyName] = useState('')
   const [sourcePage, setSourcePage] = useState('/traveler')
@@ -159,11 +170,25 @@ export default function InquiryForm({ services, track, config }) {
       <label>{t("Name *")}<input required name="name" autoComplete="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'error-name' : undefined} /><ErrorText field="name" message={errors.name} /></label>
       <label>{t("Email *")}<input required name="email" type="email" autoComplete="email" maxLength={200} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'error-email' : undefined} /><ErrorText field="email" message={errors.email} /></label>
       <label>{t("Country *")}<input required name="country" autoComplete="country-name" maxLength={100} aria-invalid={!!errors.country} aria-describedby={errors.country ? 'error-country' : undefined} /><ErrorText field="country" message={errors.country} /></label>
-      <details className="inquiry-months"><summary>{t("Travel months (optional)")}{months.length > 0 ? ` · ${months.length}` : ''}</summary>
-        <div className="inquiry-months__year"><button type="button" aria-label={t("Previous year")} disabled={monthYear <= new Date().getFullYear()} onClick={() => setMonthYear(monthYear - 1)}>←</button><strong>{monthYear}</strong><button type="button" aria-label={t("Next year")} onClick={() => setMonthYear(monthYear + 1)}>→</button></div>
-        <div className="inquiry-months__grid">{Array.from({ length: 12 }, (_, i) => { const value = `${monthYear}-${String(i + 1).padStart(2, '0')}`; return <button type="button" key={value} aria-pressed={months.includes(value)} disabled={!months.includes(value) && months.length >= 12} onClick={() => setMonths(current => current.includes(value) ? current.filter(item => item !== value) : [...current, value])}>{new Intl.DateTimeFormat(getLanguage(), { month: 'short' }).format(new Date(monthYear, i, 1))}</button> })}</div>
-      </details>
-      {months.length > 0 && <div className="inquiry-months__selected inquiry-form__wide">{months.slice().sort().map(month => <button type="button" key={month} aria-label={`${t('Remove')} ${month}`} onClick={() => setMonths(current => current.filter(item => item !== month))}>{month} ×</button>)}</div>}
+      <label>{t("Travel months (optional)")}
+        <select name="travel_month" value="" onChange={event => selectMonth(event.target.value)} disabled={months.length >= 12}>
+          <option value="">{t(months.length >= 12 ? '12 months selected' : 'Choose one or more months')}</option>
+          {years.map(year => <optgroup key={year} label={String(year)}>
+            {Array.from({ length: 12 }, (_, i) => {
+              const value = `${year}-${String(i + 1).padStart(2, '0')}`
+              return <option key={value} value={value} disabled={months.includes(value)}>{monthFormat.format(new Date(year, i, 1))}</option>
+            })}
+          </optgroup>)}
+          {lastYear < 9999 && <option value="more-years">{t('More years')}…</option>}
+        </select>
+      </label>
+      {months.length > 0 && <div className="inquiry-months__selected inquiry-form__wide">
+        {months.map(value => {
+          const [year, month] = value.split('-').map(Number)
+          const label = monthFormat.format(new Date(year, month - 1, 1))
+          return <button type="button" key={value} aria-label={`${t('Remove')} ${label}`} onClick={() => setMonths(current => current.filter(item => item !== value))}>{label} ×</button>
+        })}
+      </div>}
       <label>{t("Journey (optional)")}<select name="journey_id" value={journey} onChange={(event) => { setJourney(event.target.value); setJourneyName(JOURNEYS[event.target.value] || '') }}><option value="">{t("No journey / Not sure yet")}</option>{Object.entries(JOURNEYS).map(([id, title]) => <option key={id} value={id}>{t(title)}</option>)}</select></label>
       {journey && <label>{t("Journey name")}<input name="journey_name" value={journeyName} onChange={(event) => setJourneyName(event.target.value)} maxLength={100} /></label>}
       <details className="inquiry-preferences inquiry-form__wide" ref={preferencesRef}>

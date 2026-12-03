@@ -29,8 +29,6 @@
 .page .page-main .home .service-feature-list .service-feature--signature{margin-top:24px;background:#153a30;border-radius:0}
 .page .page-main .home .home-planning-card--education{margin-top:20px}
 .page .page-main .home :is(.service-feature--road-trip,.service-feature--signature) .service-feature__visual{height:420px;min-height:420px;border-radius:0}
-.page .page-main .home .service-feature--road-trip .service-feature__visual img{object-position:50% 56%!important}
-.page .page-main .home .service-feature--signature .service-feature__visual img{object-position:50% 54%!important}
 .page .page-main .home .service-feature__visual:after{background:linear-gradient(90deg,#081e18b8,transparent 58%),linear-gradient(0deg,#071b17b5,transparent 58%)}
 .page .page-main .home .service-feature--signature .service-feature__visual:after{background:linear-gradient(90deg,#081e18c2,transparent 58%),linear-gradient(0deg,#071b1780,transparent 58%)}
 .page .page-main .home .service-feature__photo-title{left:49px;top:42px;bottom:auto}

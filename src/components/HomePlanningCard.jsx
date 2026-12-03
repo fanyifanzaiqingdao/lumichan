@@ -15,7 +15,7 @@ export default function HomePlanningCard({ service, image, href }) {
   return (
     <article className={`home-planning-card${education ? ' home-planning-card--education' : ''}${!image ? ' home-planning-card--text-only' : ''}`}>
       {image && <Visual className="home-planning-card__visual" to={linkedImage ? href : undefined} aria-label={linkedImage ? t(`View ${service.title}`) : undefined}>
-        <SoftImage src={image} alt={t(service.imageAlt || service.title)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={120} height={108} />
+        <SoftImage src={image} srcSet={service.imageSrcSet} sizes="135px" mobileSrc={service.mobileImage} alt={t(service.imageAlt || service.title)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={120} height={108} />
       </Visual>}
       <div className="home-planning-card__copy">
         <span className="home-planning-card__kicker">{service.number || '01'} / {t(education ? 'Learn together' : 'Plan independently')}</span>
