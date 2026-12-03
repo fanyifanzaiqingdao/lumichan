@@ -1,4 +1,5 @@
 {
+  "Plan independently": "自主规划",
   "Home": "首页",
   "About": "关于我们",
   "Services": "旅行服务",
@@ -2330,5 +2331,7 @@
   "Save email and wait for the team": "保存邮箱并等待客服",
   "You can leave this page. If a team reply remains unread, we will send an email reminder. Return in this browser to read and reply.": "你可以暂时离开页面。客服回复未读时，我们会发送邮件提醒。请返回此浏览器查看并回复。",
   "Leave your email so we can notify you when a team reply remains unread. You can also wait here without an email.": "留下邮箱，客服回复未读时可收到邮件提醒。也可以不填邮箱，在此等待回复。",
-  "Your conversation is with the team. You can add more details below. Replies are handled during office hours.": "会话已转交客服，你可以在下方继续补充信息。客服会在工作时间处理回复。"
+  "Your conversation is with the team. You can add more details below. Replies are handled during office hours.": "会话已转交客服，你可以在下方继续补充信息。客服会在工作时间处理回复。",
+  "Learn together": "共同学习",
+  "Program-based quote": "按项目报价"
 }
