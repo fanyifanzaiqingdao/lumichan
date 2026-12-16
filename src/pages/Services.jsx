@@ -4,7 +4,7 @@ import { publicContent } from '../lib/publicContent.js'
 import { t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from '../i18n/router.jsx'
-import { Tag, Users, Compass, CarFront, ShieldCheck, Headphones, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { Users, Compass, CarFront, ShieldCheck, Headphones, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import defaultHomepage from '../data/homepage.js'
 import { normalizeHomepage } from '../lib/homepageContent.js'
 import { normalizeServicesPage, safeServiceLink, servicesPreview, visibleServiceMedia } from '../lib/servicesPage.js'
@@ -12,7 +12,35 @@ import BookingPolicy from '../components/BookingPolicy.jsx'
 import { track } from '../lib/analytics.js'
 import './Services.css'
 
-const whyIcons = [Tag, Users, Compass, CarFront]
+const serviceKinds = {
+  planning: 'Plan independently',
+  'road-trip': 'Independent small-group travel',
+  signature: 'Elevated private travel',
+  education: 'Learn together',
+}
+
+// Older published layouts still include the retired sections and put pricing first.
+function publicModules(modules) {
+  const visible = modules.filter(m => m.visible && m.id !== 'why' && m.id !== 'idea')
+  const pricing = visible.find(m => m.id === 'pricing')
+  if (!pricing || !visible.some(m => m.id === 'vehicles')) return visible
+  return visible.filter(m => m !== pricing).flatMap(m => m.id === 'vehicles' ? [m, pricing] : [m])
+}
+
+function ServiceSummary({ service, number }) {
+  // The original CMS stores both lines in bestFor, separated by an English label.
+  const [audience, highlights] = service.bestFor.split(/\s+Highlights:?\s+/, 2)
+  const kind = serviceKinds[service.id]
+  return <div className="sp-service-copy">
+    <div className="sp-number">{String(number).padStart(2, '0')}{kind && <> / {t(kind)}</>}</div>
+    <h3>{t(service.title)}</h3>
+    <p>{t(service.subtitle)}</p>
+    <div className="sp-service-facts">
+      <p><strong>{t('Best for')}</strong> {t(audience)}</p>
+      <p><strong>{t('Highlights')}</strong> {highlights ? t(highlights) : service.points.map(point => t(point)).join(' · ')}</p>
+    </div>
+  </div>
+}
 const vehicleIcons = [CarFront, Users, ShieldCheck, Headphones]
 const icons = (list, index) => { const Icon = list[index % list.length]; return <Icon aria-hidden="true" strokeWidth={1.5} /> }
 
@@ -33,7 +61,7 @@ function SectionHead({ module, centered = false }) {
 }
 function Action({ label = 'Plan My Journey', to = '/traveler/contact', section, className = '' }) {
   const href = safeServiceLink(to)
-  return <Link to={href} className={'btn btn-gold ' + className} onClick={() => track('cta_click', { label, destination: href, section })}>{t(label)}</Link>
+  return <Link to={href} className={'btn btn-gold ' + className} onClick={() => track('cta_click', { label, destination: href, section })}>{t(label)} <span aria-hidden="true">↗</span></Link>
 }
 
 export default function Services() {
@@ -75,36 +103,38 @@ export default function Services() {
   }
   const [expandedService, setExpandedService] = useState(null)
   const reviews = content.reviews.length ? content.reviews : servicesPreview ? previewReviews : []
-  const moduleCta = (module) => <div className="sp-section-cta"><Action label={module.ctaLabel} to={module.ctaUrl} section={module.id} /></div>
   const render = {
     hero: (m) => <section className="sp-hero" aria-labelledby="sp-title">
       <ServiceImage image={m.image} className="sp-hero-image" sizes="100vw" eager />
       <div className="sp-container sp-hero-copy"><p className="eyebrow">{t(m.eyebrow)}</p><h1 id="sp-title">{m.title.split('\n').map((line, i) => <span key={i} className={i ? 'text-gold' : ''}>{t(line)}</span>)}</h1><p className="sp-lead">{t(m.body)}</p><p className="sp-hero-note">{t(m.note)}</p><div className="sp-hero-actions"><Link className="btn btn-outline" to={safeServiceLink(m.ctaUrl, "/traveler/services#services")}>{t(m.ctaLabel)} <span aria-hidden="true">↗</span></Link><Link className="btn sp-hero-plan" to="/traveler/contact">{t("Plan My Journey")} <span aria-hidden="true">↗</span></Link></div></div>
     </section>,
-    why: (m) => <section className="sp-section sp-why"><div className="sp-container"><SectionHead module={m} centered /><div className="sp-four-grid">{m.items.map((item, i) => <article key={i}>{t(icons(whyIcons, i))}<h3>{t(item.title)}</h3><p>{t(item.body)}</p></article>)}</div></div></section>,
     services: (m) => <section className="sp-section sp-services" id="services"><div className="sp-container"><SectionHead module={m} /><div className="sp-service-list">{content.services.filter((s) => s.visible).map((service, i) => {
       const shared = home.services.find((item) => item.id === service.id)
       const price = shared?.price || ''
+      const customQuote = service.id === 'education' && (!price || price === 'Custom pricing' || price === 'Custom quote')
       const note = service.id === 'planning' ? shared?.priceNote : shared?.unit && shared.unitApproved === true ? shared.unit : 'Starting reference · pricing basis confirmed in your written quote'
       const expanded = expandedService === service.id
       return <article key={service.id} id={service.anchor} className={`sp-service${expanded ? ' is-expanded' : ''}`}>
         <ServiceImage image={service.image} className="sp-service-image" sizes="170px" />
-        <div className="sp-service-copy"><div className="sp-number">{String(i + 1).padStart(2, '0')}</div><h3>{t(service.title)}</h3><p>{t(service.subtitle)}</p><p><strong>{t('Best for:')}</strong> {t(service.bestFor)}</p><p>{service.points.map(point => t(point)).join(' · ')}</p></div>
-        <div className="sp-price"><span>{t('Starting reference')}</span><strong>{t(price.replace(/^From\s+/i, '') || 'Custom quote')}</strong><p>{t(note)}</p></div>
+        <ServiceSummary service={service} number={i + 1} />
+        <div className="sp-price">
+          <span>{t(customQuote ? 'Program pricing' : 'Starting reference')}</span>
+          <strong className={customQuote ? 'sp-custom-quote' : undefined}>{t(customQuote ? 'Custom quote' : price.replace(/^From\s+/i, '') || 'Custom quote')}</strong>
+          <p>{customQuote ? [t('Program-based pricing'), t(shared?.unit)].filter(Boolean).join(' · ') : t(note)}</p>
+        </div>
         <button type="button" className="btn sp-service-toggle" aria-expanded={expanded} aria-controls={`service-panel-${service.id}`} onClick={() => setExpandedService(expanded ? null : service.id)}>{t(expanded ? 'Close details' : 'View details')} {expanded ? '−' : '+'}</button>
         <div id={`service-panel-${service.id}`} className="sp-service-panel" hidden={!expanded}><ServiceImage image={service.detailImage || service.image} className="sp-service-panel-image" /><div><h4>{t("What's included")}</h4><ul>{service.included.map(item => <li key={item}>{t(item)}</li>)}</ul>{service.inclusionNote && <p>{t(service.inclusionNote)}</p>}<h4>{t('Flexible booking')}</h4><BookingPolicy service={{...shared, title:service.title}} version={home.bookingPolicyVersion} plain /><p>{t('Refund calculations, date cut-offs and any non-refundable third-party costs are confirmed in your written agreement.')}</p><Link to="/traveler/booking-terms">{t('Read Booking Terms →')}</Link><div className="sp-section-cta"><Action label={service.ctaLabel} to={`/traveler/contact?service=${service.id}&sourcePage=/traveler/services`} section={service.id} /></div></div></div>
       </article>
     })}</div><p className="sp-note sp-price-note">{t(m.note.replace(/USD (?:99|299|699)\b/g, (amount) => {
       const id = { 'USD 99':'planning', 'USD 299':'road-trip', 'USD 699':'signature' }[amount]
       return (home.services.find((service) => service.id === id)?.price || amount).replace(/^From\s+/i, '')
-    }))}</p><p className="sp-education" id="educational-cultural-journeys">{t("Planning an educational or cultural group journey? ")}<Link to="/traveler/contact?service=education">{t("Discuss a tailored program →")}</Link></p></div></section>,
+    }))}</p><p className="sp-education">{t("Planning an educational or cultural group journey? ")}<Link to="/traveler/contact?service=education">{t("Discuss a tailored program →")}</Link></p></div></section>,
     pricing: (m) => <section className="sp-section sp-pricing"><div className="sp-container"><SectionHead module={m} centered /><ol className="sp-four-grid sp-pricing-steps">{m.items.map((item, i) => <li key={i}><span className="sp-step-icon">{String(i + 1).padStart(2, '0')}</span><h3>{t(item.title)}</h3><p>{t(item.body)}</p></li>)}</ol>{m.stripTitle && <div className="sp-direct"><div><ShieldCheck aria-hidden="true" /><div><strong>{t(m.stripTitle)}</strong><p>{t(m.stripBody)}</p></div></div><Action label={m.ctaLabel} to={m.ctaUrl} section="pricing" /></div>}</div></section>,
     vehicles: (m) => <section className="sp-section sp-vehicles"><div className="sp-container"><SectionHead module={m} centered /><div className="sp-four-grid sp-vehicle-points">{m.points.map((point, i) => <div key={point}>{t(icons(vehicleIcons, i))}<span>{t(point)}</span></div>)}</div><div className="sp-gallery-wrap"><button type="button" className="sp-gallery-arrow is-prev" aria-label={t("Previous vehicle images")} disabled={activeGalleryPage === 0} onClick={() => moveGallery(-1)}><ChevronLeft /></button><div className="sp-gallery sp-gallery--paged" tabIndex={0} role="region" aria-label={t("Vehicle and journey images")} onKeyDown={(event) => { if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); moveGallery(event.key === 'ArrowLeft' ? -1 : 1) } }}>{galleryPages[activeGalleryPage].map((image, i) => <ServiceImage key={i} image={image} />)}</div><button type="button" className="sp-gallery-arrow is-next" aria-label={t("Next vehicle images")} disabled={activeGalleryPage === galleryPages.length - 1} onClick={() => moveGallery(1)}><ChevronRight /></button><span className="sp-gallery-page" role="status" aria-live="polite">{activeGalleryPage + 1} / {galleryPages.length}</span></div><p className="sp-note">{t(m.note)}</p></div></section>,
-    idea: (m) => <section className="sp-section sp-idea"><ServiceImage image={m.image} className="sp-idea-image" /><div className="sp-container"><SectionHead module={m} /><div className="sp-idea-steps">{m.items.map((item, i) => <article key={i}>{String(i + 1).padStart(2, '0')}<div><h3>{t(item.title)}</h3><p>{t(item.body)}</p></div></article>)}</div>{t(moduleCta(m))}</div></section>,
     reviews: (m) => <section className="sp-section sp-reviews"><div className="sp-container"><SectionHead module={m} />{!content.reviews.length && servicesPreview && <p className="sp-sample-notice">{t(m.note === "AI-generated images and fictional sample words. These are experience examples, not real guest reviews." ? "Fictional examples of travel experiences." : m.note)}</p>}<div className="sp-review-grid">{reviews.map((review, i) => <article key={i}>{visibleServiceMedia(review.image) && <button className="sp-review-image" aria-label={`${t("Full travel image")} ${i + 1}`} onClick={(event) => { opener.current = event.currentTarget; setFullImage(galleryMedia(review.image)) }}><ServiceImage image={review.image} /></button>}<div>{!content.reviews.length && <strong className="sp-sample-label">{t("SAMPLE / FICTIONAL COPY · NOT A CUSTOMER REVIEW")}</strong>}<blockquote>“{t(review.text)}”</blockquote>{content.reviews.length > 0 && review.displayName && <p>{t(review.displayName)}</p>}</div></article>)}</div>{!reviews.length && <p className="sp-review-empty">{t(m.emptyText)}</p>}</div></section>,
-    final: (m) => <section className="sp-section sp-final"><div className="sp-container"><p className="eyebrow">{t(m.eyebrow)}</p><h2>{m.title.split(/(Adventure)/).map((part, i) => <span key={i} className={part === 'Adventure' ? 'text-gold' : ''}>{t(part)}</span>)}</h2><p>{t(m.body)}</p><div><Action label={m.primaryLabel} to={m.primaryUrl} section="services_final" />{m.secondaryLabel && <Link className="btn btn-outline" to={safeServiceLink(m.secondaryUrl, '/traveler/itineraries')}>{t(m.secondaryLabel)}</Link>}</div></div></section>,
+    final: (m) => <section className="sp-section sp-final"><div className="sp-container"><p className="eyebrow">{t(m.eyebrow)}</p><h2>{t(m.title)}</h2><p>{t(m.body)}</p><div><Action label={m.primaryLabel} to={m.primaryUrl} section="services_final" />{m.secondaryLabel && <Link className="btn btn-outline" to={safeServiceLink(m.secondaryUrl, '/traveler/itineraries')}>{t(m.secondaryLabel)}</Link>}</div></div></section>,
   }
-  return <div className="services-page sp-page">{content.modules.filter((m) => m.visible).map((module) => <div key={module.id} data-service-module={module.id}>{t(render[module.id]?.(module))}</div>)}
+  return <div className="services-page sp-page">{publicModules(content.modules).map((module) => <div key={module.id} data-service-module={module.id}>{t(render[module.id]?.(module))}</div>)}
     {servicesPreview && <p className="sp-prototype-note">{t("Service page design preview. Images marked AI are illustrative concepts.")}</p>}
     <dialog ref={dialog} className="sp-lightbox" aria-label={t("Full travel image")} onCancel={(event) => { event.preventDefault(); setFullImage(null) }} onClick={(event) => { if (event.target === event.currentTarget) setFullImage(null) }}><button type="button" aria-label={t("Close full image")} onClick={() => setFullImage(null)}><X /></button>{fullImage && <img src={fullImage.src} alt={t(fullImage.alt)} />}{fullImage?.aiGenerated && <p>{t("AI illustration · not a customer photograph")}</p>}</dialog>
   </div>

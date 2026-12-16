@@ -17,9 +17,9 @@ export function setLanguage(value) {
 const catalogs = { en }
 const loading = new Map()
 const loaders = {
-  zh: () => import('./zh.json'),
-  ja: () => import('./ja.json'), es: () => import('./es.json'), 'zh-TW': () => import('./zh-TW.json'),
-  ko: () => import('./ko.json'), fr: () => import('./fr.json'), de: () => import('./de.json'), it: () => import('./it.json'),
+  zh: () => import('./zh.json', { with: { type: 'json' } }),
+  ja: () => import('./ja.json', { with: { type: 'json' } }), es: () => import('./es.json', { with: { type: 'json' } }), 'zh-TW': () => import('./zh-TW.json', { with: { type: 'json' } }),
+  ko: () => import('./ko.json', { with: { type: 'json' } }), fr: () => import('./fr.json', { with: { type: 'json' } }), de: () => import('./de.json', { with: { type: 'json' } }), it: () => import('./it.json', { with: { type: 'json' } }),
 }
 export const hasCatalog = code => !!catalogs[code]
 export const getCatalog = code => catalogs[code] || {}

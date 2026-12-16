@@ -45,7 +45,7 @@
 .page .page-main .home .home-planning-card--education .home-planning-card__visual { width:112px; height:100px; border-radius:9px; }
 .page .page-main .home .home-planning-card--education h3 { font-size:27px; line-height:1.08; margin:6px 0 4px; }
 .page .page-main .home .home-planning-card--education .home-planning-card__pricing { border:0; }
-.page .page-main .home .home-planning-card--education .home-planning-card__price strong { font:600 12px/1.6 var(--font-sans); letter-spacing:normal; }
+.page .page-main .home .home-planning-card--education .home-planning-card__price strong { font:700 12px/1.6 var(--font-sans); letter-spacing:normal; }
 @media(max-width:800px){
  .page .page-main .home .home-planning-card--education { grid-template-columns:100px minmax(0,1fr); }
  .page .page-main .home .home-planning-card--education .home-planning-card__visual { width:100px; }

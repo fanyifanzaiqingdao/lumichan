@@ -95,9 +95,10 @@ export default function About() {
 
       <section className="about-cta section">
         <div className="about-cta__inner">
+          <p className="eyebrow">{t("Let's Plan Together")}</p>
           <h2 className="font-serif">{t("Ready to start a conversation?")}</h2>
           <p>{t("Tell us what draws you to China — a local planner will help shape the journey.")}</p>
-          <Link to="/traveler/contact" className="btn btn-gold">{t("Book A Consultation ")}<span aria-hidden>✦</span>
+          <Link to="/traveler/contact" className="btn btn-gold">{t("Plan My Journey")} <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>

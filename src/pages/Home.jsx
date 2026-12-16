@@ -186,18 +186,19 @@ export default function Home() {
               <div className="service-feature__copy">
                 {(!featured || !image) && <h3 className="font-serif">{linkedTitle ? <Link to={href}>{t(service.title)}</Link> : t(service.title)}</h3>}
                 <p>{service.introEyebrow && <span className="eyebrow">{t(service.introEyebrow)}</span>}{t(service.summary)}</p>
-                <ul className="service-feature__highlights">{service.facts?.length ? service.facts.map(item => <li key={item.label}><span className="service-fact-label">{featured && (item.label === 'Vehicle' ? <Car size={14} /> : item.label === 'People' ? <UserRound size={14} /> : <Route size={14} />)}{t(item.label)}</span><strong>{t(item.title)}</strong><p>{t(item.body)}</p></li>) : safeList(service.includedHighlights, []).map(item => <li key={item}>{t(item)}</li>)}</ul>
-                <div className="service-feature__price">{featured ? <><span className="road-price-label">{t(service.unit)}</span><strong><small>{t("From")}</small> {t(service.price.replace(/^From\s+/, ""))}</strong></> : <><strong>{t(service.price)}</strong><span>{t(service.unit)}</span></>}</div>
-                <p className="service-feature__price-note">{t(service.priceNote)}</p>
+                <ul className="service-feature__highlights">{service.facts?.length ? service.facts.map(item => <li key={item.label}><span className="service-fact-label">{featured && (item.label === 'Vehicle' ? <Car size={14} /> : ['People', 'Guide'].includes(item.label) ? <UserRound size={14} /> : <Route size={14} />)}{t(item.label)}</span><strong>{t(item.title)}</strong><p>{t(item.body)}</p></li>) : safeList(service.includedHighlights, []).map(item => <li key={item}>{t(item)}</li>)}</ul>
+                <div className="service-feature__quote">
+                  <div className="service-feature__price">{featured ? <><span className="road-price-label">{t(service.unit)}</span><strong><small>{t("From")}</small> {t(service.price.replace(/^From\s+/, ""))}</strong></> : <><strong>{t(service.price)}</strong><span>{t(service.unit)}</span></>}</div>
+                  <p className="service-feature__price-note">{t(service.priceNote)}</p>
+                  <div className="service-feature__actions">
+                    <Link to={`/traveler/contact?service=${encodeURIComponent(service.id)}`} className="btn btn-gold" onClick={() => track('cta_click', { service_id: service.id, section: 'services' })}>{t(service.ctaLabel || "Plan my journey")}<span aria-hidden="true">↗</span></Link>
+                  </div>
+                </div>
                 <details className="service-feature__policy">
                   <summary>{t("Service and booking details ")}<ChevronDown size={18} aria-hidden="true" /></summary>
                   {detail && <ul className="home-service-inclusions">{detail.included.map((item) => <li key={item}>{t(item)}</li>)}</ul>}
                   <BookingPolicy service={service} version={content.bookingPolicyVersion} summary />
                 </details>
-                <div className="service-feature__actions">
-                  <Link to={`/traveler/contact?service=${encodeURIComponent(service.id)}`} className="btn btn-gold" onClick={() => track('cta_click', { service_id: service.id, section: 'services' })}>{t(service.ctaLabel || "Plan my journey")}<span aria-hidden="true">↗</span></Link>
-
-                </div>
               </div>
               {(!serviceMediaReady || image) && <Visual to={linkedImage ? href : undefined} aria-label={t(linkedImage ? `View ${service.title}` : undefined)} className="service-feature__visual">
                 {image && <SoftImage src={image} srcSet={service.imageSrcSet} sizes="(min-width: 1440px) 1260px, 94vw" mobileSrc={service.mobileImage} alt={t(imageAlt)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={800} height={900} />}
@@ -266,10 +267,9 @@ export default function Home() {
         <div className="home-inquiry__intro">
           <p className="eyebrow">{t(copy.inquiry.eyebrow)}</p>
           <h2 id="inquiry-heading" tabIndex={-1} className="font-serif"><HeadingText text={copy.inquiry.title} accent="Starts Here." /></h2>
-          <p><SentenceLines text={copy.inquiry.intro} /></p>
-          <p><SentenceLines text={copy.inquiry.reassurance} /></p>
+          <p>{t(copy.inquiry.intro)} {t(copy.inquiry.reassurance)}</p>
         </div>
-        <Link className="btn btn-forest" to="/traveler/contact">{t("Start planning my journey")} →</Link>
+        <Link className="btn btn-forest" to="/traveler/contact">{t("Start planning my journey")} <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
     </div>

@@ -22,9 +22,10 @@
 .page .page-main :is(h1,h2,h3,h4) { font-family: var(--font-serif); font-weight: 400; letter-spacing: -.045em; }
 .page .page-main :is(.eyebrow,.jv-eyebrow) { letter-spacing: .18em; }
 .page .page-main .home.home--v22 { --home-muted: #677168; font: 400 15px/1.6 var(--font-sans); }
-/* The English hero in the approved PNG rendered with the sample's Georgia fallback. */
-.page .page-main .home .home-hero__content h1:lang(en) {
-  font-family: Georgia, "Lumichan Gelasio", var(--font-serif);
+/* The approved English artwork used Georgia, including the true italic face.
+   Gelasio supplies matching metrics where Georgia is unavailable. */
+.page .page-main :is(.home,.sp-page,.jv-page,.about-page,.plan-v4__contacts):lang(en) {
+  --font-serif: Georgia, "Lumichan Gelasio", var(--lumichan-display);
 }
 .page .page-main .home .section-head>p:last-child:not(.eyebrow) { font-size: 16px; line-height: 1.7; }
 .page .page-main .home .journey-card h3 { line-height: 1.01; }
@@ -36,17 +37,27 @@
 .page .page-main .home .faq-item>div p { font-size: 12.5px; line-height: 1.58; }
 .page .page-main .home .service-feature__photo-title h3 { letter-spacing: -.055em; }
 .page .page-main .home .service-feature__photo-title>.eyebrow { letter-spacing: .18em; }
-.page .page-main .home .service-feature--road-trip .service-feature__highlights li strong { font-size: 19px; line-height: 1.1; min-height: 42px; }
+.page .page-main .home .service-feature__highlights li strong { font-size: 19px; line-height: 1.1; }
+.page .page-main .home .home-timeline h3 { letter-spacing: normal; }
+.page .page-main .home .service-feature--signature .service-feature__highlights li strong { color: #fff; }
+.page .page-main .home .service-feature--signature .service-feature__highlights li p { color: #d8e6d8; }
+.page .page-main .home .service-feature--signature .service-fact-label { font-size: 8px; color: #f2dfc8; background: #25483d; border-color: #ffffff55; }
+.page .page-main .home .service-feature--signature .service-fact-label svg { stroke: #e4bd96; }
 .page .page-main .home .service-feature--road-trip .service-fact-label { font-size: 8px; color: #79513e; background: #f4f6ef; }
 .page .page-main .home .service-feature--road-trip .service-feature__price strong { font-size: 38px; line-height: .95; color: #173d32; }
 .page .page-main .home .service-feature--road-trip .service-feature__price strong small { font: 600 12px/1 var(--font-sans); }
-.page .page-main .home .service-feature--road-trip .service-feature__price-note { font-size: 11px; line-height: 1.4; }
+.page .page-main .home .service-feature__quote .service-feature__price-note { font-size: 11px; line-height: 1.4; }
 .page .page-main .sp-page { --v4-ink: #1b2922; --v4-muted: #647169; font-size: 16px; line-height: 1.55; }
 .page .page-main .sp-page :is(h1,h2,h3,h4) { line-height: 1.02; }
 .page .page-main .sp-page .eyebrow { letter-spacing: .19em; }
-.page .page-main .sp-page .sp-lead { font-size: 17px; line-height: 1.55; }
+.page .page-main .sp-page .sp-lead { max-width: 690px; font-size: 17px; line-height: 1.55; }
 .page .page-main .sp-page .sp-service-copy p { font-size: 13px; line-height: 1.42; color: #526158; }
+.page .page-main .sp-page .sp-number { font: 600 10px/1.5 var(--font-sans); letter-spacing: .15em; text-transform: uppercase; }
+.page .page-main .sp-page .sp-service-facts { margin-top: 11px; }
+.page .page-main .sp-page .sp-service-facts strong { font-weight: 600; color: #20372e; }
 .page .page-main .sp-page .sp-price>strong { font-size: 27px; line-height: 1.1; }
+.page .page-main .sp-page .sp-price>strong.sp-custom-quote { font-size: 24px; letter-spacing: -.03em; }
+.page .page-main .sp-page .sp-price>strong.sp-custom-quote:lang(en) { white-space: nowrap; }
 .page .page-main .sp-page .sp-price>p { font-size: 11px; line-height: 1.4; }
 .page .page-main .sp-page .sp-service-panel h4 { font: 400 30px/1.1 var(--font-serif); }
 .page .page-main .sp-page .sp-service-panel :is(p,li) { font-size: 13px; line-height: 1.58; }
@@ -54,8 +65,10 @@
 .page .page-main .jv-page { --v4-ink: #17241e; --v4-muted: #657068; font-size: 16px; line-height: 1.55; }
 .page .page-main .jv-page :is(h1,h2,h3) { line-height: 1.04; letter-spacing: -.043em; }
 .page .page-main .jv-page .jv-eyebrow { letter-spacing: .17em; }
+.page .page-main .jv-detail .jv-hero h1:lang(en) { text-wrap: balance; }
 .page .page-main .jv-detail .jv-hero-copy>p:not(.jv-eyebrow) { font-size: 17px; line-height: 1.62; }
 .page .page-main .jv-detail .jv-experience-copy p { font-size: 17px; line-height: 1.7; }
+.page .page-main .jv-detail .jv-know-number { display: block; font: 500 11px/1.55 var(--font-sans); letter-spacing: .12em; color: #ddc6a5; }
 .page .page-main .jv-detail .jv-know-grid p { font-size: 13px; line-height: 1.65; }
 .page .page-main .about-page .about-prose p { font-size: 16px; line-height: 1.75; }
 .page .page-main .about-page .about-hero .about-prose p { line-height: 1.7; }
@@ -115,10 +128,10 @@ html:is([lang="zh-CN"],[lang="zh-TW"],[lang="ja"],[lang="ko"]) .page .page-main 
   .page .page-main .home .home-hero__content h1 { font-size: clamp(38px,12.5vw,56px); line-height: .98; max-width: none; }
   .page .page-main .home .section-head>p:last-child:not(.eyebrow) { font-size: 14px; }
   .page .page-main .home .faq-item h3 button { font-size: 23px; }
-  .page .page-main .home .service-feature__highlights li strong { min-height: 0; }
   .page .page-main .sp-page .sp-lead { font-size: 16px; }
   .page .page-main .jv-detail .jv-experience-copy p { font-size: 15px; }
   .page .page-main .about-page .about-hero .about-prose p { font-size: 14px; }
+  .page .page-main .about-page .about-cta h2 { font-size: min(44px, 11.25vw); text-wrap: balance; }
   .page .page-main .about-page .about-hero .about-prose p:first-child { font-size: 26px; }
   .page .page-main .plan-v4__intro h1 { font-size: 52px; line-height: 1.03; }
   .page .page-main .plan-v4__form>h2 { font-size: 46px; line-height: 1.02; }

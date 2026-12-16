@@ -1,7 +1,16 @@
 // The handoff uses one IMG number for every placement of the same photograph.
 // Match bundled defaults so a later upload in the CMS still takes precedence.
-import photos from '../data/gallery01.json'
-import mobileImages from '../data/mobileImages.json'
+import gallery01 from '../data/gallery01.json' with { type: 'json' }
+import gallery02 from '../data/gallery02.json' with { type: 'json' }
+import mobileImages from '../data/mobileImages.json' with { type: 'json' }
+
+const photos = {
+  ...gallery01,
+  ...gallery02,
+  // Earlier Western Sichuan stories used this placeholder for the village photo (IMG-033).
+  '/images/journeys-v7/road-grassland-illustrative-panel.webp':
+    gallery02['/images/journeys-v7/road-v2-zhonglu-illustrative-panel.webp'],
+}
 
 export function galleryMedia(media) {
   const photo = photos[media?.src]
