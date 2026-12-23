@@ -87,8 +87,10 @@
   font-size: 0.9rem;
   flex-shrink: 0;
 }
+.header-cta__short { display: none; }
 
 .nav-toggle {
+  color: inherit;
   display: none;
   width: 2.5rem;
   height: 2.5rem;
@@ -121,9 +123,7 @@
     display: none;
   }
 
-  .header-cta {
-    display: none !important;
-  }
+  .header-cta { display: inline-flex; margin-left: auto; padding: .55rem .8rem; font-size: .78rem; }
 
   .nav.is-open {
     display: flex;
@@ -179,4 +179,10 @@
   .nav.is-open {
     top: calc(3.4rem + 0.35rem);
   }
+}
+
+@media (max-width: 360px) {
+  .header-cta__full { display: none; }
+  .header-cta__short { display: inline; }
+  .header-cta { padding-inline: .7rem; }
 }

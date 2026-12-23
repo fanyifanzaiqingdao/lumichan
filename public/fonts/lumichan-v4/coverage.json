@@ -1,0 +1,92 @@
+{
+  "newsreader-regular.woff2": {
+    "source": "Newsreader-Regular.ttf",
+    "bytes": 214960,
+    "glyphs": 658,
+    "encoded_characters": 564,
+    "locale": "latin"
+  },
+  "newsreader-italic.woff2": {
+    "source": "Newsreader-Italic.ttf",
+    "bytes": 239360,
+    "glyphs": 658,
+    "encoded_characters": 564,
+    "locale": "latin"
+  },
+  "dm-sans-400.woff2": {
+    "source": "dm400.ttf",
+    "bytes": 19164,
+    "glyphs": 439,
+    "encoded_characters": 403,
+    "locale": "latin"
+  },
+  "dm-sans-600.woff2": {
+    "source": "dm600.ttf",
+    "bytes": 19192,
+    "glyphs": 439,
+    "encoded_characters": 403,
+    "locale": "latin"
+  },
+  "noto-sans-zh.woff2": {
+    "source": "NotoSansSC.ttf",
+    "bytes": 5714380,
+    "glyphs": 22017,
+    "encoded_characters": 21663,
+    "locale": "zh"
+  },
+  "noto-serif-zh.woff2": {
+    "source": "NotoSerifSC.ttf",
+    "bytes": 8222904,
+    "glyphs": 22033,
+    "encoded_characters": 21679,
+    "locale": "zh"
+  },
+  "noto-sans-zh-tw.woff2": {
+    "source": "NotoSansTC.ttf",
+    "bytes": 4397308,
+    "glyphs": 16419,
+    "encoded_characters": 16070,
+    "locale": "zh-TW"
+  },
+  "noto-serif-zh-tw.woff2": {
+    "source": "NotoSerifTC.ttf",
+    "bytes": 6287860,
+    "glyphs": 16419,
+    "encoded_characters": 16071,
+    "locale": "zh-TW"
+  },
+  "noto-sans-ja.woff2": {
+    "source": "NotoSansJP.ttf",
+    "bytes": 3813080,
+    "glyphs": 14933,
+    "encoded_characters": 13639,
+    "locale": "ja"
+  },
+  "noto-serif-ja.woff2": {
+    "source": "NotoSerifJP.ttf",
+    "bytes": 5239872,
+    "glyphs": 14933,
+    "encoded_characters": 13636,
+    "locale": "ja"
+  },
+  "noto-sans-ko.woff2": {
+    "source": "NotoSansKR.ttf",
+    "bytes": 3522456,
+    "glyphs": 22643,
+    "encoded_characters": 20348,
+    "locale": "ko"
+  },
+  "noto-serif-ko.woff2": {
+    "source": "NotoSerifKR.ttf",
+    "bytes": 5334408,
+    "glyphs": 22645,
+    "encoded_characters": 20348,
+    "locale": "ko"
+  },
+  "noto-symbols.woff2": {
+    "source": "NotoSansSymbols2-Regular.ttf",
+    "bytes": 50572,
+    "encoded_characters": 279,
+    "locale": "symbols"
+  }
+}

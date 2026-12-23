@@ -1,14 +1,25 @@
 node_modules
 dist
+dist-dev
 dist.zip
 *.zip
 .env
 .env.local
+.env.*.local
 .DS_Store
 public/api/config.php
 public/api/config.example copy.php
 dist/api/config.php
 public/api/data/*.jsonl
+public/api/data/travel_leads.json
 public/api/data/rate_*.json
 public/api/data/submissions.jsonl
+public/api/data/homepage.live.json
 public/uploads/
+
+public/api/data/services-page.live.json
+
+public/api/data/translations.live.json
+
+# Runtime Journey CMS content
+public/api/data/journeys.live.json

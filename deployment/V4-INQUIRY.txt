@@ -1,0 +1,21 @@
+Lumichan V4 deployment
+
+1. Back up inquiries and the current frontend/API release.
+2. Run on the server with its existing config.php:
+   php scripts/migrate-inquiry-v4.php
+   php scripts/migrate-inquiry-v4.php --apply
+   The second command makes travelers nullable and preserves existing values.
+   If scripts/ is not deployed, execute public/api/migrate-inquiry-v4.sql in MySQL.
+3. Deploy the new frontend and PHP together. Preserve config.php, uploads, and database data.
+4. Test a real inquiry with name/email/country/privacy only, then verify the admin record and notification.
+5. Test service/journey preselection, campaign attribution, and CMS edits.
+
+The local QA used a disposable Unix-socket MySQL instance, not the shared production database.
+No live migration or live notification has been performed.
+Travel months are sorted YYYY-MM values separated by commas, max 12 selections (95 characters).
+Existing free-form historical travel_dates values remain supported.
+
+New source illustrations: handoff/public/images/lumichan-v4 PNGs, converted to 1600px WebP q82.
+AI preview reviews remain preview-only. Never publish them as genuine customer reviews.
+The new Popular Cities panel uses illustrative rights metadata and is editable through Journeys CMS.
+Existing saved CMS copy/media are preserved; deployment does not overwrite stored page content.

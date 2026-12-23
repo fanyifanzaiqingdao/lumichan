@@ -1,0 +1,1244 @@
+{
+  "seoRevision": 1,
+  "schemaVersion": 1,
+  "landing": {
+    "title": "Find Your Journey",
+    "eyebrow": "",
+    "body": "Three different ways to experience China — through culture, landscape and meaningful local moments.",
+    "hero": [
+      {
+        "assetId": "gateway-hero",
+        "src": "/images/journeys-v7/gateway-hero-hero.webp",
+        "mobileSrc": "",
+        "alt": "Riverside courtyard — AI illustration",
+        "caption": "Riverside courtyard — AI illustration",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/gateway-hero.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
+      },
+      {
+        "assetId": "road-hero-illustrative",
+        "src": "/images/journeys-v7/road-hero-illustrative-hero.webp",
+        "mobileSrc": "",
+        "alt": "Western Sichuan Private Road Trip — AI illustration",
+        "caption": "Western Sichuan Private Road Trip — AI illustration",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Supplied brief assets/road-hero-illustrative.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
+      },
+      {
+        "assetId": "culture-hero",
+        "src": "/images/journeys-v7/culture-hero-hero.webp",
+        "mobileSrc": "",
+        "alt": "Daoist courtyard — AI illustration",
+        "caption": "Daoist courtyard — AI illustration",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/culture-hero.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
+      }
+    ],
+    "featured": [
+      {
+        "slug": "cultural-gateway",
+        "order": 1
+      },
+      {
+        "slug": "western-sichuan-private-road-trip",
+        "order": 2
+      },
+      {
+        "slug": "deep-cultural-journey",
+        "order": 3
+      }
+    ],
+    "moods": [
+      {
+        "title": "Culture & City Life",
+        "body": "Explore Sichuan and Chongqing through pandas, tea, hotpot and nearby heritage. Other China journeys can be tailored by request.",
+        "slug": "cultural-gateway",
+        "image": {
+          "assetId": "gateway-hero",
+          "src": "/images/journeys-v7/gateway-hero-hero.webp",
+          "mobileSrc": "",
+          "alt": "Riverside courtyard — AI illustration",
+          "caption": "Riverside courtyard — AI illustration",
+          "focalPoint": "50% 50%",
+          "mobileFocalPoint": "50% 50%",
+          "illustrative": true,
+          "rightsStatus": "illustrative",
+          "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/gateway-hero.png",
+          "realLocation": "",
+          "portraitPermission": "not applicable",
+          "usage": "website illustrative",
+          "replacementStatus": "concept"
+        }
+      },
+      {
+        "title": "Nature & Landscapes",
+        "body": "Explore mountain roads, Jiarong villages and Kham culture around Tagong and Kangding at your own pace.",
+        "slug": "western-sichuan-private-road-trip",
+        "image": {
+          "assetId": "road-hero-illustrative",
+          "src": "/images/journeys-v7/road-hero-illustrative-hero.webp",
+          "mobileSrc": "",
+          "alt": "Western Sichuan Private Road Trip — AI illustration",
+          "caption": "Western Sichuan Private Road Trip — AI illustration",
+          "focalPoint": "50% 50%",
+          "mobileFocalPoint": "50% 50%",
+          "illustrative": true,
+          "rightsStatus": "illustrative",
+          "source": "Supplied brief assets/road-hero-illustrative.png",
+          "realLocation": "",
+          "portraitPermission": "not applicable",
+          "usage": "website illustrative",
+          "replacementStatus": "concept"
+        }
+      },
+      {
+        "title": "People & Meaningful Travel",
+        "body": "Explore Daoist heritage, Tibetan traditions and Shu-Han/Bashu history across Sichuan.",
+        "slug": "deep-cultural-journey",
+        "image": {
+          "assetId": "culture-hero",
+          "src": "/images/journeys-v7/culture-hero-panel.webp",
+          "mobileSrc": "",
+          "alt": "Daoist courtyard — AI illustration",
+          "caption": "Daoist courtyard — AI illustration",
+          "focalPoint": "50% 50%",
+          "mobileFocalPoint": "50% 50%",
+          "illustrative": true,
+          "rightsStatus": "illustrative",
+          "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/culture-hero.png",
+          "realLocation": "",
+          "portraitPermission": "not applicable",
+          "usage": "website illustrative",
+          "replacementStatus": "concept"
+        }
+      }
+    ],
+    "finalTitle": "Your Journey Starts Here.",
+    "finalBody": "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there.",
+    "ctaLabel": "Start planning my journey",
+    "finalImage": {
+      "assetId": "road-footer-illustrative",
+      "src": "/images/journeys-v7/road-footer-illustrative-hero.webp",
+      "mobileSrc": "",
+      "alt": "Mountain landscape — AI illustration",
+      "caption": "Mountain landscape — AI illustration",
+      "focalPoint": "50% 50%",
+      "mobileFocalPoint": "50% 50%",
+      "illustrative": true,
+      "rightsStatus": "illustrative",
+      "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-footer-illustrative.png",
+      "realLocation": "",
+      "portraitPermission": "not applicable",
+      "usage": "website illustrative",
+      "replacementStatus": "concept"
+    }
+  },
+  "journeys": [
+    {
+      "slug": "cultural-gateway",
+      "title": "City Discovery",
+      "eyebrow": "CITY LIFE & LOCAL EXPERIENCES",
+      "subtitle": "",
+      "body": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights.",
+      "seoTitle": "Chengdu Private Tours & Local Experiences | Lumichan",
+      "seoDescription": "Explore Chengdu with a private guide. Pair a panda visit with a neighborhood teahouse, local food and Sichuan opera, or continue to Chongqing.",
+      "status": "published",
+      "inquiryJourneyId": "cultural-gateway",
+      "hero": {
+        "assetId": "gateway-hero",
+        "src": "/images/journeys-v7/gateway-hero-hero.webp",
+        "mobileSrc": "",
+        "alt": "Riverside courtyard — AI illustration",
+        "caption": "Riverside courtyard — AI illustration",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/gateway-hero.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
+      },
+      "intro": {
+        "eyebrow": "",
+        "title": "Sichuan and Chongqing, your way.",
+        "paragraphs": [
+          "Sichuan and Chongqing are our focus, with Chengdu and its surroundings at the heart of many journeys. Other destinations in China, including Shanghai, Xinjiang, Yunnan and Guizhou, may also be tailored on request after local arrangements are checked."
+        ],
+        "regionCues": [
+          "Focus",
+          "Sichuan & Chongqing",
+          "Elsewhere in China",
+          "Custom plans by request"
+        ]
+      },
+      "experience": {
+        "eyebrow": "",
+        "title": "What You’ll Experience",
+        "body": "These are possible moments. Venues, performances and stops depend on your confirmed route and availability.",
+        "items": [
+          {
+            "title": "Chengdu, up close",
+            "body": "See pandas, linger over gaiwan tea, discover Sichuan opera face changing and enjoy the city’s food culture.",
+            "order": 1,
+            "image": {
+              "assetId": "story-vlog-03-01",
+              "src": "/images/journeys-v7/story-vlog-03-01-panel.webp",
+              "mobileSrc": "",
+              "alt": "Watch giant pandas — AI illustration",
+              "caption": "Watch giant pandas — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "lumichan-web/public/images/home-v22/story-vlog-03-01.webp",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            },
+            "slides": [
+              {
+                "assetId": "story-vlog-03-01",
+                "src": "/images/journeys-v7/story-vlog-03-01-panel.webp",
+                "mobileSrc": "",
+                "alt": "Watch giant pandas — AI illustration",
+                "caption": "Watch giant pandas — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "lumichan-web/public/images/home-v22/story-vlog-03-01.webp",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "story-vlog-03-02",
+                "src": "/images/journeys-v7/story-vlog-03-02-panel.webp",
+                "mobileSrc": "",
+                "alt": "Share gaiwan tea — AI illustration",
+                "caption": "Share gaiwan tea — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "lumichan-web/public/images/home-v22/story-vlog-03-02.webp",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "gateway-opera-illustrative",
+                "src": "/images/journeys-v7/gateway-opera-illustrative-panel.webp",
+                "mobileSrc": "",
+                "alt": "Sichuan opera — AI illustration",
+                "caption": "Sichuan opera — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/gateway-opera-illustrative.png",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "story-vlog-03-03",
+                "src": "/images/journeys-v7/story-vlog-03-03-panel.webp",
+                "mobileSrc": "",
+                "alt": "Taste local food — AI illustration",
+                "caption": "Taste local food — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "lumichan-web/public/images/home-v22/story-vlog-03-03.webp",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
+          },
+          {
+            "title": "Chongqing, in layers",
+            "body": "Follow the city’s steep streets and river views, then make time for hotpot and its lively evenings.",
+            "order": 2,
+            "image": {
+              "assetId": "chongqing-concept",
+              "src": "/images/journeys-v7/chongqing-concept-panel.webp",
+              "mobileSrc": "",
+              "alt": "Riverside city — AI illustration",
+              "caption": "Riverside city — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/chongqing-concept.png",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            },
+            "slides": [
+              {
+                "assetId": "chongqing-concept",
+                "src": "/images/journeys-v7/chongqing-concept-panel.webp",
+                "mobileSrc": "",
+                "alt": "Riverside city — AI illustration",
+                "caption": "Riverside city — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/chongqing-concept.png",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "chongqing-concept",
+                "src": "/images/journeys-v7/chongqing-concept-panel.webp",
+                "mobileSrc": "",
+                "alt": "Layered city — AI illustration",
+                "caption": "Layered city — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/chongqing-concept.png",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "gateway-hotpot-illustrative",
+                "src": "/images/journeys-v7/gateway-hotpot-illustrative-panel.webp",
+                "mobileSrc": "",
+                "alt": "Gather around hotpot — AI illustration",
+                "caption": "Gather around hotpot — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/gateway-hotpot-illustrative.png",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "story-vlog-03-04",
+                "src": "/images/journeys-v7/story-vlog-03-04-panel.webp",
+                "mobileSrc": "",
+                "alt": "Evening city street — AI illustration",
+                "caption": "Evening city street — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "lumichan-web/public/images/home-v22/story-vlog-03-04.webp",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
+          },
+          {
+            "title": "Nearby heritage",
+            "body": "Forest temples, historic waterworks and other Bashu sites can extend a city stay when they suit the route.",
+            "order": 3,
+            "image": {
+              "assetId": "qingcheng-daoist-concept-v1",
+              "src": "/images/journeys-v7/qingcheng-daoist-concept-v1.webp",
+              "mobileSrc": "",
+              "alt": "AI concept inspired by Mount Qingcheng Daoist heritage; not a verified site photograph",
+              "caption": "Mount Qingcheng — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            },
+            "slides": [
+              {
+                "assetId": "qingcheng-daoist-concept-v1",
+                "src": "/images/journeys-v7/qingcheng-daoist-concept-v1.webp",
+                "mobileSrc": "",
+                "alt": "AI concept inspired by Mount Qingcheng Daoist heritage; not a verified site photograph",
+                "caption": "Mount Qingcheng — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "qingcheng-daoist-concept-v1",
+                "src": "/images/journeys-v7/qingcheng-daoist-concept-v1.webp",
+                "mobileSrc": "",
+                "alt": "AI concept inspired by Mount Qingcheng Daoist heritage; not a verified site photograph",
+                "caption": "Temple paths — AI illustration",
+                "focalPoint": "70% 50%",
+                "mobileFocalPoint": "70% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "dujiangyan-waterworks-concept-v1",
+                "src": "/images/journeys-v7/dujiangyan-waterworks-concept-v1.webp",
+                "mobileSrc": "",
+                "alt": "AI concept inspired by Dujiangyan ancient waterworks; not a verified site photograph",
+                "caption": "Dujiangyan waterworks — AI illustration",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "dujiangyan-waterworks-concept-v1",
+                "src": "/images/journeys-v7/dujiangyan-waterworks-concept-v1.webp",
+                "mobileSrc": "",
+                "alt": "AI concept inspired by Dujiangyan ancient waterworks; not a verified site photograph",
+                "caption": "Bashu heritage — AI illustration",
+                "focalPoint": "35% 50%",
+                "mobileFocalPoint": "35% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
+          },
+          {
+            "title": "Popular Cities",
+            "body": "Other destinations in China, including Shanghai, Xinjiang, Yunnan and Guizhou, may also be tailored on request after local arrangements are checked.",
+            "order": 4,
+            "layout": "panorama",
+            "image": {
+              "assetId": "v4-popular-cities",
+              "src": "/images/lumichan-v4/city-discovery-popular-cities.webp",
+              "mobileSrc": "",
+              "alt": "Illustrated panorama of Shanghai, Xinjiang, Yunnan and Guizhou",
+              "caption": "Shanghai · Xinjiang · Yunnan · Guizhou",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Lumichan 4.0 handoff, 2026-11-20; AI illustration",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
+          }
+        ]
+      },
+      "gallery": {
+        "eyebrow": "",
+        "title": "Moments From the Journey",
+        "body": "Image concepts show possible experiences, not a fixed route. All visuals are illustrative.",
+        "items": [
+          {
+            "assetId": "story-vlog-03-01",
+            "src": "/images/journeys-v7/story-vlog-03-01-panel.webp",
+            "mobileSrc": "",
+            "alt": "Panda viewing — AI illustration",
+            "caption": "Panda viewing — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "lumichan-web/public/images/home-v22/story-vlog-03-01.webp",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "chongqing-concept",
+            "src": "/images/journeys-v7/chongqing-concept-panel.webp",
+            "mobileSrc": "",
+            "alt": "City landscape — AI illustration",
+            "caption": "City landscape — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/chongqing-concept.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "gateway-opera-illustrative",
+            "src": "/images/journeys-v7/gateway-opera-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Sichuan opera — AI illustration",
+            "caption": "Sichuan opera — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/gateway-opera-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "gateway-hotpot-illustrative",
+            "src": "/images/journeys-v7/gateway-hotpot-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Hotpot moment — AI illustration",
+            "caption": "Hotpot moment — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/gateway-hotpot-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "qingcheng-daoist-concept-v1",
+            "src": "/images/journeys-v7/qingcheng-daoist-concept-v1.webp",
+            "mobileSrc": "",
+            "alt": "AI concept inspired by Mount Qingcheng Daoist heritage; not a verified site photograph",
+            "caption": "Mount Qingcheng — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          }
+        ]
+      },
+      "story": {
+        "eyebrow": "",
+        "title": "Local Culture & Moments",
+        "paragraphs": [
+          "Culture lives in the way people gather and share food as much as in landmark sites. Tell us what draws you to Sichuan and Chongqing. If your plans extend elsewhere in China, we can discuss a custom route after checking local arrangements."
+        ],
+        "image": {
+          "assetId": "gateway-hotpot-illustrative",
+          "src": "/images/journeys-v7/gateway-hotpot-illustrative-panel.webp",
+          "mobileSrc": "",
+          "alt": "Hotpot moment — AI illustration",
+          "caption": "Hotpot moment — AI illustration",
+          "focalPoint": "50% 50%",
+          "mobileFocalPoint": "50% 50%",
+          "illustrative": true,
+          "rightsStatus": "illustrative",
+          "source": "Supplied brief assets/gateway-hotpot-illustrative.png",
+          "realLocation": "",
+          "portraitPermission": "not applicable",
+          "usage": "website illustrative",
+          "replacementStatus": "concept"
+        }
+      },
+      "goodToKnow": [
+        {
+          "icon": "calendar",
+          "title": "Best Time to Go",
+          "body": "Spring (Mar–May) and autumn (Sep–Nov) are popular."
+        },
+        {
+          "icon": "route",
+          "title": "Trip Duration",
+          "body": "Flexible and shaped around your plans."
+        },
+        {
+          "icon": "start",
+          "title": "Starting Point",
+          "body": "Chengdu (also available from Chongqing)."
+        },
+        {
+          "icon": "compass",
+          "title": "Best for",
+          "body": "Families and first-time visitors to Sichuan."
+        },
+        {
+          "icon": "custom",
+          "title": "Can Be Customized",
+          "body": "Yes — tell us your interests and we’ll tailor the journey."
+        }
+      ],
+      "cta": {
+        "title": "Your Journey Starts Here.",
+        "paragraphs": [
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
+        ],
+        "primaryLabel": "Start planning my journey",
+        "secondaryLabel": "Ask for a Quote",
+        "note": "",
+        "image": {
+          "assetId": "chongqing-concept",
+          "src": "/images/journeys-v7/chongqing-concept-hero.webp",
+          "mobileSrc": "",
+          "alt": "Riverside city — AI illustration",
+          "caption": "Riverside city — AI illustration",
+          "focalPoint": "50% 50%",
+          "mobileFocalPoint": "50% 50%",
+          "illustrative": true,
+          "rightsStatus": "illustrative",
+          "source": "Supplied brief assets/chongqing-concept.png",
+          "realLocation": "",
+          "portraitPermission": "not applicable",
+          "usage": "website illustrative",
+          "replacementStatus": "concept"
+        }
+      },
+      "goodToKnowTitle": "Good to Know",
+      "featuredBody": "Explore Sichuan and Chongqing through pandas, tea, hotpot and nearby heritage. Other China journeys can be tailored by request."
+    },
+    {
+      "slug": "western-sichuan-private-road-trip",
+      "title": "Western Sichuan Road Trip",
+      "eyebrow": "SCENIC ROADS & HIGHLANDS",
+      "subtitle": "",
+      "body": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace.",
+      "seoTitle": "Western Sichuan Road Trip | Sichuan Private Tours | Lumichan",
+      "seoDescription": "Start your Western Sichuan road trip in Chengdu. Choose your pace through mountain valleys, Tibetan villages and the grasslands of Tagong with a private driver.",
+      "status": "published",
+      "inquiryJourneyId": "western-sichuan-private-road-trip",
+      "hero": {
+        "assetId": "road-hero-illustrative",
+        "src": "/images/journeys-v7/road-hero-illustrative-hero.webp",
+        "mobileSrc": "",
+        "alt": "Western Sichuan Private Road Trip — AI illustration",
+        "caption": "Western Sichuan Private Road Trip — AI illustration",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Supplied brief assets/road-hero-illustrative.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
+      },
+      "intro": {
+        "eyebrow": "THE JOURNEY",
+        "title": "The Road Is Part of the Discovery.",
+        "paragraphs": [
+          "Leave the city behind and follow the road into a different world. From the mountain valleys around Siguniang to the stone-built Jiarong Tibetan villages of Zhonglu and the open grasslands of Tagong, every stretch reveals a new landscape and a different side of local life.",
+          "A possible route can connect Wolong, Shuangqiao Valley, Zhonglu, Tagong and Kangding — bringing spectacular scenery together with meaningful cultural encounters.",
+          "This is just one way to explore Western Sichuan. With its many valleys, grasslands and cultural regions, the journey can be shaped around your interests, travel time and preferred pace."
+        ],
+        "regionCues": [
+          "Western Sichuan · Jiarong and Kham Tibetan cultural areas"
+        ]
+      },
+      "experience": {
+        "eyebrow": "WHAT YOU’LL EXPERIENCE",
+        "title": "A Journey Through Nature & Tibetan Culture",
+        "body": "The best part of a road trip is not simply where you arrive, but everything you discover along the way.",
+        "items": [
+          {
+            "title": "Mountain Roads & Alpine Valleys",
+            "body": "Follow winding mountain roads through dramatic valleys, snow-covered peaks and forests. Watch the landscape change with every turn.",
+            "order": 1,
+            "image": {
+              "assetId": "road-hero-illustrative",
+              "src": "/images/journeys-v7/road-hero-illustrative-panel.webp",
+              "mobileSrc": "",
+              "alt": "Mountain Roads & Alpine Valleys — AI illustration",
+              "caption": "Mountain Roads & Alpine Valleys — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-hero-illustrative.png",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
+          },
+          {
+            "title": "Shuangqiao Valley & Siguniang Mountain",
+            "body": "Discover one of Western Sichuan’s most beautiful alpine landscapes, with towering peaks, clear streams, forests and remarkable mountain scenery.",
+            "order": 2,
+            "image": {
+              "assetId": "road-v2-shuangqiao-illustrative",
+              "src": "/images/journeys-v7/road-v2-shuangqiao-illustrative-panel.webp",
+              "mobileSrc": "",
+              "alt": "Shuangqiao Valley & Siguniang Mountain — AI illustration",
+              "caption": "Shuangqiao Valley & Siguniang Mountain — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-shuangqiao-illustrative.png",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
+          },
+          {
+            "title": "Tibetan Villages & Local Architecture",
+            "body": "Explore Jiarong Tibetan settlements such as Zhonglu, where stone houses and ancient watchtowers reflect the region’s distinctive architectural heritage and local way of life.",
+            "order": 3,
+            "image": {
+              "assetId": "road-v2-zhonglu-illustrative",
+              "src": "/images/journeys-v7/road-v2-zhonglu-illustrative-panel.webp",
+              "mobileSrc": "",
+              "alt": "Tibetan Villages & Local Architecture — AI illustration",
+              "caption": "Tibetan Villages & Local Architecture — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-zhonglu-illustrative.png",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
+          },
+          {
+            "title": "Tagong Grasslands & Monasteries",
+            "body": "Enter the wide-open grasslands of Tagong, surrounded by distant mountains, prayer flags and Tibetan Buddhist monasteries. Discover the Kham traditions that shape this highland region.",
+            "order": 4,
+            "image": {
+              "assetId": "road-v2-tagong-grassland-illustrative",
+              "src": "/images/journeys-v7/road-v2-tagong-grassland-illustrative-panel.webp",
+              "mobileSrc": "",
+              "alt": "Tagong Grasslands & Monasteries — AI illustration",
+              "caption": "Tagong Grasslands & Monasteries — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-tagong-grassland-illustrative.png",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
+          },
+          {
+            "title": "Nomadic Life & Local Hospitality",
+            "body": "Go beyond the scenery and discover everyday life on the plateau. Where local hosts and arrangements allow, learn about nomadic traditions and foods such as tsampa and butter tea.",
+            "order": 5,
+            "image": {
+              "assetId": "road-v2-butter-tea-illustrative",
+              "src": "/images/journeys-v7/road-v2-butter-tea-illustrative-panel.webp",
+              "mobileSrc": "",
+              "alt": "Nomadic Life & Local Hospitality — AI illustration",
+              "caption": "Nomadic Life & Local Hospitality — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-butter-tea-illustrative.png",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
+          },
+          {
+            "title": "Kangding — Where Cultures Meet",
+            "body": "Discover Kangding, a historic mountain town shaped by centuries of cultural exchange between Han and Tibetan communities. Explore its streets, local traditions and mountain-town atmosphere.",
+            "order": 6,
+            "image": {
+              "assetId": "road-v2-kangding-illustrative",
+              "src": "/images/journeys-v7/road-v2-kangding-illustrative-panel.webp",
+              "mobileSrc": "",
+              "alt": "Kangding — AI illustration",
+              "caption": "Kangding — AI illustration",
+              "focalPoint": "50% 50%",
+              "mobileFocalPoint": "50% 50%",
+              "illustrative": true,
+              "rightsStatus": "illustrative",
+              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-kangding-illustrative.png",
+              "realLocation": "",
+              "portraitPermission": "not applicable",
+              "usage": "website illustrative",
+              "replacementStatus": "concept"
+            }
+          }
+        ]
+      },
+      "gallery": {
+        "eyebrow": "LANDSCAPES ALONG THE WAY",
+        "title": "Every Turn Reveals a New Landscape.",
+        "body": "From alpine valleys and snow-covered mountains to vast grasslands and traditional Tibetan settlements, Western Sichuan offers an ever-changing journey through some of China’s most remarkable mountain scenery.",
+        "items": [
+          {
+            "assetId": "road-v2-shuangqiao-illustrative",
+            "src": "/images/journeys-v7/road-v2-shuangqiao-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Shuangqiao Valley — AI illustration",
+            "caption": "Shuangqiao Valley — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-shuangqiao-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "road-v2-siguniang-peaks-illustrative",
+            "src": "/images/journeys-v7/road-v2-siguniang-peaks-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Siguniang Mountain — AI illustration",
+            "caption": "Siguniang Mountain — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-siguniang-peaks-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "road-v2-tagong-grassland-illustrative",
+            "src": "/images/journeys-v7/road-v2-tagong-grassland-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Tagong Grassland — AI illustration",
+            "caption": "Tagong Grassland — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-tagong-grassland-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "road-v2-zhonglu-illustrative",
+            "src": "/images/journeys-v7/road-v2-zhonglu-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Zhonglu — AI illustration",
+            "caption": "Zhonglu — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-zhonglu-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "road-v2-tagong-monastery-illustrative",
+            "src": "/images/journeys-v7/road-v2-tagong-monastery-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Tagong Monastery — AI illustration",
+            "caption": "Tagong Monastery — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-v2-tagong-monastery-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          },
+          {
+            "assetId": "road-hero-illustrative",
+            "src": "/images/journeys-v7/road-hero-illustrative-panel.webp",
+            "mobileSrc": "",
+            "alt": "Mountain Roads — AI illustration",
+            "caption": "Mountain Roads — AI illustration",
+            "focalPoint": "50% 50%",
+            "mobileFocalPoint": "50% 50%",
+            "illustrative": true,
+            "rightsStatus": "illustrative",
+            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/road-hero-illustrative.png",
+            "realLocation": "",
+            "portraitPermission": "not applicable",
+            "usage": "website illustrative",
+            "replacementStatus": "concept"
+          }
+        ]
+      },
+      "story": {
+        "eyebrow": "BEYOND THE VIEW",
+        "title": "More Than Just a Road Trip.",
+        "paragraphs": [
+          "A road trip is more than the miles you cover. Stop for a mountain view, wander through a traditional village, or watch the light shift across the grasslands.",
+          "With a private vehicle and a flexible route, explore Western Sichuan at your own pace — and make room for the moments in between."
+        ],
+        "image": {
+          "assetId": "road-grassland-illustrative",
+          "src": "/images/journeys-v7/road-v2-zhonglu-illustrative-panel.webp",
+          "mobileSrc": "",
+          "alt": "Illustrative Tibetan village in Western Sichuan",
+          "caption": "Highland grasslands — AI illustration",
+          "focalPoint": "50% 50%",
+          "mobileFocalPoint": "50% 50%",
+          "illustrative": true,
+          "rightsStatus": "illustrative",
+          "source": "Supplied brief assets/road-grassland-illustrative.png",
+          "realLocation": "",
+          "portraitPermission": "not applicable",
+          "usage": "website illustrative",
+          "replacementStatus": "concept"
+        }
+      },
+      "goodToKnow": [
+        {
+          "icon": "calendar",
+          "title": "Best Time to Go",
+          "body": "We’ll help you choose travel dates around seasonal weather and road conditions."
+        },
+        {
+          "icon": "route",
+          "title": "Altitude",
+          "body": "Some stops are at high elevation. We build in time to adjust along the way."
+        },
+        {
+          "icon": "start",
+          "title": "Trip Duration",
+          "body": "Flexible, depending on the route and stops you choose."
+        },
+        {
+          "icon": "compass",
+          "title": "Starting Point",
+          "body": "Chengdu."
+        },
+        {
+          "icon": "custom",
+          "title": "Best for",
+          "body": "Travelers who enjoy mountain scenery, Tibetan culture and a flexible road trip."
+        }
+      ],
+      "cta": {
+        "title": "Your Journey Starts Here.",
+        "paragraphs": [
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
+        ],
+        "primaryLabel": "Start planning my journey",
+        "secondaryLabel": "Ask for a Quote",
+        "note": "All itineraries are subject to weather, road conditions, seasonal access and local arrangements.",
+        "image": {
+          "assetId": "road-footer-illustrative",
+          "src": "/images/journeys-v7/road-footer-illustrative-hero.webp",
+          "mobileSrc": "",
+          "alt": "Mountain landscape — AI illustration",
+          "caption": "Mountain landscape — AI illustration",
+          "focalPoint": "50% 50%",
+          "mobileFocalPoint": "50% 50%",
+          "illustrative": true,
+          "rightsStatus": "illustrative",
+          "source": "Supplied brief assets/road-footer-illustrative.png",
+          "realLocation": "",
+          "portraitPermission": "not applicable",
+          "usage": "website illustrative",
+          "replacementStatus": "concept"
+        }
+      },
+      "goodToKnowTitle": "Good to Know",
+      "featuredBody": "Explore mountain roads, Jiarong villages and Kham culture around Tagong and Kangding at your own pace.",
+      "travelInformation": [
+        "Private Road Journey",
+        "Flexible Route",
+        "Customizable Duration"
+      ]
+    },
+    {
+      "slug": "deep-cultural-journey",
+      "title": "Heritage Journey",
+      "status": "published",
+      "inquiryJourneyId": "deep-cultural-journey",
+      "hero": {
+        "assetId": "deep-v2-ancient-shu-bronze-illustrative",
+        "src": "/images/journeys-v7/deep-v2-ancient-shu-bronze-illustrative-hero.webp",
+        "mobileSrc": "",
+        "alt": "Deep Cultural Journey — AI illustration",
+        "caption": "Deep Cultural Journey — AI illustration",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Supplied brief assets/deep-v2-ancient-shu-bronze-illustrative.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
+      },
+      "featuredBody": "Discover Daoist traditions, heritage crafts, Chinese medicine and your family roots through personalized experiences.",
+      "eyebrow": "Living Traditions of China",
+      "detailHero": {
+        "assetId": "deep-v2-ancient-shu-bronze-illustrative",
+        "src": "/images/journeys-v7/deep-v2-ancient-shu-bronze-illustrative-hero.webp",
+        "mobileSrc": "",
+        "alt": "Bronze mask and sacred tree in a museum gallery",
+        "caption": "",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Supplied brief assets/deep-v2-ancient-shu-bronze-illustrative.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
+      },
+      "body": "Explore Daoist traditions, try a heritage craft, discover Chinese medicine or trace your family roots. Choose a single experience or build your journey around it.",
+      "ctaLabel": "Plan My Journey",
+      "experience": {
+        "items": [
+          {
+            "topic": "daoist-culture",
+            "order": 1,
+            "navLabel": "Daoist Culture",
+            "title": "Discover Daoist Culture",
+            "paragraphs": [
+              "Follow a forest path on Mount Qingcheng into a quiet temple courtyard. What does it mean to live in harmony with nature? A local teacher might share a story from a Daoist text or guide you through a few minutes of seated meditation.",
+              "Tell us what you’d like to learn. We’ll ask about a guided visit, an afternoon of conversation or several days of study."
+            ],
+            "ctaLabel": "Ask about Daoist traditions",
+            "slides": [
+              {
+                "assetId": "heritage-qingcheng",
+                "src": "/images/heritage/qingcheng.webp",
+                "mobileSrc": "/images/heritage/qingcheng-mobile.webp",
+                "alt": "A temple gate among trees on Mount Qingcheng",
+                "caption": "Mount Qingcheng",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": false,
+                "rightsStatus": "verified",
+                "source": "Nyx Ning, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:四川_青城山-道观一景_-_panoramio.jpg",
+                "realLocation": "Mount Qingcheng, Sichuan",
+                "portraitPermission": "not-required",
+                "usage": "Website, resized to WebP, cropped for display",
+                "replacementStatus": "photo"
+              },
+              {
+                "assetId": "heritage-jianfu",
+                "src": "/images/gallery02/45-d967c5bea.webp",
+                "mobileSrc": "/images/gallery02/45-068f64bfc-mobile.webp",
+                "alt": "The courtyard of Jianfu Palace on Mount Qingcheng",
+                "caption": "Jianfu Palace",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": false,
+                "rightsStatus": "verified",
+                "source": "Kcx36, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:青城山建福宫_01.jpg",
+                "realLocation": "Mount Qingcheng, Sichuan",
+                "portraitPermission": "not-required",
+                "usage": "Website, resized to WebP, cropped for display",
+                "replacementStatus": "photo"
+              }
+            ]
+          },
+          {
+            "topic": "heritage-crafts",
+            "order": 2,
+            "navLabel": "Heritage Crafts",
+            "title": "Hands-on Heritage Crafts",
+            "paragraphs": [
+              "Weave thin strips of bamboo into a pattern in Daoming, or learn how a change in stitch direction gives a flower its sheen in Shu embroidery.",
+              "These skills pass from hand to hand. Choose a craft and we’ll look for a local artisan who can teach you in a single workshop or over several visits."
+            ],
+            "ctaLabel": "Ask about a workshop",
+            "slides": [
+              {
+                "assetId": "heritage-bamboo",
+                "src": "/images/heritage/bamboo.webp",
+                "mobileSrc": "/images/heritage/bamboo-mobile.webp",
+                "alt": "An artisan teaching a visitor to weave bamboo",
+                "caption": "Daoming bamboo weaving",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "heritage-embroidery",
+                "src": "/images/heritage/embroidery.webp",
+                "mobileSrc": "/images/heritage/embroidery-mobile.webp",
+                "alt": "A pink flower embroidered on silk",
+                "caption": "Shu embroidery",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
+          },
+          {
+            "topic": "chinese-medicine",
+            "order": 3,
+            "navLabel": "Chinese Medicine",
+            "title": "Traditional Chinese Medicine",
+            "paragraphs": [
+              "Discover what’s inside the drawers of a Chinese herbal pharmacy and how practitioners prepare the herbs.",
+              "For a consultation, ask us about appointments and interpreting. If your clinician recommends follow-up visits, we can help plan transport and accommodation for a longer stay."
+            ],
+            "ctaLabel": "Ask about a visit",
+            "slides": [
+              {
+                "assetId": "heritage-herbs",
+                "src": "/images/heritage/herbs.webp",
+                "mobileSrc": "/images/heritage/herbs-mobile.webp",
+                "alt": "Preparing herbs in a traditional Chinese pharmacy",
+                "caption": "",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
+          },
+          {
+            "topic": "family-roots",
+            "order": 4,
+            "navLabel": "Family Roots",
+            "title": "Discover Your Roots",
+            "paragraphs": [
+              "A village name in a letter or a doorway in an old photograph can be the first clue to your family’s story.",
+              "Where records allow, we can help research your family tree, trace relatives and plan a visit to your ancestral village. We’ll only arrange introductions with everyone’s consent."
+            ],
+            "ctaLabel": "Ask about family research",
+            "slides": [
+              {
+                "assetId": "heritage-roots",
+                "src": "/images/heritage/roots.webp",
+                "mobileSrc": "/images/heritage/roots-mobile.webp",
+                "alt": "Comparing an old family photograph with a village gate",
+                "caption": "",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
+          }
+        ]
+      },
+      "story": {
+        "eyebrow": "More Possibilities",
+        "title": "What else draws you to China?",
+        "body": "Explore Tibetan traditions in western Sichuan or trace the history of Shu Han at Chengdu’s Wuhou Shrine. You can also ask about visiting a local company to meet people in your field. Tell us what interests you and we’ll check what’s possible with local hosts.",
+        "ctaLabel": "Share your idea"
+      },
+      "goodToKnowTitle": "Good to Know",
+      "goodToKnow": [
+        {
+          "title": "Where to Begin",
+          "body": "Most visits start in Chengdu. For family research, we’ll start with the places you know."
+        },
+        {
+          "title": "Time Together",
+          "body": "A few hours, a full day or a series of visits, depending on your interests."
+        },
+        {
+          "title": "Your Itinerary",
+          "body": "Plan a trip around one interest or add an experience to a journey you’ve already planned."
+        },
+        {
+          "title": "Language Support",
+          "body": "Let us know which language you prefer so we can check interpreter availability."
+        },
+        {
+          "title": "Before You Book",
+          "body": "We’ll confirm who can host you, what’s included and the cost before you decide."
+        }
+      ],
+      "cta": {
+        "title": "Your Journey Starts Here.",
+        "paragraphs": [
+          "Tell us what you’d like to learn, who you hope to meet and how much time you have. If you already have travel plans, we’ll explore how an experience could fit into your trip."
+        ],
+        "primaryLabel": "Start planning my journey"
+      },
+      "seoTitle": "China Cultural Tours & Heritage Experiences | Lumichan",
+      "seoDescription": "Find authentic China experiences in Sichuan. Explore Daoist temples, learn bamboo weaving, visit a Chinese herbal pharmacy or trace your family roots."
+    }
+  ],
+  "sampleCopyRevision": "2026-11-24"
+}

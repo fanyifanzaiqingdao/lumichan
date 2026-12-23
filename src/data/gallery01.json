@@ -1,0 +1,207 @@
+{
+  "/home/hero-sichuan.jpg": {
+    "src": "/images/gallery01/01-0760b052b.webp",
+    "mobileSrc": "/images/gallery01/01-4aa183ab1-mobile.webp",
+    "alt": "Snowy peaks reflected in a lake",
+    "focalPoint": "50% 55%",
+    "sourceFile": "pexels-lxxxxx-l-716694404-29279019.jpg",
+    "width": 2756,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery01/01-24646bafa-1600.webp"
+  },
+  "/images/journeys-v7/road-hero-illustrative-hero.webp": {
+    "src": "/images/gallery01/04-5ee672182.webp",
+    "mobileSrc": "/images/gallery01/04-84ce6daad-mobile.webp",
+    "alt": "Hairpin bends on a forested mountain road",
+    "focalPoint": "54% 48%",
+    "sourceFile": "pexels-brucewang-11957629.jpg",
+    "width": 2756,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery01/04-eaa16b39d-1600.webp"
+  },
+  "/images/journeys-v7/gateway-hero-hero.webp": {
+    "src": "/images/gallery01/05-a7cd660f0.webp",
+    "mobileSrc": "/images/gallery01/05-891355bea-mobile.webp",
+    "alt": "Traditional buildings illuminated at night",
+    "focalPoint": "64% 52%",
+    "sourceFile": "pexels-tom-zhou-228473-14785197.jpg",
+    "width": 2756,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery01/05-867177850-1600.webp"
+  },
+  "/images/journeys-v7/culture-hero-hero.webp": {
+    "src": "/images/gallery01/06-be4d224cc.webp",
+    "mobileSrc": "/images/gallery01/06-3321b1444-mobile.webp",
+    "alt": "A timber gateway beneath leafy trees",
+    "focalPoint": "50% 48%",
+    "sourceFile": "pexels-lu-pir-515205238-16413104.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/home-v22/ai_teahouse_planning.webp": {
+    "src": "/images/gallery01/07-14d98cea8.webp",
+    "mobileSrc": "/images/gallery01/07-1115a5409-mobile.webp",
+    "alt": "Travelers planning a route over a paper map",
+    "focalPoint": "50% 52%",
+    "sourceFile": "pexels-samson-katt-5225282.jpg",
+    "width": 840,
+    "mobileWidth": 750
+  },
+  "/images/home-v22/ai_private_road_trip_offroad_v2.webp": {
+    "src": "/images/gallery01/08-3c8a8bdc4.webp",
+    "mobileSrc": "/images/gallery01/08-9551b04ec-mobile.webp",
+    "alt": "An SUV beneath snow-covered peaks",
+    "focalPoint": "50% 94%",
+    "sourceFile": "pexels-mu-67116767-37449660.jpg",
+    "width": 2520,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery01/08-686d64f02-1600.webp"
+  },
+  "/images/lumichan-v4/signature-arrival-ai.webp": {
+    "src": "/images/gallery01/09-8f7103d01.webp",
+    "mobileSrc": "/images/gallery01/09-5d41ef820-mobile.webp",
+    "alt": "A car waiting at a red-carpet entrance",
+    "focalPoint": "56% 54%",
+    "sourceFile": "pexels-pavel-danilyuk-7594126.jpg",
+    "width": 2520,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery01/09-bebcf5c33-1600.webp"
+  },
+  "/images/home-revision2/education.jpg": {
+    "src": "/images/gallery01/10-e99918cc6.webp",
+    "mobileSrc": "/images/gallery01/10-d28cc1bf6-mobile.webp",
+    "alt": "Two people working on pottery together",
+    "focalPoint": "50% 49%",
+    "sourceFile": "pexels-ivan-s-8952105.jpg",
+    "width": 840,
+    "mobileWidth": 747
+  },
+  "/images/lumichan-v4/review-road-trip-ai.webp": {
+    "src": "/images/gallery01/11-24b6d78c9.webp",
+    "mobileSrc": "/images/gallery01/11-13364f10a-mobile.webp",
+    "alt": "Mountain scenery reflected in a side mirror",
+    "focalPoint": "56% 52%",
+    "sourceFile": "pexels-tizzy-16154605.jpg",
+    "width": 1000,
+    "mobileWidth": 750
+  },
+  "/images/lumichan-v4/review-culture-ai.webp": {
+    "src": "/images/gallery01/12-2b6cd163f.webp",
+    "mobileSrc": "/images/gallery01/12-3aa76b7d4-mobile.webp",
+    "alt": "Tea tables in a shaded courtyard",
+    "focalPoint": "50% 53%",
+    "sourceFile": "panpan-ma-lny58iNNdHc-unsplash.jpg",
+    "width": 1000,
+    "mobileWidth": 750
+  },
+  "/images/lumichan-v4/review-family-ai.webp": {
+    "src": "/images/gallery01/13-9f533adbc.webp",
+    "mobileSrc": "/images/gallery01/13-5e034dba6-mobile.webp",
+    "alt": "Visitors photographing a giant panda",
+    "focalPoint": "53% 49%",
+    "sourceFile": "andrea-sun-ZGE0q0w1Lt4-unsplash.jpg",
+    "width": 1000,
+    "mobileWidth": 750
+  },
+  "/images/services/hero.webp": {
+    "src": "/images/gallery01/14-a89d3985e.webp",
+    "mobileSrc": "/images/gallery01/14-cdf3bce37-mobile.webp",
+    "alt": "A vehicle crossing a valley beneath a snowy peak",
+    "focalPoint": "50% 76%",
+    "sourceFile": "pexels-atuan-36135578.jpg",
+    "width": 2748,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery01/14-241afab7a-1600.webp"
+  },
+  "/images/services/planning.webp": {
+    "src": "/images/gallery01/15-20cb35884.webp",
+    "mobileSrc": "/images/gallery01/15-f8623d8ca-mobile.webp",
+    "alt": "Two travelers studying a map on a bench",
+    "focalPoint": "57% 48%",
+    "sourceFile": "pexels-kampus-6181077.jpg",
+    "width": 1100,
+    "mobileWidth": 750
+  },
+  "/images/services/interior.webp": {
+    "src": "/images/gallery01/16-cfc6f7e73.webp",
+    "mobileSrc": "/images/gallery01/16-ed52d04a9-mobile.webp",
+    "alt": "Passenger seats beneath a panoramic car roof",
+    "focalPoint": "48% 48%",
+    "sourceFile": "pexels-garvin-st-villier-719266-14277589.jpg",
+    "width": 1100,
+    "mobileWidth": 750
+  },
+  "/images/services/signature.webp": {
+    "src": "/images/gallery01/17-e22731789.webp",
+    "mobileSrc": "/images/gallery01/17-724d0652f-mobile.webp",
+    "alt": "A driver holding a car door for a passenger",
+    "focalPoint": "51% 45%",
+    "sourceFile": "pexels-453707837-15774577.jpg",
+    "width": 1100,
+    "mobileWidth": 750
+  },
+  "/images/services/road-trip.webp": {
+    "src": "/images/gallery01/18-e43be8d59.webp",
+    "mobileSrc": "/images/gallery01/18-3dc4c53b9-mobile.webp",
+    "alt": "An SUV rounding a mountain bend",
+    "focalPoint": "53% 54%",
+    "sourceFile": "pexels-andname-4799867.jpg",
+    "width": 1250,
+    "mobileWidth": 750
+  },
+  "/images/services/driver.webp": {
+    "src": "/images/gallery01/19-c125432da.webp",
+    "mobileSrc": "/images/gallery01/19-aaf891583-mobile.webp",
+    "alt": "A traveler beside a vehicle loaded with luggage",
+    "focalPoint": "50% 50%",
+    "sourceFile": "pexels-bertellifotografia-11749471.jpg",
+    "width": 1000,
+    "mobileWidth": 750
+  },
+  "/images/lumichan-v4/service-review-road-v4.webp": {
+    "src": "/images/gallery01/21-4041beddf.webp",
+    "mobileSrc": "/images/gallery01/21-cdaaf4d5c-mobile.webp",
+    "alt": "Passengers looking out at distant mountains",
+    "focalPoint": "50% 45%",
+    "sourceFile": "pexels-zkadoshi-40977549.jpg",
+    "width": 1400,
+    "mobileWidth": 750
+  },
+  "/images/lumichan-v4/service-review-tea-v4.webp": {
+    "src": "/images/gallery01/22-712f253af.webp",
+    "mobileSrc": "/images/gallery01/22-8ab32800a-mobile.webp",
+    "alt": "Tea being poured into small cups",
+    "focalPoint": "50% 52%",
+    "sourceFile": "pexels-rdne-6691993.jpg",
+    "width": 1400,
+    "mobileWidth": 750
+  },
+  "/images/lumichan-v4/service-review-craft-v4.webp": {
+    "src": "/images/gallery01/23-005166677.webp",
+    "mobileSrc": "/images/gallery01/23-ec7282cdc-mobile.webp",
+    "alt": "A group taking part in a pottery workshop",
+    "focalPoint": "50% 48%",
+    "sourceFile": "pexels-kampus-6023597.jpg",
+    "width": 1400,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/deep-v2-ancient-shu-bronze-illustrative-hero.webp": {
+    "src": "/images/gallery01/24-9c3191317.webp",
+    "mobileSrc": "/images/gallery01/24-fa05b26d0-mobile.webp",
+    "alt": "Bronze masks on display",
+    "focalPoint": "56% 51%",
+    "sourceFile": "pexels-suki-lee-110686949-29993783.jpg",
+    "width": 2756,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery01/24-cc683694b-1600.webp"
+  },
+  "/images/journeys-v7/story-vlog-03-01-panel.webp": {
+    "src": "/images/gallery01/25-6b0300284.webp",
+    "mobileSrc": "/images/gallery01/25-e6a9a5cef-mobile.webp",
+    "alt": "A giant panda eating bamboo",
+    "focalPoint": "53% 44%",
+    "sourceFile": "pexels-snow-chang-2148891262-30415567.jpg",
+    "width": 1750,
+    "mobileWidth": 750
+  }
+}

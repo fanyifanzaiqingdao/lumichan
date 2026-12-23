@@ -1,10 +1,36 @@
+import { publicContent } from '../lib/publicContent.js'
+import JourneysPageEditor from '../components/JourneysPageEditor.jsx'
+import { apiErrorMessage } from '../i18n/errors.js'
+import { t } from '../i18n/runtime.js'
+import TranslationEditor from '../components/TranslationEditor.jsx'
+import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
+import AdminChatHistory from '../components/AdminChatHistory.jsx'
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/router.jsx'
+import defaultHomepage from '../data/homepage.js'
+import { normalizeHomepage, quotationTemplate } from '../lib/homepageContent.js'
+import HomepageEditor from '../components/HomepageEditor.jsx'
+import { ChevronDown, ExternalLink, LogOut } from 'lucide-react'
+import ServicesPageEditor from '../components/ServicesPageEditor.jsx'
 import './Admin.css'
 
 const AUTH_API = '/api/admin-auth.php'
 const PRODUCTS_API = '/api/admin-products.php'
 const GUIDES_API = '/api/admin-guides.php'
+const HOMEPAGE_API = '/api/admin-homepage.php'
+const LEADS_API = '/api/admin-leads.php'
+const INQUIRIES_API = '/api/admin-inquiries.php'
+const UPLOAD_API = '/api/admin-upload.php'
+
+const mainTabs = [
+  ['homepage', '首页配置'], ['journeys', '旅程页面'], ['services-page', 'Services 页面'],
+  ['translations', 'Translations'], ['inquiries', '咨询线索'], ['chat-history', '客户聊天记录'],
+]
+const otherTabs = [['products', '产品管理'], ['guides', '向导管理'], ['leads', '旅游线索']]
+const previewUrls = {
+  journeys: '/journeys', 'services-page': '/traveler/services', guides: '/traveler/guides',
+  products: '/traveler/itineraries', inquiries: '/traveler/contact',
+}
 
 const EMPTY_PRODUCT = {
   id: '',
@@ -50,6 +76,43 @@ const STATUS_LABEL = {
   rejected: '已拒绝',
 }
 
+const LEAD_STATUS_LABEL = {
+  new: '新线索',
+  reviewing: '评估中',
+  drafted: '已有草稿',
+  posted: '已人工发布',
+  replied: '有回复',
+  ignored: '忽略',
+}
+
+const EMPTY_LEAD = {
+  platform: 'Reddit',
+  keyword: '',
+  title: '',
+  url: '',
+  summary: '',
+  author: '',
+  status: 'new',
+  score: 0,
+  admin_notes: '',
+  reply_draft: '',
+}
+
+function isSearchPageUrl(url = '') {
+  try {
+    const parsed = new URL(url)
+    const host = parsed.hostname.replace(/^www\./, '')
+    if (host === 'google.com' || host === 'duckduckgo.com') return true
+    if (host === 'reddit.com' && parsed.pathname.startsWith('/search')) return true
+    if (host === 'tripadvisor.com' && parsed.pathname.startsWith('/Search')) return true
+    if (host === 'quora.com' && parsed.pathname.startsWith('/search')) return true
+    if (host === 'youtube.com' && parsed.pathname.startsWith('/results')) return true
+    return false
+  } catch {
+    return false
+  }
+}
+
 async function api(url, options = {}) {
   const res = await fetch(url, {
     credentials: 'include',
@@ -62,7 +125,7 @@ async function api(url, options = {}) {
   })
   const json = await res.json().catch(() => ({}))
   if (!res.ok || json.ok === false) {
-    throw new Error(json.error || `请求失败 (${res.status})`)
+    throw new Error(apiErrorMessage(json.error, res.status))
   }
   return json
 }
@@ -71,7 +134,12 @@ export default function Admin() {
   const [booting, setBooting] = useState(true)
   const [loggedIn, setLoggedIn] = useState(false)
   const [password, setPassword] = useState('')
-  const [tab, setTab] = useState('products') // products | guides
+  const [tab, setTab] = useState('homepage')
+  const [section, setSection] = useState('hero')
+  const [showMore, setShowMore] = useState(false)
+  const [dirty, setDirty] = useState({})
+  const unsaved = Object.values(dirty).some(Boolean)
+  const [reloading, setReloading] = useState(false)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -86,6 +154,19 @@ export default function Admin() {
   const [guideEditing, setGuideEditing] = useState(null)
   const [guideForm, setGuideForm] = useState(EMPTY_GUIDE)
   const [guideQuery, setGuideQuery] = useState('')
+  const [homepage, setHomepage] = useState(null)
+  const [inquiries, setInquiries] = useState([])
+  const [homepageSaved, setHomepageSaved] = useState(false)
+  const [leadKeywords, setLeadKeywords] = useState('')
+  const [leadLinks, setLeadLinks] = useState([])
+  const [leads, setLeads] = useState([])
+  const [leadQuery, setLeadQuery] = useState('')
+  const [leadStatus, setLeadStatus] = useState('all')
+  const [leadEditing, setLeadEditing] = useState(null)
+  const [leadForm, setLeadForm] = useState(EMPTY_LEAD)
+  const [deepseekConfigured, setDeepseekConfigured] = useState(false)
+  const [leadDiscovering, setLeadDiscovering] = useState(false)
+  const [leadDiscoverResults, setLeadDiscoverResults] = useState([])
 
   async function refreshSession() {
     const data = await api(`${AUTH_API}?action=me`)
@@ -105,15 +186,90 @@ export default function Admin() {
     setGuideCounts(data.counts || { all: 0, pending: 0, approved: 0, rejected: 0 })
   }
 
-  async function loadAll() {
-    await Promise.all([loadProducts(), loadGuides(guideStatus)])
+  async function loadHomepage() {
+    const data = await api(HOMEPAGE_API)
+    const saved = normalizeHomepage(data.homepage || {})
+    setHomepageSaved(false)
+    markDirty('homepage', false)
+    setHomepage({
+      ...defaultHomepage,
+      ...saved,
+      copy: { ...defaultHomepage.copy, ...saved.copy },
+      formConfig: { ...defaultHomepage.formConfig, ...saved.formConfig },
+      services: defaultHomepage.services.map((item, index) => ({ ...item, ...(saved.services?.[index] || {}) })),
+      journeys: defaultHomepage.journeys.map((item, index) => ({ ...item, ...(saved.journeys?.[index] || {}) })),
+      whyImageAlt: saved.whyImageAlt || defaultHomepage.whyImageAlt,
+      vlogs: saved.vlogs || [],
+      reviews: saved.reviews || [],
+    })
   }
+
+  async function loadInquiries() {
+    const data = await api(INQUIRIES_API)
+    setInquiries(data.inquiries || [])
+  }
+
+  async function downloadQuotation(serviceId) {
+    try {
+      const response = await publicContent('/api/homepage.php')
+      if (!response.ok) throw new Error('无法读取已发布的政策')
+      const data = await response.json()
+      const text = quotationTemplate(normalizeHomepage(data.homepage), serviceId)
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'Lumichan-proposal-' + serviceId + '.txt'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch (error) {
+      window.alert(t(error.message))
+    }
+  }
+
+  async function loadLeads() {
+    const data = await api(LEADS_API)
+    setLeadKeywords((data.keywords || []).join('\n'))
+    setLeadLinks(data.search_links || [])
+    setLeads(data.leads || [])
+    setDeepseekConfigured(!!data.deepseek_configured)
+  }
+
+  function markDirty(key, value) {
+    setDirty(previous => ({ ...previous, [key]: value }))
+  }
+
+  function selectTab(key) {
+    setTab(key)
+    setError('')
+    if (!otherTabs.some(([id]) => id === key)) setShowMore(false)
+    const load = { inquiries: loadInquiries, products: loadProducts, guides: loadGuides, leads: loadLeads }[key]
+    if (load) load().catch(err => setError(err.message))
+  }
+
+  async function reloadHomepage() {
+    if (dirty.homepage && !window.confirm(t('放弃未保存的修改？'))) return
+    setReloading(true)
+    setError('')
+    try { await loadHomepage() }
+    catch (err) { setError(err.message) }
+    finally { setReloading(false) }
+  }
+
+  useEffect(() => {
+    if (!unsaved) return
+    const protect = event => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', protect)
+    return () => window.removeEventListener('beforeunload', protect)
+  }, [unsaved])
 
   useEffect(() => {
     ;(async () => {
       try {
         const ok = await refreshSession()
-        if (ok) await loadAll()
+        if (ok) await loadHomepage()
       } catch (err) {
         setError(err.message)
       } finally {
@@ -145,6 +301,18 @@ export default function Admin() {
     )
   }, [guides, guideQuery])
 
+  const filteredLeads = useMemo(() => {
+    const q = leadQuery.trim().toLowerCase()
+    return leads.filter((lead) => {
+      if (leadStatus !== 'all' && lead.status !== leadStatus) return false
+      if (!q) return true
+      return [lead.title, lead.platform, lead.keyword, lead.summary, lead.url, lead.author]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    })
+  }, [leads, leadQuery, leadStatus])
+
   async function handleLogin(e) {
     e.preventDefault()
     setError('')
@@ -155,17 +323,85 @@ export default function Admin() {
       })
       setLoggedIn(true)
       setPassword('')
-      await loadAll()
+      await loadHomepage()
     } catch (err) {
       setError(err.message)
     }
   }
 
   async function handleLogout() {
+    if (unsaved && !window.confirm(t('放弃未保存的修改？'))) return
     await api(AUTH_API, { method: 'POST', body: JSON.stringify({ action: 'logout' }) })
     setLoggedIn(false)
+    setTab('homepage')
+    setSection('hero')
+    setShowMore(false)
+    setDirty({})
+    setLeads([])
+    setInquiries([])
+    setGuideCounts({ all: 0, pending: 0, approved: 0, rejected: 0 })
     setProducts([])
     setGuides([])
+    setHomepage(null)
+  }
+
+  async function saveHomepage() {
+    setSaving(true)
+    setError('')
+    try {
+      const data = await api(HOMEPAGE_API, {
+        method: 'PUT',
+        body: JSON.stringify({ homepage }),
+      })
+      setHomepage(data.homepage || homepage)
+      setHomepageSaved(true)
+      markDirty('homepage', false)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  function updateHomepage(path, value) {
+    markDirty('homepage', true)
+    setHomepageSaved(false)
+    setHomepage((current) => {
+      const next = structuredClone(current || {})
+      let target = next
+      path.slice(0, -1).forEach((key, index) => {
+        if (target[key] == null) target[key] = typeof path[index + 1] === 'number' ? [] : {}
+        target = target[key]
+      })
+      if (path[0] === 'services' && path.length === 3 && path[2] === 'image' && target.image !== value) {
+        target.media = { ...target.media, source: '', consentOrLicenseRecord: '', published: false }
+      }
+      target[path.at(-1)] = value
+      // Both step formats are required by the homepage API. Keep a single editing surface.
+      if (path[0] === 'process' && path[1] === 'steps') {
+        const { number, title, body, reassurance } = next.process.steps[path[2]]
+        next.steps[path[2]] = [number, title, body, reassurance]
+      }
+      return next
+    })
+  }
+
+  async function uploadHomepageImage(file, path) {
+    if (!file) return
+    setSaving(true)
+    setError('')
+    try {
+      const body = new FormData()
+      body.append('image', file)
+      const response = await fetch(UPLOAD_API, { method: 'POST', credentials: 'include', body })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || !result.ok) throw new Error(apiErrorMessage(result.error,response.status))
+      updateHomepage(path, result.path)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
   }
 
   async function changeGuideFilter(status) {
@@ -250,7 +486,7 @@ export default function Admin() {
   }
 
   async function removeProduct(product) {
-    if (!confirm(`确定删除「${product.title}」？`)) return
+    if (!confirm(t(`确定删除「${product.title}」？`))) return
     setError('')
     try {
       await api(`${PRODUCTS_API}?id=${encodeURIComponent(product.id)}`, { method: 'DELETE' })
@@ -346,7 +582,7 @@ export default function Admin() {
   }
 
   async function removeGuide(guide) {
-    if (!confirm(`确定删除向导「${guide.full_name}」？此操作不可撤销。`)) return
+    if (!confirm(t(`确定删除向导「${guide.full_name}」？此操作不可撤销。`))) return
     setError('')
     try {
       await api(`${GUIDES_API}?id=${encodeURIComponent(guide.id)}`, { method: 'DELETE' })
@@ -356,10 +592,125 @@ export default function Admin() {
     }
   }
 
+  async function saveLeadKeywords() {
+    setSaving(true)
+    setError('')
+    try {
+      const data = await api(LEADS_API, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'keywords', keywords: leadKeywords }),
+      })
+      setLeadKeywords((data.keywords || []).join('\n'))
+      setLeadLinks(data.search_links || [])
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function discoverLeadPages() {
+    setLeadDiscovering(true)
+    setError('')
+    try {
+      const data = await api(LEADS_API, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'discover', keywords: leadKeywords }),
+      })
+      setLeadDiscoverResults(data.results || [])
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLeadDiscovering(false)
+    }
+  }
+
+  function openCreateLead(link = null) {
+    const candidateUrl = link?.resultUrl || link?.url || ''
+    setLeadForm({
+      ...EMPTY_LEAD,
+      platform: link?.platform || 'Reddit',
+      keyword: link?.keyword || '',
+      title: link?.title || '',
+      url: candidateUrl && !isSearchPageUrl(candidateUrl) ? candidateUrl : '',
+    })
+    setLeadEditing('new')
+    setError('')
+  }
+
+  function openEditLead(lead) {
+    setLeadForm({ ...EMPTY_LEAD, ...lead })
+    setLeadEditing(lead)
+    setError('')
+  }
+
+  async function saveLead(e) {
+    e.preventDefault()
+    setSaving(true)
+    setError('')
+    try {
+      if (leadEditing === 'new') {
+        await api(LEADS_API, { method: 'POST', body: JSON.stringify(leadForm) })
+      } else {
+        await api(`${LEADS_API}?id=${encodeURIComponent(leadForm.id)}`, {
+          method: 'PUT',
+          body: JSON.stringify(leadForm),
+        })
+      }
+      setLeadEditing(null)
+      await loadLeads()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function updateLead(lead, patch) {
+    setError('')
+    try {
+      await api(`${LEADS_API}?id=${encodeURIComponent(lead.id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ...lead, ...patch }),
+      })
+      await loadLeads()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  async function generateLeadDraft(lead) {
+    setSaving(true)
+    setError('')
+    try {
+      const data = await api(LEADS_API, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'draft', id: lead.id }),
+      })
+      setLeadForm((form) => (form.id === lead.id ? { ...form, ...data.lead } : form))
+      await loadLeads()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function removeLead(lead) {
+    if (!confirm(t(`确定删除线索「${lead.title || lead.url}」？`))) return
+    setError('')
+    try {
+      await api(`${LEADS_API}?id=${encodeURIComponent(lead.id)}`, { method: 'DELETE' })
+      await loadLeads()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
   if (booting) {
     return (
       <div className="admin-page">
-        <p className="admin-muted">加载中…</p>
+        <p className="admin-muted">{t("加载中…")}</p>
       </div>
     )
   }
@@ -367,133 +718,170 @@ export default function Admin() {
   if (!loggedIn) {
     return (
       <div className="admin-page admin-page--login">
-        <form className="admin-login" onSubmit={handleLogin}>
-          <h1 className="font-serif">Lumichan 后台</h1>
-          <p>管理行程产品与向导审核</p>
-          <label>
-            管理密码
-            <input
+        <form className="admin-login" onSubmit={handleLogin}><LanguageSwitcher />
+          <h1 className="font-serif">{t("Lumichan 后台")}</h1>
+          <p>{t("管理首页、行程产品与向导审核")}</p>
+          <label>{t("管理密码")}<input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="config.php 里的 admin_password"
+              placeholder={t("config.php 里的 admin_password")}
               required
             />
           </label>
-          {error && <p className="admin-error">{error}</p>}
-          <button type="submit" className="btn btn-gold">
-            登录
-          </button>
-          <Link to="/traveler" className="admin-back">
-            ← 返回前台
-          </Link>
+          {t(error && <p className="admin-error">{t(error)}</p>)}
+          <button type="submit" className="btn btn-gold">{t("登录")}</button>
+          <Link to="/traveler" className="admin-back">{t("← 返回前台")}</Link>
         </form>
       </div>
     )
   }
 
+  const counts = { guides: guideCounts.pending, leads: leads.filter(lead => lead.status === 'new').length }
+  const activeTool = otherTabs.find(([key]) => key === tab)
+  function tabButton([key, label]) {
+    return <button type="button" key={key} className={tab === key ? 'is-active' : ''}
+      aria-pressed={tab === key} aria-description={dirty[key] ? t('有未保存修改') : undefined} onClick={() => selectTab(key)}>
+      {t(label)}
+      {dirty[key] && <span className="admin-dirty" aria-hidden="true" title={t('有未保存修改')} />}
+      {counts[key] > 0 && <span className="admin-tab-badge">{counts[key]}</span>}
+    </button>
+  }
+
   return (
     <div className="admin-page">
       <header className="admin-top">
-        <div>
-          <h1 className="font-serif">运营后台</h1>
-          <p className="admin-muted">产品上架 · 向导审核（同原站逻辑）</p>
-        </div>
+        <h1>{t("运营后台")}</h1>
         <div className="admin-top__actions">
-          <Link to={tab === 'guides' ? '/traveler/guides' : '/traveler/itineraries'} className="btn btn-outline">
-            查看前台
+          <LanguageSwitcher />
+          <Link to="/support" target="_blank" rel="noopener" className="btn btn-outline">{t("客服中心")}</Link>
+          <Link to={previewUrls[tab] || '/traveler'} target="_blank" rel="noopener" className="btn btn-outline">
+            {t("查看前台")} <ExternalLink size={15} aria-hidden="true" />
           </Link>
-          <button type="button" className="btn btn-outline" onClick={handleLogout}>
-            退出
-          </button>
-          {tab === 'products' ? (
-            <button type="button" className="btn btn-gold" onClick={openCreateProduct}>
-              + 新建产品
-            </button>
-          ) : (
-            <button type="button" className="btn btn-gold" onClick={openCreateGuide}>
-              + 新建向导
-            </button>
-          )}
+          <button type="button" className="btn btn-outline" onClick={handleLogout}><LogOut size={15} aria-hidden="true" />{t("退出")}</button>
+          {tab === 'products' && <button type="button" className="btn btn-gold" onClick={openCreateProduct}>{t("+ 新建产品")}</button>}
+          {tab === 'guides' && <button type="button" className="btn btn-gold" onClick={openCreateGuide}>{t("+ 新建向导")}</button>}
+          {tab === 'leads' && <button type="button" className="btn btn-gold" onClick={() => openCreateLead()}>{t("+ 导入线索")}</button>}
         </div>
       </header>
-
-      <div className="admin-tabs">
-        <button type="button" className={tab === 'products' ? 'is-active' : ''} onClick={() => setTab('products')}>
-          产品管理
+      <nav className="admin-tabs" aria-label={t('运营后台')}>
+        {mainTabs.map(tabButton)}
+        <button className={activeTool ? 'is-active' : ''} type="button" aria-expanded={showMore}
+          aria-controls="admin-tools" onClick={() => setShowMore(!showMore)}>
+          {t(activeTool && !showMore ? activeTool[1] : '更多工具')} <ChevronDown size={15} aria-hidden="true" />
         </button>
-        <button type="button" className={tab === 'guides' ? 'is-active' : ''} onClick={() => setTab('guides')}>
-          向导管理
-          {guideCounts.pending > 0 && <span className="admin-tab-badge">{guideCounts.pending}</span>}
-        </button>
-      </div>
+        <div id="admin-tools" hidden={!showMore}>{otherTabs.map(tabButton)}</div>
+      </nav>
 
-      {error && <p className="admin-error">{error}</p>}
+      {tab !== 'homepage' && error && <p role="alert" className="admin-error">{t(error)}</p>}
 
-      {tab === 'products' && (
+      {/* Keep an edited page mounted when following a shortcut to another editor. */}
+      {(tab === 'translations' || dirty.translations) && <div hidden={tab !== 'translations'}>
+        <TranslationEditor onDirtyChange={value => markDirty('translations', value)} />
+      </div>}
+      {(tab === 'journeys' || dirty.journeys) && <div hidden={tab !== 'journeys'}>
+        <JourneysPageEditor onDirtyChange={value => markDirty('journeys', value)} />
+      </div>}
+      {(tab === 'services-page' || dirty['services-page']) && <div hidden={tab !== 'services-page'}>
+        <ServicesPageEditor onDirtyChange={value => markDirty('services-page', value)}
+          onSharedSettings={() => { setSection('pricing'); selectTab('homepage') }} />
+      </div>}
+      {tab === 'chat-history' && <AdminChatHistory />}
+      {tab === 'homepage' && <HomepageEditor home={homepage} section={section} onSection={setSection}
+        onTab={selectTab} onChange={updateHomepage} onUpload={uploadHomepageImage} onQuote={downloadQuotation}
+        onSave={saveHomepage} onReload={reloadHomepage} busy={saving || reloading} error={error}
+        saved={homepageSaved} dirty={dirty.homepage} />}
+
+      {t(tab === 'inquiries' && (
+        <section className="admin-homepage-editor">
+          <div className="admin-toolbar">
+            <div><strong>{t("咨询线索")}</strong><p className="admin-muted">{t("最近 100 条。通知待发送时可手动重试。")}</p></div>
+            <button type="button" className="btn btn-outline" onClick={() => loadInquiries().catch((err) => setError(err.message))}>{t("刷新")}</button>
+          </div>
+          <div className="admin-inquiry-list">
+            {t(inquiries.map((item) => (
+              <article className="admin-home-card" key={item.inquiry_id}>
+                <h2>{t(item.name)} <small>{t(item.created_at)}</small></h2>
+                <p>{t(item.email)} · {t(item.preferred_contact)} {t(item.contact_handle)}</p>
+                <p>{t(item.preferred_service)} · {t(item.travelers)}{t(" traveler(s) · ")}{t(item.travel_dates)}</p>
+                {(typeof item.journey?.name === 'string' || typeof item.journey?.id === 'string') && <p>{t('Journey')}: {[item.journey?.name, item.journey?.id].filter(value => typeof value === 'string' && value.trim()).join(' · ')}</p>}
+                {[item.journey?.source_page, item.source_page].some(value => typeof value === 'string' && value.trim()) && <p>{t('Source page')}: {[item.journey?.source_page, item.source_page].find(value => typeof value === 'string' && value.trim())}</p>}
+                {t(item.destinations && <p>{t("Destinations: ")}{t(item.destinations)}</p>)}
+                {t(item.message && <p>{t(item.message)}</p>)}
+                <p>{t("Notification: ")}{t(item.notification_status)}{t(" · Attempts: ")}{t(item.notification_attempts)}</p>
+                {t(item.notification_status !== 'sent' && <button type="button" className="btn btn-outline" onClick={async () => {
+                  try {
+                    await api(INQUIRIES_API, { method: 'POST', body: JSON.stringify({ inquiry_id: item.inquiry_id }) })
+                    await loadInquiries()
+                  } catch (err) { setError(err.message) }
+                }}>{t("重试通知")}</button>)}
+              </article>
+            )))}
+            {t(inquiries.length === 0 && <p className="admin-muted">{t("暂无咨询线索")}</p>)}
+          </div>
+        </section>
+      ))}
+
+      {t(tab === 'products' && (
         <>
           <div className="admin-toolbar">
             <input
               value={productQuery}
               onChange={(e) => setProductQuery(e.target.value)}
-              placeholder="搜索标题 / 价格…"
+              placeholder={t("搜索标题 / 价格…")}
             />
-            <span className="admin-muted">共 {filteredProducts.length} 条</span>
+            <span className="admin-muted">共 {t(filteredProducts.length)} 条</span>
           </div>
 
           <div className="admin-table-wrap">
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>排序</th>
-                  <th>产品</th>
-                  <th>价格</th>
-                  <th>状态</th>
-                  <th>操作</th>
+                  <th>{t("排序")}</th>
+                  <th>{t("产品")}</th>
+                  <th>{t("价格")}</th>
+                  <th>{t("状态")}</th>
+                  <th>{t("操作")}</th>
                 </tr>
               </thead>
               <tbody>
-                {filteredProducts.map((p) => (
+                {t(filteredProducts.map((p) => (
                   <tr key={p.id}>
-                    <td>{p.sort_order}</td>
+                    <td>{t(p.sort_order)}</td>
                     <td>
                       <div className="admin-product-cell">
-                        {p.image ? <img src={p.image} alt="" /> : <div className="admin-product-cell__ph" />}
+                        {t(p.image ? <img src={p.image} alt={t("")} /> : <div className="admin-product-cell__ph" />)}
                         <div>
-                          <strong>{p.title}</strong>
-                          <div className="admin-muted">{p.duration || '—'}</div>
+                          <strong>{t(p.title)}</strong>
+                          <div className="admin-muted">{t(p.duration || '—')}</div>
                         </div>
                       </div>
                     </td>
-                    <td>{p.price || '—'}</td>
+                    <td>{t(p.price || '—')}</td>
                     <td>
                       <span className={`admin-badge${p.is_published ? ' is-on' : ''}`}>
-                        {p.is_published ? '已上架' : '已下架'}
+                        {t(p.is_published ? '已上架' : '已下架')}
                       </span>
                     </td>
                     <td className="admin-actions">
-                      <button type="button" onClick={() => openEditProduct(p)}>
-                        编辑
-                      </button>
+                      <button type="button" onClick={() => openEditProduct(p)}>{t("编辑")}</button>
                       <button type="button" onClick={() => togglePublish(p)}>
-                        {p.is_published ? '下架' : '上架'}
+                        {t(p.is_published ? '下架' : '上架')}
                       </button>
-                      <button type="button" className="is-danger" onClick={() => removeProduct(p)}>
-                        删除
-                      </button>
+                      <button type="button" className="is-danger" onClick={() => removeProduct(p)}>{t("删除")}</button>
                     </td>
                   </tr>
-                ))}
+                )))}
               </tbody>
             </table>
           </div>
         </>
-      )}
+      ))}
 
-      {tab === 'guides' && (
+      {t(tab === 'guides' && (
         <>
           <div className="admin-subfilters">
-            {[
+            {t([
               ['all', `全部 (${guideCounts.all})`],
               ['pending', `待审核 (${guideCounts.pending})`],
               ['approved', `已通过 (${guideCounts.approved})`],
@@ -505,182 +893,298 @@ export default function Admin() {
                 className={guideStatus === key ? 'is-active' : ''}
                 onClick={() => changeGuideFilter(key)}
               >
-                {label}
+                {t(label)}
               </button>
-            ))}
+            )))}
           </div>
 
           <div className="admin-toolbar">
             <input
               value={guideQuery}
               onChange={(e) => setGuideQuery(e.target.value)}
-              placeholder="搜索姓名 / 地点 / 邮箱…"
+              placeholder={t("搜索姓名 / 地点 / 邮箱…")}
             />
-            <span className="admin-muted">共 {filteredGuides.length} 条</span>
+            <span className="admin-muted">共 {t(filteredGuides.length)} 条</span>
           </div>
 
           <div className="admin-table-wrap">
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>向导</th>
-                  <th>地点</th>
-                  <th>语言</th>
-                  <th>日价</th>
-                  <th>状态</th>
-                  <th>操作</th>
+                  <th>{t("向导")}</th>
+                  <th>{t("地点")}</th>
+                  <th>{t("语言")}</th>
+                  <th>{t("日价")}</th>
+                  <th>{t("状态")}</th>
+                  <th>{t("操作")}</th>
                 </tr>
               </thead>
               <tbody>
-                {filteredGuides.map((g) => (
+                {t(filteredGuides.map((g) => (
                   <tr key={g.id}>
                     <td>
                       <div className="admin-product-cell">
-                        {g.photo_url ? (
-                          <img src={g.photo_url} alt="" />
+                        {t(g.photo_url ? (
+                          <img src={g.photo_url} alt={t("")} />
                         ) : (
                           <div className="admin-product-cell__ph" />
-                        )}
+                        ))}
                         <div>
-                          <strong>{g.full_name}</strong>
-                          <div className="admin-muted">{g.email}</div>
+                          <strong>{t(g.full_name)}</strong>
+                          <div className="admin-muted">{t(g.email)}</div>
                         </div>
                       </div>
                     </td>
-                    <td>{g.location || '—'}</td>
-                    <td className="admin-muted">{(g.languages || []).join(', ') || '—'}</td>
-                    <td>{g.price_per_day != null ? `$${g.price_per_day}` : '—'}</td>
+                    <td>{t(g.location || '—')}</td>
+                    <td className="admin-muted">{t((g.languages || []).join(', ') || '—')}</td>
+                    <td>{t(g.price_per_day != null ? `$${g.price_per_day}` : '—')}</td>
                     <td>
                       <span className={`admin-badge admin-badge--${g.status}`}>
-                        {STATUS_LABEL[g.status] || g.status}
+                        {t(STATUS_LABEL[g.status] || g.status)}
                       </span>
                     </td>
                     <td className="admin-actions">
-                      <button type="button" onClick={() => openEditGuide(g)}>
-                        查看
-                      </button>
-                      {g.status !== 'approved' && (
-                        <button type="button" onClick={() => setGuideStatusQuick(g, 'approved')}>
-                          通过
-                        </button>
-                      )}
-                      {g.status !== 'rejected' && (
-                        <button type="button" onClick={() => setGuideStatusQuick(g, 'rejected')}>
-                          拒绝
-                        </button>
-                      )}
-                      <button type="button" className="is-danger" onClick={() => removeGuide(g)}>
-                        删除
-                      </button>
+                      <button type="button" onClick={() => openEditGuide(g)}>{t("查看")}</button>
+                      {t(g.status !== 'approved' && (
+                        <button type="button" onClick={() => setGuideStatusQuick(g, 'approved')}>{t("通过")}</button>
+                      ))}
+                      {t(g.status !== 'rejected' && (
+                        <button type="button" onClick={() => setGuideStatusQuick(g, 'rejected')}>{t("拒绝")}</button>
+                      ))}
+                      <button type="button" className="is-danger" onClick={() => removeGuide(g)}>{t("删除")}</button>
                     </td>
+                  </tr>
+                )))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ))}
+
+      {t(tab === 'leads' && (
+        <>
+          <section className="admin-lead-grid">
+            <div className="admin-lead-panel">
+              <div>
+                <strong>{t("关键词配置")}</strong>
+                <p className="admin-muted">{t("每行一个关键词。系统生成搜索链接，管理员打开后手动筛选并导入帖子。")}</p>
+              </div>
+              <textarea
+                rows={7}
+                value={leadKeywords}
+                onChange={(e) => setLeadKeywords(e.target.value)}
+                spellCheck={false}
+              />
+              <button type="button" className="btn btn-gold" disabled={saving} onClick={saveLeadKeywords}>
+                {t(saving ? '保存中…' : '保存关键词')}
+              </button>
+            </div>
+
+            <div className="admin-lead-panel">
+              <div>
+                <strong>{t("发现具体页面")}</strong>
+                <p className="admin-muted">{t("按关键词查找相关帖子/页面，点击标题可访问原网页，再决定是否导入。")}</p>
+              </div>
+              <button type="button" className="btn btn-gold" disabled={leadDiscovering} onClick={discoverLeadPages}>
+                {t(leadDiscovering ? '查找中…' : '查找相关页面')}
+              </button>
+              {t(leadDiscoverResults.length > 0 && (
+                <div className="admin-result-list">
+                  {t(leadDiscoverResults.map((result) => (
+                    <div key={result.url} className="admin-result-row">
+                      <div>
+                        <a href={result.url} target="_blank" rel="noreferrer">
+                          {t(result.title)}
+                        </a>
+                        <p className="admin-muted">
+                          {t(result.platform)} · {t(result.keyword)}
+                          {t(result.is_search_page ? ' · 平台搜索入口' : '')}
+                          {t(result.already_imported ? ' · 已导入' : '')}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={result.already_imported}
+                        onClick={() =>
+                          openCreateLead({
+                            platform: result.platform,
+                            keyword: result.keyword,
+                            title: result.title,
+                            resultUrl: result.url,
+                          })
+                        }
+                      >
+                        {t(result.is_search_page ? '手动导入' : '导入')}
+                      </button>
+                    </div>
+                  )))}
+                </div>
+              ))}
+              <div className="admin-link-list">
+                <p className="admin-muted">{t("备用：直接打开平台搜索页")}</p>
+                {t(leadLinks.slice(0, 18).map((link) => (
+                  <div key={`${link.platform}-${link.keyword}`} className="admin-link-row">
+                    <a href={link.url} target="_blank" rel="noreferrer">
+                      {t(link.platform)} · {t(link.keyword)}
+                    </a>
+                    <button type="button" onClick={() => openCreateLead(link)}>{t("导入")}</button>
+                  </div>
+                )))}
+              </div>
+            </div>
+          </section>
+
+          <div className="admin-subfilters">
+            {t(['all', 'new', 'reviewing', 'drafted', 'posted', 'replied', 'ignored'].map((key) => (
+              <button
+                key={key}
+                type="button"
+                className={leadStatus === key ? 'is-active' : ''}
+                onClick={() => setLeadStatus(key)}
+              >
+                {t(key === 'all' ? '全部' : LEAD_STATUS_LABEL[key])}
+              </button>
+            )))}
+          </div>
+
+          <div className="admin-toolbar">
+            <input
+              value={leadQuery}
+              onChange={(e) => setLeadQuery(e.target.value)}
+              placeholder={t("搜索平台 / 标题 / 关键词 / 链接…")}
+            />
+            <span className="admin-muted">共 {t(filteredLeads.length)} 条</span>
+            <span className={`admin-badge${deepseekConfigured ? ' is-on' : ''}`}>{t("DeepSeek ")}{t(deepseekConfigured ? '已配置' : '未配置')}
+            </span>
+          </div>
+
+          <div className="admin-table-wrap">
+            <table className="admin-table admin-table--leads">
+              <thead>
+                <tr>
+                  <th>{t("评分")}</th>
+                  <th>{t("线索")}</th>
+                  <th>{t("平台")}</th>
+                  <th>{t("状态")}</th>
+                  <th>{t("操作")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {t(filteredLeads.map((lead) => (
+                  <tr key={lead.id}>
+                    <td>
+                      <strong>{t(lead.score)}</strong>
+                    </td>
+                    <td>
+                      <strong>{t(lead.title || '未命名线索')}</strong>
+                      <div className="admin-muted">{t(lead.keyword || lead.summary || '—')}</div>
+                    </td>
+                    <td>{t(lead.platform || 'Manual')}</td>
+                    <td>
+                      <span className={`admin-badge admin-badge--lead-${lead.status}`}>
+                        {t(LEAD_STATUS_LABEL[lead.status] || lead.status)}
+                      </span>
+                    </td>
+                    <td className="admin-actions">
+                      {t(lead.url && (
+                        <a href={lead.url} target="_blank" rel="noreferrer">{t("打开原帖")}</a>
+                      ))}
+                      <button type="button" onClick={() => openEditLead(lead)}>{t("编辑")}</button>
+                      <button type="button" disabled={saving} onClick={() => generateLeadDraft(lead)}>{t("AI 草稿")}</button>
+                      {t(lead.status !== 'posted' && (
+                        <button type="button" onClick={() => updateLead(lead, { status: 'posted' })}>{t("标记已发")}</button>
+                      ))}
+                      <button type="button" className="is-danger" onClick={() => removeLead(lead)}>{t("删除")}</button>
+                    </td>
+                  </tr>
+                )))}
+                {t(filteredLeads.length === 0 && (
+                  <tr>
+                    <td colSpan="5" className="admin-muted">{t("暂无符合条件的线索。先打开搜索链接，找到帖子后手动导入。")}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </>
-      )}
+      ))}
 
-      {productEditing && (
+      {t(productEditing && (
         <div className="admin-modal">
           <button
             type="button"
             className="admin-modal__backdrop"
-            aria-label="关闭"
+            aria-label={t("关闭")}
             onClick={() => setProductEditing(null)}
           />
           <form className="admin-modal__panel" onSubmit={saveProduct}>
-            <h2 className="font-serif">{productEditing === 'new' ? '新建产品' : '编辑产品'}</h2>
+            <h2 className="font-serif">{t(productEditing === 'new' ? '新建产品' : '编辑产品')}</h2>
             <div className="admin-form-grid">
-              <label className="span-2">
-                标题 *
-                <input
+              <label className="span-2">{t("标题 *")}<input
                   required
                   value={productForm.title}
                   onChange={(e) => setProductForm((f) => ({ ...f, title: e.target.value }))}
                 />
               </label>
-              <label className="span-2">
-                副标题
-                <input
+              <label className="span-2">{t("副标题")}<input
                   value={productForm.subtitle}
                   onChange={(e) => setProductForm((f) => ({ ...f, subtitle: e.target.value }))}
                 />
               </label>
-              <label className="span-2">
-                简介
-                <textarea
+              <label className="span-2">{t("简介")}<textarea
                   rows={3}
                   value={productForm.description}
                   onChange={(e) => setProductForm((f) => ({ ...f, description: e.target.value }))}
                 />
               </label>
-              <label>
-                价格
-                <input
+              <label>{t("价格")}<input
                   value={productForm.price}
                   onChange={(e) => setProductForm((f) => ({ ...f, price: e.target.value }))}
-                  placeholder="$599"
+                  placeholder={t("$599")}
                 />
               </label>
-              <label>
-                天数
-                <input
+              <label>{t("天数")}<input
                   value={productForm.duration}
                   onChange={(e) => setProductForm((f) => ({ ...f, duration: e.target.value }))}
-                  placeholder="5 Days"
+                  placeholder={t("5 Days")}
                 />
               </label>
-              <label>
-                评分
-                <input
+              <label>{t("评分")}<input
                   type="number"
                   step="0.1"
                   value={productForm.rating}
                   onChange={(e) => setProductForm((f) => ({ ...f, rating: e.target.value }))}
                 />
               </label>
-              <label>
-                评价数
-                <input
+              <label>{t("评价数")}<input
                   type="number"
                   value={productForm.review_count}
                   onChange={(e) => setProductForm((f) => ({ ...f, review_count: e.target.value }))}
                 />
               </label>
-              <label>
-                海拔
-                <input
+              <label>{t("海拔")}<input
                   value={productForm.max_altitude}
                   onChange={(e) => setProductForm((f) => ({ ...f, max_altitude: e.target.value }))}
                 />
               </label>
-              <label>
-                团型
-                <input
+              <label>{t("团型")}<input
                   value={productForm.group_size}
                   onChange={(e) => setProductForm((f) => ({ ...f, group_size: e.target.value }))}
                 />
               </label>
-              <label>
-                排序
-                <input
+              <label>{t("排序")}<input
                   type="number"
                   value={productForm.sort_order}
                   onChange={(e) => setProductForm((f) => ({ ...f, sort_order: e.target.value }))}
                 />
               </label>
-              <label>
-                封面图路径
-                <input
+              <label>{t("封面图路径")}<input
                   value={productForm.image}
                   onChange={(e) => setProductForm((f) => ({ ...f, image: e.target.value }))}
-                  placeholder="/itineraries/1-bipeng.jpg"
+                  placeholder={t("/itineraries/1-bipeng.jpg")}
                 />
               </label>
-              <label className="span-2">
-                亮点（每行一个）
-                <textarea
+              <label className="span-2">{t("亮点（每行一个）")}<textarea
                   rows={4}
                   value={productForm.highlights}
                   onChange={(e) => setProductForm((f) => ({ ...f, highlights: e.target.value }))}
@@ -691,132 +1195,102 @@ export default function Admin() {
                   type="checkbox"
                   checked={!!productForm.is_published}
                   onChange={(e) => setProductForm((f) => ({ ...f, is_published: e.target.checked }))}
-                />
-                上架（前台可见）
-              </label>
+                />{t("上架（前台可见）")}</label>
             </div>
-            {error && <p className="admin-error">{error}</p>}
+            {t(error && <p className="admin-error">{t(error)}</p>)}
             <div className="admin-modal__actions">
-              <button type="button" className="btn btn-outline" onClick={() => setProductEditing(null)}>
-                取消
-              </button>
+              <button type="button" className="btn btn-outline" onClick={() => setProductEditing(null)}>{t("取消")}</button>
               <button type="submit" className="btn btn-gold" disabled={saving}>
-                {saving ? '保存中…' : '保存'}
+                {t(saving ? '保存中…' : '保存')}
               </button>
             </div>
           </form>
         </div>
-      )}
+      ))}
 
-      {guideEditing && (
+      {t(guideEditing && (
         <div className="admin-modal">
           <button
             type="button"
             className="admin-modal__backdrop"
-            aria-label="关闭"
+            aria-label={t("关闭")}
             onClick={() => setGuideEditing(null)}
           />
           <form className="admin-modal__panel" onSubmit={saveGuide}>
-            <h2 className="font-serif">{guideEditing === 'new' ? '新建向导' : '审核 / 编辑向导'}</h2>
+            <h2 className="font-serif">{t(guideEditing === 'new' ? '新建向导' : '审核 / 编辑向导')}</h2>
             <div className="admin-form-grid">
-              <label>
-                姓名 *
-                <input
+              <label>{t("姓名 *")}<input
                   required
                   value={guideForm.full_name}
                   onChange={(e) => setGuideForm((f) => ({ ...f, full_name: e.target.value }))}
                 />
               </label>
-              <label>
-                邮箱 *
-                <input
+              <label>{t("邮箱 *")}<input
                   required
                   type="email"
                   value={guideForm.email}
                   onChange={(e) => setGuideForm((f) => ({ ...f, email: e.target.value }))}
                 />
               </label>
-              <label>
-                电话
-                <input
+              <label>{t("电话")}<input
                   value={guideForm.phone}
                   onChange={(e) => setGuideForm((f) => ({ ...f, phone: e.target.value }))}
                 />
               </label>
-              <label>
-                地点
-                <input
+              <label>{t("地点")}<input
                   value={guideForm.location}
                   onChange={(e) => setGuideForm((f) => ({ ...f, location: e.target.value }))}
                 />
               </label>
-              <label>
-                状态
-                <select
+              <label>{t("状态")}<select
                   value={guideForm.status}
                   onChange={(e) => setGuideForm((f) => ({ ...f, status: e.target.value }))}
                 >
-                  <option value="pending">待审核</option>
-                  <option value="approved">已通过（前台可见）</option>
-                  <option value="rejected">已拒绝</option>
+                  <option value="pending">{t("待审核")}</option>
+                  <option value="approved">{t("已通过（前台可见）")}</option>
+                  <option value="rejected">{t("已拒绝")}</option>
                 </select>
               </label>
-              <label>
-                日价 ($)
-                <input
+              <label>{t("日价 ($)")}<input
                   type="number"
                   value={guideForm.price_per_day}
                   onChange={(e) => setGuideForm((f) => ({ ...f, price_per_day: e.target.value }))}
                 />
               </label>
-              <label>
-                评分
-                <input
+              <label>{t("评分")}<input
                   type="number"
                   step="0.1"
                   value={guideForm.rating}
                   onChange={(e) => setGuideForm((f) => ({ ...f, rating: e.target.value }))}
                 />
               </label>
-              <label>
-                评价数
-                <input
+              <label>{t("评价数")}<input
                   type="number"
                   value={guideForm.reviews_count}
                   onChange={(e) => setGuideForm((f) => ({ ...f, reviews_count: e.target.value }))}
                 />
               </label>
-              <label>
-                经验
-                <input
+              <label>{t("经验")}<input
                   value={guideForm.experience}
                   onChange={(e) => setGuideForm((f) => ({ ...f, experience: e.target.value }))}
                 />
               </label>
-              <label>
-                头像 URL
-                <input
+              <label>{t("头像 URL")}<input
                   value={guideForm.photo_url}
                   onChange={(e) => setGuideForm((f) => ({ ...f, photo_url: e.target.value }))}
                 />
               </label>
-              <label className="span-2">
-                语言（逗号分隔）
-                <input
+              <label className="span-2">{t("语言（逗号分隔）")}<input
                   value={guideForm.languages}
                   onChange={(e) => setGuideForm((f) => ({ ...f, languages: e.target.value }))}
                 />
               </label>
-              <label className="span-2">
-                专长（逗号分隔）
-                <input
+              <label className="span-2">{t("专长（逗号分隔）")}<input
                   value={guideForm.specialties}
                   onChange={(e) => setGuideForm((f) => ({ ...f, specialties: e.target.value }))}
                 />
               </label>
-              <label className="span-2">
-                简介
-                <textarea
+              <label className="span-2">{t("简介")}<textarea
                   rows={4}
                   value={guideForm.bio}
                   onChange={(e) => setGuideForm((f) => ({ ...f, bio: e.target.value }))}
@@ -827,76 +1301,165 @@ export default function Admin() {
                   type="checkbox"
                   checked={!!guideForm.has_vehicle}
                   onChange={(e) => setGuideForm((f) => ({ ...f, has_vehicle: e.target.checked }))}
-                />
-                有车辆
-              </label>
-              {guideForm.has_vehicle && (
+                />{t("有车辆")}</label>
+              {t(guideForm.has_vehicle && (
                 <>
-                  <label>
-                    车型
-                    <input
+                  <label>{t("车型")}<input
                       value={guideForm.vehicle_type}
                       onChange={(e) => setGuideForm((f) => ({ ...f, vehicle_type: e.target.value }))}
                     />
                   </label>
-                  <label>
-                    车牌
-                    <input
+                  <label>{t("车牌")}<input
                       value={guideForm.vehicle_plate}
                       onChange={(e) => setGuideForm((f) => ({ ...f, vehicle_plate: e.target.value }))}
                     />
                   </label>
                 </>
-              )}
-              <label className="span-2">
-                管理员备注
-                <textarea
+              ))}
+              <label className="span-2">{t("管理员备注")}<textarea
                   rows={2}
                   value={guideForm.admin_notes}
                   onChange={(e) => setGuideForm((f) => ({ ...f, admin_notes: e.target.value }))}
                 />
               </label>
-              {(guideForm.id_document_url ||
+              {t((guideForm.id_document_url ||
                 guideForm.vehicle_photo_url ||
                 guideForm.insurance_document_url ||
                 guideForm.intro_video_url) && (
                 <div className="span-2 admin-file-links">
-                  <p className="admin-muted">申请附件</p>
-                  {guideForm.id_document_url && (
-                    <a href={guideForm.id_document_url} target="_blank" rel="noreferrer">
-                      证件
-                    </a>
-                  )}
-                  {guideForm.vehicle_photo_url && (
-                    <a href={guideForm.vehicle_photo_url} target="_blank" rel="noreferrer">
-                      车辆照
-                    </a>
-                  )}
-                  {guideForm.insurance_document_url && (
-                    <a href={guideForm.insurance_document_url} target="_blank" rel="noreferrer">
-                      保险
-                    </a>
-                  )}
-                  {guideForm.intro_video_url && (
-                    <a href={guideForm.intro_video_url} target="_blank" rel="noreferrer">
-                      介绍视频
-                    </a>
-                  )}
+                  <p className="admin-muted">{t("申请附件")}</p>
+                  {t(guideForm.id_document_url && (
+                    <a href={guideForm.id_document_url} target="_blank" rel="noreferrer">{t("证件")}</a>
+                  ))}
+                  {t(guideForm.vehicle_photo_url && (
+                    <a href={guideForm.vehicle_photo_url} target="_blank" rel="noreferrer">{t("车辆照")}</a>
+                  ))}
+                  {t(guideForm.insurance_document_url && (
+                    <a href={guideForm.insurance_document_url} target="_blank" rel="noreferrer">{t("保险")}</a>
+                  ))}
+                  {t(guideForm.intro_video_url && (
+                    <a href={guideForm.intro_video_url} target="_blank" rel="noreferrer">{t("介绍视频")}</a>
+                  ))}
                 </div>
-              )}
+              ))}
             </div>
-            {error && <p className="admin-error">{error}</p>}
+            {t(error && <p className="admin-error">{t(error)}</p>)}
             <div className="admin-modal__actions">
-              <button type="button" className="btn btn-outline" onClick={() => setGuideEditing(null)}>
-                取消
-              </button>
+              <button type="button" className="btn btn-outline" onClick={() => setGuideEditing(null)}>{t("取消")}</button>
               <button type="submit" className="btn btn-gold" disabled={saving}>
-                {saving ? '保存中…' : '保存'}
+                {t(saving ? '保存中…' : '保存')}
               </button>
             </div>
           </form>
         </div>
-      )}
+      ))}
+
+      {t(leadEditing && (
+        <div className="admin-modal">
+          <button
+            type="button"
+            className="admin-modal__backdrop"
+            aria-label={t("关闭")}
+            onClick={() => setLeadEditing(null)}
+          />
+          <form className="admin-modal__panel admin-modal__panel--wide" onSubmit={saveLead}>
+            <h2 className="font-serif">{t(leadEditing === 'new' ? '导入旅游线索' : '编辑旅游线索')}</h2>
+            <div className="admin-form-grid">
+              <label>{t("平台")}<input
+                  value={leadForm.platform}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, platform: e.target.value }))}
+                  placeholder={t("Reddit / Tripadvisor / Quora")}
+                />
+              </label>
+              <label>{t("关键词")}<input
+                  value={leadForm.keyword}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, keyword: e.target.value }))}
+                />
+              </label>
+              <label className="span-2">{t("标题 *")}<input
+                  required
+                  value={leadForm.title}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, title: e.target.value }))}
+                />
+              </label>
+              <label className="span-2">{t("原帖 URL")}<input
+                  type="url"
+                  value={leadForm.url}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, url: e.target.value }))}
+                  placeholder={t("https://...")}
+                />
+              </label>
+              <label>{t("作者 / 用户名")}<input
+                  value={leadForm.author}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, author: e.target.value }))}
+                />
+              </label>
+              <label>{t("状态")}<select
+                  value={leadForm.status}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, status: e.target.value }))}
+                >
+                  {t(Object.entries(LEAD_STATUS_LABEL).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {t(label)}
+                    </option>
+                  )))}
+                </select>
+              </label>
+              <label className="span-2">{t("帖子摘要 / 用户需求")}<textarea
+                  rows={4}
+                  value={leadForm.summary}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, summary: e.target.value }))}
+                  placeholder={t("记录对方正在问什么、行程时间、目的地、预算或痛点")}
+                />
+              </label>
+              <label>{t("评分")}<input
+                  type="number"
+                  min="0"
+                  max="100"
+                  value={leadForm.score}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, score: e.target.value }))}
+                  placeholder={t("留空或 0 时自动评分")}
+                />
+              </label>
+              <label>{t("发布记录")}<input value={leadForm.posted_at || '未发布'} readOnly />
+              </label>
+              <label className="span-2">{t("管理员备注")}<textarea
+                  rows={2}
+                  value={leadForm.admin_notes}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, admin_notes: e.target.value }))}
+                />
+              </label>
+              <label className="span-2">{t("DeepSeek 英文回复草稿")}<textarea
+                  rows={8}
+                  value={leadForm.reply_draft}
+                  onChange={(e) => setLeadForm((f) => ({ ...f, reply_draft: e.target.value }))}
+                  placeholder={t("点击 AI 草稿生成后，可在这里人工修改，再去原帖手动发布。")}
+                />
+              </label>
+            </div>
+            {t(error && <p className="admin-error">{t(error)}</p>)}
+            <div className="admin-modal__actions">
+              {t(leadEditing !== 'new' && (
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  disabled={saving}
+                  onClick={() => generateLeadDraft(leadForm)}
+                >
+                  {t(saving ? '生成中…' : '生成 AI 草稿')}
+                </button>
+              ))}
+              {t(leadForm.url && (
+                <a className="btn btn-outline" href={leadForm.url} target="_blank" rel="noreferrer">{t("打开原帖")}</a>
+              ))}
+              <button type="button" className="btn btn-outline" onClick={() => setLeadEditing(null)}>{t("取消")}</button>
+              <button type="submit" className="btn btn-gold" disabled={saving}>
+                {t(saving ? '保存中…' : '保存')}
+              </button>
+            </div>
+          </form>
+        </div>
+      ))}
     </div>
   )
 }

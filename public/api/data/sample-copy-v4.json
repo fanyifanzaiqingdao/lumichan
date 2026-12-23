@@ -1,0 +1,1814 @@
+{
+  "revision": "2026-11-24",
+  "pages": {
+    "homepage": [
+      {
+        "path": [
+          "copy",
+          "services",
+          "intro"
+        ],
+        "value": "Choose the level of support that suits your journey, from independent planning to a private road trip or a fully tailored experience."
+      },
+      {
+        "path": [
+          "copy",
+          "services",
+          "reassurance"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "copy",
+          "services",
+          "disclaimer"
+        ],
+        "value": "Planning is priced per trip. Road Trip and Signature show starting references; the final pricing basis, inclusions and booking terms are confirmed in your written quote."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "summary"
+        ],
+        "value": "A personalized itinerary, digital planning booklet and online help for travelers who lead their own trip."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "priceNote"
+        ],
+        "value": "Final price depends on trip length."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "ctaLabel"
+        ],
+        "value": "Explore planning"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "summary"
+        ],
+        "value": "Explore Tibetan culture across Western Sichuan with easier travel between remote stops. For a family city break, enjoy more comfort and flexibility at your own pace."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "priceNote"
+        ],
+        "value": "Final pricing basis and inclusions are confirmed in your written quote."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "includedHighlights",
+          0
+        ],
+        "value": "Your own SUV"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "includedHighlights",
+          2
+        ],
+        "value": "Independent small group"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "ctaLabel"
+        ],
+        "value": "Plan my road trip"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "photoEyebrow"
+        ],
+        "value": "02 / Independent small-group travel"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "photoSubtitle"
+        ],
+        "value": "Take the open road at your own pace."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "introEyebrow"
+        ],
+        "value": "A journey that moves with you"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "facts"
+        ],
+        "value": [
+          {
+            "label": "Vehicle",
+            "title": "Your own SUV",
+            "body": "Dedicated to your group on the agreed journey."
+          },
+          {
+            "label": "People",
+            "title": "English-speaking driver",
+            "body": "With you throughout the confirmed route."
+          },
+          {
+            "label": "Journey",
+            "title": "Independent small group",
+            "body": "Your route, pace and stops planned around you."
+          }
+        ]
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "summary"
+        ],
+        "value": "Elevated with tailored comfort, expert guidance and local access. Ideal for hosting business guests, seeking specialist local connections, or simply traveling with greater ease."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "priceNote"
+        ],
+        "value": "Final pricing basis and inclusions are confirmed in your written quote."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "includedHighlights",
+          0
+        ],
+        "value": "Vehicle & driver"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "includedHighlights",
+          1
+        ],
+        "value": "English-speaking guide"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "includedHighlights",
+          2
+        ],
+        "value": "Local connections"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "ctaLabel"
+        ],
+        "value": "Design my journey"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "photoEyebrow"
+        ],
+        "value": "03 / Elevated private travel"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "photoSubtitle"
+        ],
+        "value": "More personal. More possible."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "introEyebrow"
+        ],
+        "value": "Designed around your brief"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "facts"
+        ],
+        "value": [
+          {
+            "label": "Vehicle",
+            "title": "Vehicle & driver",
+            "body": "Carefully selected English-speaking driver and vehicle, as quoted."
+          },
+          {
+            "label": "Guide",
+            "title": "English-speaking guide",
+            "body": "Special-interest guidance shaped around your plans."
+          },
+          {
+            "label": "Access",
+            "title": "Local connections",
+            "body": "Introductions and resources coordinated for your requests."
+          }
+        ]
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "summary"
+        ],
+        "value": "Tailored learning and cultural exchange for schools, universities and organizations."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "priceNote"
+        ],
+        "value": "Minimum 6 travelers"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "ctaLabel"
+        ],
+        "value": "Discuss a program"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "chengdu-cultural-gateway"
+          },
+          "title"
+        ],
+        "value": "City Discovery"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "title"
+        ],
+        "value": "Western Sichuan Road Trip"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "summary"
+        ],
+        "value": "Explore mountain valleys, open grasslands and Kham Tibetan culture at your own pace."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "title"
+        ],
+        "value": "Heritage Journey"
+      },
+      {
+        "path": [
+          "whyItems",
+          0,
+          1
+        ],
+        "value": "Travel shaped around your interests and pace."
+      },
+      {
+        "path": [
+          "whyItems",
+          1,
+          0
+        ],
+        "value": "Clear scope"
+      },
+      {
+        "path": [
+          "whyItems",
+          1,
+          1
+        ],
+        "value": "Services, inclusions and price explained before booking."
+      },
+      {
+        "path": [
+          "whyItems",
+          2,
+          1
+        ],
+        "value": "Agreed transport and experiences arranged locally."
+      },
+      {
+        "path": [
+          "whyItems",
+          3,
+          1
+        ],
+        "value": "A local contact before and during your journey."
+      }
+    ],
+    "services-page": [
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "hero"
+          },
+          "body"
+        ],
+        "value": "Four flexible service options for independent travelers, families and groups.\nClear starting prices. Direct local contact. Tailored to you."
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "services"
+          },
+          "title"
+        ],
+        "value": "Travel Your Way."
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "services"
+          },
+          "eyebrow"
+        ],
+        "value": "Our Services"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "services"
+          },
+          "body"
+        ],
+        "value": "Choose the support that fits your journey. Open a card for inclusions, imagery and booking terms."
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "services"
+          },
+          "note"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "eyebrow"
+        ],
+        "value": "A clear path to your trip"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "body"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "items",
+          0,
+          "body"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "items",
+          1,
+          "body"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "items",
+          2,
+          "body"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "items",
+          3,
+          "body"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "stripTitle"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "pricing"
+          },
+          "stripBody"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "vehicles"
+          },
+          "body"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "vehicles"
+          },
+          "points",
+          0
+        ],
+        "value": "Comfortable SUVs"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "vehicles"
+          },
+          "points",
+          1
+        ],
+        "value": "English-speaking drivers"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "vehicles"
+          },
+          "points",
+          2
+        ],
+        "value": "Vehicle class confirmed in writing"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "vehicles"
+          },
+          "points",
+          3
+        ],
+        "value": "On-the-road support"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "vehicles"
+          },
+          "note"
+        ],
+        "value": "Illustrative images. Vehicle class and availability are confirmed in your written quote."
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "reviews"
+          },
+          "title"
+        ],
+        "value": "Moments a Journey Could Make Possible"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "reviews"
+          },
+          "eyebrow"
+        ],
+        "value": "Guest reviews / illustrative preview"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "reviews"
+          },
+          "note"
+        ],
+        "value": "AI-generated images and fictional sample words. These are experience examples, not real guest reviews."
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "final"
+          },
+          "eyebrow"
+        ],
+        "value": "Your journey, your way"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "final"
+          },
+          "primaryLabel"
+        ],
+        "value": "Plan My Journey"
+      },
+      {
+        "path": [
+          "modules",
+          {
+            "key": "id",
+            "value": "final"
+          },
+          "secondaryLabel"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "included"
+        ],
+        "value": [
+          "Personalized itinerary planning and a digital travel planning booklet",
+          "Hotel and local transportation recommendations",
+          "Help with payments, mobile connectivity and pre-trip preparation",
+          "Guidance on travel insurance and practical questions",
+          "Online assistance during the journey and local recommendations when plans change"
+        ]
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "bestFor"
+        ],
+        "value": "Independent travelers who want freedom with a trusted local contact. Highlights Personal itinerary · Digital booklet · Local online support"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "ctaLabel"
+        ],
+        "value": "Plan with local support"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "inclusionNote"
+        ],
+        "value": "Planning support is priced per trip. Transport, hotels, insurance purchases and other third-party services are separate unless listed in your written quote."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "experienceTitle"
+        ],
+        "value": "How it feels"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "planning"
+          },
+          "experienceBody"
+        ],
+        "value": "Explore independently with a practical route in hand and local guidance when questions arise."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "included"
+        ],
+        "value": [
+          "Personalized route planning and pre-trip support",
+          "Private vehicle throughout the confirmed journey",
+          "English-speaking driver and vehicle matched to route, group size and availability",
+          "Hotel and restaurant recommendations",
+          "Booking assistance and local support on the road",
+          "Insurance, welcome meal or gift only when included in the written quote"
+        ]
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "bestFor"
+        ],
+        "value": "Families and small groups seeking private transport and a flexible pace. Highlights Private vehicle · English-speaking driver · Route support"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "ctaLabel"
+        ],
+        "value": "Plan my road trip"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "inclusionNote"
+        ],
+        "value": "USD 299 is a starting reference, not a per-person or complete-package price. Accommodation, meals and third-party costs are included only when specified in your written quote."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "experienceTitle"
+        ],
+        "value": "How it feels"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "road-trip"
+          },
+          "experienceBody"
+        ],
+        "value": "Follow your own pace between destinations, with a dedicated vehicle and driver on the confirmed route."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "included",
+          0
+        ],
+        "value": "One-to-one journey planning and travel coordination"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "included",
+          4
+        ],
+        "value": "Local specialists and special-interest visits subject to availability"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "included",
+          5
+        ],
+        "value": "Insurance, priority support, welcome meal or gift only when specified in the written quote"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "bestFor"
+        ],
+        "value": "Travelers seeking privacy, flexibility and deeper cultural experiences. Highlights One-to-one planning · Private arrangements · Cultural access"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "ctaLabel"
+        ],
+        "value": "Design my journey"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "inclusionNote"
+        ],
+        "value": "USD 699 is a starting reference, not a per-person or complete-package price. Accommodation, meals and special experiences are priced separately unless included in the confirmed written package."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "experienceTitle"
+        ],
+        "value": "How it feels"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "signature"
+          },
+          "experienceBody"
+        ],
+        "value": "Shape the journey around your interests, with personal coordination and selected local encounters when available."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "included"
+        ],
+        "value": [
+          "Customized study-tour curriculum and educational coordination",
+          "University or institutional cooperation when arranged",
+          "Chinese language, traditional arts and heritage learning experiences",
+          "Academic, cultural expert or specialist exchanges when arranged",
+          "Company and institutional visits when available",
+          "Private transportation, accommodation and dining coordination as quoted",
+          "Journey management from preparation through the agreed program"
+        ]
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "bestFor"
+        ],
+        "value": "Universities, schools, cultural organizations and institutional groups. Highlights Tailored curriculum · Cultural exchange · Dedicated coordination"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "ctaLabel"
+        ],
+        "value": "Discuss a program"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "inclusionNote"
+        ],
+        "value": "Programs are quoted individually for groups of at least six. Transport, accommodation, meals and learning activities are confirmed item by item in the written proposal."
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "experienceTitle"
+        ],
+        "value": "How it feels"
+      },
+      {
+        "path": [
+          "services",
+          {
+            "key": "id",
+            "value": "education"
+          },
+          "experienceBody"
+        ],
+        "value": "Turn the group's learning goals into shared encounters with Chinese culture and local specialists."
+      }
+    ],
+    "journeys": [
+      {
+        "path": [
+          "landing",
+          "finalTitle"
+        ],
+        "value": "Your Journey Starts Here."
+      },
+      {
+        "path": [
+          "landing",
+          "finalBody"
+        ],
+        "value": "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
+      },
+      {
+        "path": [
+          "landing",
+          "ctaLabel"
+        ],
+        "value": "Start planning my journey"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "title"
+        ],
+        "value": "City Discovery"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "body"
+        ],
+        "value": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "seoTitle"
+        ],
+        "value": "City Discovery"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "seoDescription"
+        ],
+        "value": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "goodToKnow",
+          3,
+          "title"
+        ],
+        "value": "Best for"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "goodToKnow",
+          3,
+          "body"
+        ],
+        "value": "Families and first-time visitors to Sichuan."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "cta",
+          "title"
+        ],
+        "value": "Your Journey Starts Here."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "cta",
+          "primaryLabel"
+        ],
+        "value": "Start planning my journey"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "title"
+        ],
+        "value": "Western Sichuan Road Trip"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "body"
+        ],
+        "value": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "seoTitle"
+        ],
+        "value": "Western Sichuan Road Trip"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "seoDescription"
+        ],
+        "value": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow",
+          0,
+          "title"
+        ],
+        "value": "Best Time to Go"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow",
+          0,
+          "body"
+        ],
+        "value": "We’ll help you choose travel dates around seasonal weather and road conditions."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow",
+          1,
+          "body"
+        ],
+        "value": "Some stops are at high elevation. We build in time to adjust along the way."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow",
+          2,
+          "title"
+        ],
+        "value": "Trip Duration"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow",
+          2,
+          "body"
+        ],
+        "value": "Flexible, depending on the route and stops you choose."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow",
+          3,
+          "title"
+        ],
+        "value": "Starting Point"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow",
+          3,
+          "body"
+        ],
+        "value": "Chengdu."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "cta",
+          "title"
+        ],
+        "value": "Your Journey Starts Here."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "cta",
+          "primaryLabel"
+        ],
+        "value": "Start planning my journey"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "title"
+        ],
+        "value": "Heritage Journey"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "body"
+        ],
+        "value": "Discover the ancient Shu civilization, the Shu-Han legacy, Daoist philosophy, Buddhist heritage and the living traditions that reveal China's cultural depth."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "seoTitle"
+        ],
+        "value": "Heritage Journey"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "seoDescription"
+        ],
+        "value": "Discover the ancient Shu civilization, the Shu-Han legacy, Daoist philosophy, Buddhist heritage and the living traditions that reveal China's cultural depth."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          0,
+          "title"
+        ],
+        "value": "Best Time to Go"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          0,
+          "body"
+        ],
+        "value": "Spring (Mar–May) and autumn (Sep–Nov) are popular."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          1,
+          "title"
+        ],
+        "value": "Trip Duration"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          1,
+          "body"
+        ],
+        "value": "Flexible and shaped around your plans."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          2,
+          "title"
+        ],
+        "value": "Starting Point"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          2,
+          "body"
+        ],
+        "value": "Chengdu (also available from Chongqing)."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          3,
+          "title"
+        ],
+        "value": "Best for"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow",
+          3,
+          "body"
+        ],
+        "value": "Travelers seeking to explore Chinese culture in greater depth."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "cta",
+          "title"
+        ],
+        "value": "Your Journey Starts Here."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "cta",
+          "primaryLabel"
+        ],
+        "value": "Start planning my journey"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "cta",
+          "paragraphs"
+        ],
+        "value": [
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
+        ]
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "cta",
+          "paragraphs"
+        ],
+        "value": [
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
+        ]
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "cta",
+          "paragraphs"
+        ],
+        "value": [
+          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
+        ]
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "eyebrow"
+        ],
+        "value": "CITY LIFE & LOCAL EXPERIENCES"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "goodToKnow"
+        ],
+        "value": [
+          {
+            "icon": "calendar",
+            "title": "Best Time to Go",
+            "body": "Spring (Mar–May) and autumn (Sep–Nov) are popular."
+          },
+          {
+            "icon": "route",
+            "title": "Trip Duration",
+            "body": "Flexible and shaped around your plans."
+          },
+          {
+            "icon": "start",
+            "title": "Starting Point",
+            "body": "Chengdu (also available from Chongqing)."
+          },
+          {
+            "icon": "compass",
+            "title": "Best for",
+            "body": "Families and first-time visitors to Sichuan."
+          },
+          {
+            "icon": "custom",
+            "title": "Can Be Customized",
+            "body": "Yes — tell us your interests and we’ll tailor the journey."
+          }
+        ]
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "experience",
+          "items",
+          {
+            "key": "order",
+            "value": 4
+          },
+          "title"
+        ],
+        "value": "Popular Cities"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "cultural-gateway"
+          },
+          "experience",
+          "items",
+          {
+            "key": "order",
+            "value": 4
+          },
+          "body"
+        ],
+        "value": "Other destinations in China, including Shanghai, Xinjiang, Yunnan and Guizhou, may also be tailored on request after local arrangements are checked."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "experience",
+          "title"
+        ],
+        "value": "A Journey Through Nature & Tibetan Culture"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "subtitle"
+        ],
+        "value": ""
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "eyebrow"
+        ],
+        "value": "SCENIC ROADS & HIGHLANDS"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "story",
+          "paragraphs"
+        ],
+        "value": [
+          "A road trip is more than the miles you cover. Stop for a mountain view, wander through a traditional village, or watch the light shift across the grasslands.",
+          "With a private vehicle and a flexible route, explore Western Sichuan at your own pace — and make room for the moments in between."
+        ]
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnow"
+        ],
+        "value": [
+          {
+            "icon": "calendar",
+            "title": "Best Time to Go",
+            "body": "We’ll help you choose travel dates around seasonal weather and road conditions."
+          },
+          {
+            "icon": "route",
+            "title": "Altitude",
+            "body": "Some stops are at high elevation. We build in time to adjust along the way."
+          },
+          {
+            "icon": "start",
+            "title": "Trip Duration",
+            "body": "Flexible, depending on the route and stops you choose."
+          },
+          {
+            "icon": "compass",
+            "title": "Starting Point",
+            "body": "Chengdu."
+          },
+          {
+            "icon": "custom",
+            "title": "Best for",
+            "body": "Travelers who enjoy mountain scenery, Tibetan culture and a flexible road trip."
+          }
+        ]
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "western-sichuan-private-road-trip"
+          },
+          "goodToKnowTitle"
+        ],
+        "value": "Good to Know"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "experience",
+          "title"
+        ],
+        "value": "Places That Carry Stories."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "experience",
+          "body"
+        ],
+        "value": "Discover Sichuan’s cultural stories through its landscapes and everyday life."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "eyebrow"
+        ],
+        "value": "HISTORY & LIVING HERITAGE"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnow"
+        ],
+        "value": [
+          {
+            "icon": "calendar",
+            "title": "Best Time to Go",
+            "body": "Spring (Mar–May) and autumn (Sep–Nov) are popular."
+          },
+          {
+            "icon": "route",
+            "title": "Trip Duration",
+            "body": "Flexible and shaped around your plans."
+          },
+          {
+            "icon": "start",
+            "title": "Starting Point",
+            "body": "Chengdu (also available from Chongqing)."
+          },
+          {
+            "icon": "compass",
+            "title": "Best for",
+            "body": "Travelers seeking to explore Chinese culture in greater depth."
+          },
+          {
+            "icon": "custom",
+            "title": "Can Be Customized",
+            "body": "Yes — tell us your interests and we’ll tailor the journey."
+          }
+        ]
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "goodToKnowTitle"
+        ],
+        "value": "Good to Know"
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "experience",
+          "title"
+        ],
+        "value": "One Region. Many Cultural Worlds."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "experience",
+          "body"
+        ],
+        "value": "Explore Sichuan’s ancient legacies and sacred traditions, alongside the living cultures of Tibetan and Qiang communities."
+      },
+      {
+        "path": [
+          "journeys",
+          {
+            "key": "slug",
+            "value": "deep-cultural-journey"
+          },
+          "gallery",
+          "title"
+        ],
+        "value": "Places That Carry Stories."
+      }
+    ]
+  }
+}

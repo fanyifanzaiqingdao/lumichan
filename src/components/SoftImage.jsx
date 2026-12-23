@@ -1,6 +1,10 @@
+import mobileImages from '../data/mobileImages.json'
+import { t } from '../i18n/runtime.js'
 /** Prefer WebP when available; lazy-load by default. */
 export default function SoftImage({
   src,
+  srcSet,
+  sizes,
   alt = '',
   className,
   loading = 'lazy',
@@ -9,29 +13,36 @@ export default function SoftImage({
   height,
   fetchPriority,
   style,
+  mobileSrc,
 }) {
-  const webpSrc = /\.(jpe?g|png)$/i.test(src) ? src.replace(/\.(jpe?g|png)$/i, '.webp') : null
+  const webpSrc = typeof src === 'string' && !src.startsWith('/uploads/') && /\.(jpe?g|png)$/i.test(src)
+    ? src.replace(/\.(jpe?g|png)$/i, '.webp')
+    : null
 
   const img = (
     <img
       src={src}
-      alt={alt}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
+      alt={t(alt)}
       className={className}
       loading={loading}
       decoding={decoding}
       width={width}
       height={height}
-      fetchPriority={fetchPriority}
+      fetchpriority={fetchPriority}
       style={style}
     />
   )
 
-  if (!webpSrc) return img
+  const mobile = mobileSrc || mobileImages[src]
+  if (!webpSrc && !mobile) return img
 
   return (
     <picture className={className ? `${className}-picture` : undefined} style={style}>
-      <source srcSet={webpSrc} type="image/webp" />
-      {img}
+      {mobile && <source media="(max-width: 767px)" srcSet={mobile} />}
+      {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+      {t(img)}
     </picture>
   )
 }

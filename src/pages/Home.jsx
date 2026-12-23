@@ -1,214 +1,259 @@
-import { Link } from 'react-router-dom'
-import { WHY_CHOOSE } from '../data/about.js'
+import { publicContent } from '../lib/publicContent.js'
+import { t } from '../i18n/runtime.js'
+import { useLanguage } from '../i18n/LanguageProvider.jsx'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Link } from '../i18n/router.jsx'
+import { homeGalleryPhoto } from '../lib/galleryPhotos.js'
 import SoftImage from '../components/SoftImage.jsx'
-import './Home.css'
+import HomeReviewCard from '../components/HomeReviewCard.jsx'
+import HomePlanningCard from '../components/HomePlanningCard.jsx'
+import defaultHomepage from '../data/homepage.js'
+import { track } from '../lib/analytics.js'
+import BookingPolicy from '../components/BookingPolicy.jsx'
+import servicesPageSeed, { safeServiceLink } from '../lib/servicesPage.js'
+import { Car, UserRound, Route, ChevronDown } from 'lucide-react'
+import { journeyPriceBadge, normalizeHomepage, publishedReviews, serviceImage } from '../lib/homepageContent.js'
+import './HomeBase.css'
 
-const CULTURE = [
-  { src: '/culture/tibetan-monastery.jpg', alt: 'Tibetan Monastery', label: 'Tibetan Heritage', tall: true },
-  { src: '/culture/sichuan-teahouse.jpg', alt: 'Sichuan Teahouse', label: 'Tea Culture' },
-  { src: '/culture/yunnan-festival.jpg', alt: 'Ethnic costumes beneath snow mountains', label: 'Ethnic Festivals' },
-  { src: '/culture/calligraphy.jpg', alt: 'Chinese Calligraphy', label: 'Calligraphy Art' },
-  { src: '/culture/sichuan-hotpot.jpg', alt: 'Sichuan Hot Pot', label: 'Sichuan Cuisine' },
-  { src: '/culture/panda.jpg', alt: 'Giant Panda', label: 'Giant Pandas' },
-  { src: '/culture/lantern-festival.jpg', alt: 'Snow-capped mountain peaks', label: 'Alpine Landscapes', tall: true },
-  { src: '/culture/rice-terraces.jpg', alt: 'Chengdu twin towers at dusk', label: 'Modern Cities' },
-  { src: '/culture/sichuan-opera.jpg', alt: 'Traditional Chinese warrior figure', label: 'Sichuan Opera' },
-  { src: '/culture/zhangjiajie-bridge.jpg', alt: 'Old Chengdu doorway view', label: 'Local Heritage' },
-]
+const ReviewPreview = import.meta.env.DEV || import.meta.env.MODE === 'staging'
+  ? lazy(() => import('../components/ReviewPreview.jsx'))
+  : null
 
-const DESTINATIONS = [
-  {
-    name: 'BiPeng Valley',
-    location: 'Western Sichuan',
-    duration: '3-4 Days',
-    rating: 4.9,
-    image: '/home/bipeng-valley.jpg',
-  },
-  {
-    name: 'Shuangqiao Valley',
-    location: 'Siguniang Mountain',
-    duration: '5 Days',
-    rating: 4.8,
-    image: '/home/shuangqiao-valley.jpg',
-  },
-  {
-    name: 'Tagong Grassland',
-    location: 'Kangding, Tibet',
-    duration: '7-8 Days',
-    rating: 4.9,
-    image: '/home/tagong-grassland.jpg',
-  },
-  {
-    name: 'Kangding City',
-    location: 'Sichuan Province',
-    duration: '2-3 Days',
-    rating: 4.7,
-    image: '/home/kangding.jpg',
-  },
-]
+function HeadingText({ text, accent }) {
+  text = t(text)
+  accent = t(accent)
+  const index = text.indexOf(accent)
+  if (index < 0) return text
+  return <>{t(text.slice(0, index))}<span className="heading-accent">{t(accent)}</span>{t(text.slice(index + accent.length))}</>
+}
 
-const TRUST = ['No Hidden Fees', 'Free Cancellation', '24/7 Support']
+function safeList(items, fallback) {
+  return Array.isArray(items) ? items : fallback
+}
+
+function HeroTitle({ text }) {
+  const translated = String(t(text))
+  const standard = translated.replace(/\s+/g, ' ').trim()
+  if (/^Explore China More Deeply\.\s*Travel With Confidence\.?$/i.test(standard)) {
+    return <><span>Explore China</span>{' '}<span>More Deeply.</span>{' '}<em><span>Travel With</span>{' '}<span>Confidence.</span></em></>
+  }
+  return <SentenceLines text={text} />
+}
+
+function SentenceLines({ text }) {
+  return String(t(text)).split(/\n+|(?<=[.!?])\s+/).map((line, index) => (
+    <span className="sentence-line" key={index}>{t(index > 0 && ' ')}{t(line)}</span>
+  ))
+}
 
 export default function Home() {
+  const { language, revision } = useLanguage()
+  const [openFaq, setOpenFaq] = useState(0)
+  const [content, setContent] = useState(defaultHomepage)
+  const [serviceDetails, setServiceDetails] = useState(servicesPageSeed.services)
+  const [serviceMediaReady, setServiceMediaReady] = useState(true)
+
+  useEffect(() => {
+    let cancelled = false
+    publicContent('/api/services-page.php').then((res) => res.ok ? res.json() : Promise.reject()).then((json) => { if (!cancelled && json.page?.services) setServiceDetails(json.page.services) }).catch(() => {})
+    publicContent('/api/homepage.php', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Homepage API unavailable'))))
+      .then((json) => {
+        if (!cancelled && json.homepage) {
+          setContent(normalizeHomepage(json.homepage))
+          setServiceMediaReady(true)
+        }
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [])
+
+  useEffect(() => {
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: safeList(content.faqs, defaultHomepage.faqs).map(([question, answer]) => ({
+        '@type': 'Question',
+        name: t(question),
+        acceptedAnswer: { '@type': 'Answer', text: t(answer) },
+      })),
+    })
+    document.head.appendChild(script)
+    return () => script.remove()
+  }, [content, language, revision])
+
+  const hero = homeGalleryPhoto({ ...defaultHomepage.hero, ...content.hero })
+  const copy = Object.fromEntries(Object.entries(defaultHomepage.copy).map(([key, value]) => [key, { ...value, ...content.copy?.[key] }]))
+  const services = safeList(content.services, defaultHomepage.services).map(homeGalleryPhoto)
+  const journeys = safeList(content.journeys, defaultHomepage.journeys).map(homeGalleryPhoto).sort((a,b) => Number(b.slug.includes('western-sichuan')) - Number(a.slug.includes('western-sichuan')))
+  const whyItems = safeList(content.whyItems, defaultHomepage.whyItems)
+  const steps = safeList(content.process?.steps, defaultHomepage.process.steps).slice().sort((a, b) => a.order - b.order)
+  const faqs = safeList(content.faqs, defaultHomepage.faqs)
+  const reviews = publishedReviews(safeList(content.reviews, []))
+
   return (
-    <div className="home home--dark">
-      <section className="hero">
-        <div className="hero__media" aria-hidden="true">
-          <SoftImage
-            src="/home/hero-sichuan.jpg"
-            alt=""
-            loading="eager"
-            fetchPriority="high"
-          />
+    <div className="home home--reference home--v22">
+      <section className="home-hero"><img className="v4-slogan v4-slogan--hero" src="/images/lumichan-v4/brand-slogan.webp" alt="More than just seeing" />
+        <div className="home-hero__media" aria-hidden="true">
+          <SoftImage srcSet={hero.imageSrcSet} sizes="100vw" mobileSrc={hero.mobileImage} src={hero.image || defaultHomepage.hero.image} style={{ objectPosition: hero.imageFocalPoint || "50% 50%" }} alt={t("")} loading="eager" fetchPriority="high" width={1920} height={1080} />
         </div>
-        <div className="hero__veil" aria-hidden="true" />
-        <div className="hero__content section">
-          <div className="hero__badge">✦ Private Journeys</div>
-          <h1 className="font-serif hero__title">
-            Travel through what you do,
-            <br />
-            <span className="text-gold">not what you see</span>.
-          </h1>
-          <p className="hero__subtitle">
-            We design private journeys that connect travelers with China&apos;s people, landscapes, and
-            living cultures.
-          </p>
-          <div className="hero__actions">
-            <Link to="/traveler/contact" className="btn btn-gold">
-              Book A Consultation <span aria-hidden>✦</span>
-            </Link>
-            {/* <Link to="/traveler/guides" className="btn btn-ghost">
-              Find a Guide
-            </Link> */}
+        <div className="section home-hero__content">
+          <p className="eyebrow">{t(hero.eyebrow)}</p>
+          <h1 className="font-serif"><HeroTitle text={hero.title} /></h1>
+          <p className="home-hero__subtitle sr-only">{t(hero.subtitle)}</p>
+          <div className="home-hero__actions">
+            <Link to={hero.primaryCta?.href || '/traveler/contact'} className="btn btn-gold" onClick={() => track('cta_click', { label: 'Plan my journey', destination: '/traveler/contact', section: 'hero' })}>{t(hero.primaryCta?.label || 'Plan my journey')}<span aria-hidden="true">↗</span></Link>
+            <Link to={hero.secondaryCta?.href || '/traveler/services'} className="btn btn-ghost" onClick={() => track('cta_click', { label: 'Explore services', destination: '/traveler/services', section: 'hero' })}>{t(hero.secondaryCta?.label || 'Explore services')}<span aria-hidden="true">↗</span></Link>
           </div>
-          <ul className="hero__trust">
-            {TRUST.map((item) => (
-              <li key={item}>
-                <span aria-hidden>✓</span>
-                {item}
-              </li>
-            ))}
+          <ul className="home-hero__trust">
+            {safeList(hero.trustPoints, defaultHomepage.hero.trustPoints).map((point) => <li key={point}>{t(point)}</li>)}
           </ul>
         </div>
       </section>
 
-      <section className="why-choose">
-        <div className="section section-pad why-choose__grid">
-          <div className="why-choose__copy">
-            <div className="why-choose__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1.6" />
-                <path
-                  d="M16 24.5l5 5 11-12"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-            <div className="eyebrow">{WHY_CHOOSE.eyebrow}</div>
-            <h2 className="font-serif">
-              Travel deeper. <span className="text-gold">Connect with culture.</span>
-            </h2>
-            {WHY_CHOOSE.paragraphs.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-            <p className="why-choose__closing">{WHY_CHOOSE.closing}</p>
-            <div className="why-choose__actions">
-              <Link to="/traveler/contact" className="btn btn-gold">
-                Book A Consultation
-              </Link>
-              <Link to="/traveler/about" className="btn btn-outline">
-                Find out more
-              </Link>
-            </div>
+      <section className="home-journeys section-pad" id="journeys">
+        <div className="section">
+          <div className="section-head">
+            <p className="eyebrow">{t(copy.journeys.eyebrow)}</p>
+            <h2 className="font-serif"><HeadingText text={copy.journeys.title} accent="Journeys" /></h2>
+            <p>{t(copy.journeys.intro)}</p>
           </div>
-          <div className="why-choose__media">
-            <SoftImage
-              src="/home/why-choose-travelers.jpg"
-              alt="Travelers enjoying a mountain journey in Western Sichuan"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="culture">
-        <div className="section section-pad">
-          <div className="section-head section-head--center">
-            <div className="eyebrow">Cultural Highlights</div>
-            <h2 className="font-serif">
-              Experience <span className="text-gold">Authentic China</span>
-            </h2>
-            <p>
-              From ancient traditions to breathtaking landscapes, immerse yourself in the rich cultural
-              tapestry of China
-            </p>
-          </div>
-          <div className="culture__grid">
-            {CULTURE.map((item) => (
-              <figure
-                key={item.label}
-                className={`culture__card${item.tall ? ' culture__card--tall' : ''}`}
-              >
-                <SoftImage src={item.src} alt={item.alt} loading="lazy" width={640} height={800} />
-                <figcaption>{item.label}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="destinations">
-        <div className="section section-pad">
-          <div className="destinations__top">
-            <div>
-              <div className="eyebrow">Featured Destinations</div>
-              <h2 className="font-serif">
-                Discover <span className="text-gold">Western Sichuan</span>
-              </h2>
-            </div>
-            <Link to="/traveler/itineraries" className="btn btn-outline destinations__all">
-              View All Itineraries →
-            </Link>
-          </div>
-          <div className="destinations__grid">
-            {DESTINATIONS.map((item) => (
-              <Link
-                key={item.name}
-                to="/traveler/itineraries"
-                className="dest-card"
-              >
-                <div className="dest-card__media">
-                  <SoftImage src={item.image} alt={item.name} loading="lazy" />
+          <div className="journey-grid">
+            {journeys.filter((journey) => journey.published !== false).map((journey) => (
+              <article className="journey-card" key={journey.slug}>
+                <div className="journey-card__media">
+                  <SoftImage src={journey.image} srcSet={journey.imageSrcSet} sizes="(min-width: 1440px) 660px, (min-width: 768px) 50vw, 100vw" mobileSrc={journey.mobileImage} style={{ objectPosition: journey.imageFocalPoint }} alt={t(journey.imageAlt || journey.title)} loading="lazy" width={640} height={480} />
+                  {journey.showHomepagePrice === true && journeyPriceBadge(journey) && <span>{t(journeyPriceBadge(journey))}</span>}
                 </div>
-                <div className="dest-card__body">
-                  <div className="dest-card__rating">★ {item.rating}</div>
-                  <h3 className="font-serif">{item.name}</h3>
-                  <p>{item.location}</p>
-                  <span>{item.duration}</span>
+                <div className="journey-card__body">
+                  <h3 className="font-serif">{t(journey.title)}</h3>
+                  <p>{t(journey.summary)}</p>
+                  <div className="journey-card__tags">{safeList(journey.tags, []).map((tag, i) => <span key={tag}>{journey.slug === 'deep-cultural-journey' && i > 0 && '· '}{t(tag)}</span>)}</div>
+                  {journey.showHomepagePrice === true && journey.priceApproved && journey.price && journey.groupBasis && !/\[|placeholder|RMB\s*[—-]/i.test(`${journey.price} ${journey.groupBasis}`) ? (
+                    <div className="journey-card__price"><strong>{t(journey.price)}</strong><small>{t(journey.groupBasis)}</small></div>
+                  ) : null}
+                  <Link to={`/journeys/${journey.slug === 'chengdu-cultural-gateway' ? 'cultural-gateway' : journey.slug}`} className="home-journey-arrow" aria-label={`${t("View journey")} — ${t(journey.title)}`} onClick={() => track('journey_view', { journey_slug: journey.slug, placeholder: false })}><span aria-hidden="true">↗</span></Link>
                 </div>
-              </Link>
+              </article>
             ))}
+          </div>
+          <div className="section-cta"><Link to="/journeys" className="text-gold-link">{t("Explore all journeys ")}<span aria-hidden="true">↗</span></Link></div>
+        </div>
+      </section>
+
+      <section className="home-services section-pad" id="services">
+        <div className="section">
+        <div className="section-head">
+          <p className="eyebrow">{t(copy.services.eyebrow)}</p>
+          <h2 className="font-serif"><HeadingText text={copy.services.title} accent="Your Way" /></h2>
+          <p>{t(copy.services.intro)}</p>
+        </div>
+        <div className="service-feature-list">
+          {[...services].sort((a, b) => ["planning", "road-trip", "signature", "education"].indexOf(a.id) - ["planning", "road-trip", "signature", "education"].indexOf(b.id)).map((service, index) => {
+            const image = serviceMediaReady ? serviceImage(service) : null
+            const imageAlt = service.imageAlt || service.title
+            const detail = serviceDetails.find((item) => item.id === service.id)
+            const href = safeServiceLink(service.detailPageUrl || service.href)
+            if (['planning', 'education'].includes(service.id)) return <HomePlanningCard key={service.id} service={service} image={image} href={href} />
+            const featured = ['road-trip','signature'].includes(service.id)
+            const linkedTitle = service.id !== 'education' && service.titleLinkEnabled !== false
+            const linkedImage = service.id !== 'education' && service.imageLinkEnabled !== false
+            const Visual = linkedImage ? Link : 'div'
+            return (
+            <article className={`service-feature service-feature--${service.id}${serviceMediaReady && !image ? ' service-feature--text-only' : ''}`} key={service.id}>
+              <div className="service-feature__copy">
+                {(!featured || !image) && <h3 className="font-serif">{linkedTitle ? <Link to={href}>{t(service.title)}</Link> : t(service.title)}</h3>}
+                <p>{service.introEyebrow && <span className="eyebrow">{t(service.introEyebrow)}</span>}{t(service.summary)}</p>
+                <ul className="service-feature__highlights">{service.facts?.length ? service.facts.map(item => <li key={item.label}><span className="service-fact-label">{featured && (item.label === 'Vehicle' ? <Car size={14} /> : ['People', 'Guide'].includes(item.label) ? <UserRound size={14} /> : <Route size={14} />)}{t(item.label)}</span><strong>{t(item.title)}</strong><p>{t(item.body)}</p></li>) : safeList(service.includedHighlights, []).map(item => <li key={item}>{t(item)}</li>)}</ul>
+                <div className="service-feature__quote">
+                  <div className="service-feature__price">{featured ? <><span className="road-price-label">{t(service.unit)}</span><strong><small>{t("From")}</small> {t(service.price.replace(/^From\s+/, ""))}</strong></> : <><strong>{t(service.price)}</strong><span>{t(service.unit)}</span></>}</div>
+                  <p className="service-feature__price-note">{t(service.priceNote)}</p>
+                  <div className="service-feature__actions">
+                    <Link to={`/traveler/contact?service=${encodeURIComponent(service.id)}`} className="btn btn-gold" onClick={() => track('cta_click', { service_id: service.id, section: 'services' })}>{t(service.ctaLabel || "Plan my journey")}<span aria-hidden="true">↗</span></Link>
+                  </div>
+                </div>
+                <details className="service-feature__policy">
+                  <summary>{t("Service and booking details ")}<ChevronDown size={18} aria-hidden="true" /></summary>
+                  {detail && <ul className="home-service-inclusions">{detail.included.map((item) => <li key={item}>{t(item)}</li>)}</ul>}
+                  <BookingPolicy service={service} version={content.bookingPolicyVersion} summary />
+                </details>
+              </div>
+              {(!serviceMediaReady || image) && <Visual to={linkedImage ? href : undefined} aria-label={t(linkedImage ? `View ${service.title}` : undefined)} className="service-feature__visual">
+                {image && <SoftImage src={image} srcSet={service.imageSrcSet} sizes="(min-width: 1440px) 1260px, 94vw" mobileSrc={service.mobileImage} alt={t(imageAlt)} style={{ objectPosition: service.imageFocalPoint || '50% 50%' }} loading="lazy" width={800} height={900} />}
+                {featured && <div className="service-feature__photo-title">{service.photoEyebrow && <p className="eyebrow">{t(service.photoEyebrow)}</p>}<h3>{service.id === 'road-trip' && t(service.title) === 'Private Road Trip' ? <>Private<br />Road Trip</> : t(service.title)}</h3>{service.photoSubtitle && <p>{t(service.photoSubtitle)}</p>}</div>}
+                {service.media?.aiGenerated && <span className="ai-image-label">{t("AI-generated illustration")}</span>}
+
+              </Visual>}
+            </article>
+          )})}
+        </div>
+        <div className="services-footer">
+          <div><strong>{t(copy.services.reassurance)}</strong><p>{t(copy.services.disclaimer)} <Link to="/traveler/booking-terms">{t("Booking Terms")}</Link></p></div>
+          <Link to="/traveler/services" className="btn btn-forest" onClick={() => track('cta_click', { label: 'Explore all services', destination: '/traveler/services', section: 'services' })}>{t("Explore all services ")}<span aria-hidden="true">↗</span></Link>
+        </div>
+        </div>
+      </section>
+
+      <section className="home-why section section-pad" id="why">
+        <img className="v4-slogan v4-slogan--why" src="/images/lumichan-v4/brand-slogan.webp" alt="More than just seeing" loading="lazy" />
+        <div className="home-why__copy">
+          <p className="eyebrow">{t(copy.why.eyebrow)}</p>
+          <h2 className="font-serif"><HeadingText text={copy.why.title} accent="Room to Explore." /></h2>
+          <p>{t(copy.why.intro)}</p>
+          <div className="home-why__items">
+            {whyItems.slice(0, 4).map(([title, body], index) => <article key={title}><span className="home-why__number">{String(index + 1).padStart(2, '0')}</span><h3>{t(title)}</h3><p>{t(body)}</p></article>)}
           </div>
         </div>
       </section>
 
-      <section className="cta-band">
-        <div className="section cta-band__inner">
-          <h2 className="font-serif">
-            Ready to Start Your <span className="text-gold">Adventure</span>?
-          </h2>
-          <p>Tell us what you want to experience — we&apos;ll design a private journey around you.</p>
-          <div className="hero__actions">
-            <Link to="/traveler/contact" className="btn btn-gold">
-              Book A Consultation <span aria-hidden>✦</span>
-            </Link>
-            <Link to="/traveler/itineraries" className="btn btn-outline">
-              Browse Itineraries
-            </Link>
+      <section className="home-process section-pad" id="how">
+        <div className="section">
+          <div className="section-head">
+            <p className="eyebrow">{t(copy.process.eyebrow)}</p>
+            <h2 className="font-serif"><HeadingText text={copy.process.title} accent="Lumichan" /></h2>
+            <p>{t(copy.process.intro)}</p>
           </div>
+          <ol className="home-timeline">
+            {steps.map(({ number, title, body, reassurance }) => <li key={number}><span className="home-timeline__number">{t(number)}</span><div><h3>{t(title)}</h3><p>{t(body)}</p><small>{t(reassurance)}</small></div></li>)}
+          </ol>
+          <div className="home-why__cta"><Link to="/traveler/contact" className="btn btn-gold">{t("Plan my journey ")}<span aria-hidden="true">↗</span></Link></div>
+        </div>
+      </section>
+
+      {(reviews.length > 0 || ReviewPreview) && <section className="home-reviews section section-pad" id="reviews" aria-labelledby="reviews-heading">
+        <div className="section-head"><p className="eyebrow">{t(copy.reviews.eyebrow)}</p><h2 id="reviews-heading" className="font-serif"><HeadingText text={copy.reviews.title} accent="Stay With You." /></h2><p>{t(copy.reviews.intro)}</p></div>
+        {reviews.length > 0
+          ? <div className="review-grid">{reviews.map(item => (
+              <HomeReviewCard key={item.id} text={t(item.quote)}
+                image={{ src: item.image, alt: item.imageAlt, focalPoint: item.imageFocalPoint }}
+                byline={t(item.guestDisplayName) + ' · ' + t(item.tripContext)} />
+            ))}</div>
+          : <Suspense fallback={null}><ReviewPreview /></Suspense>}
+      </section>}
+
+      <section className="home-faq section-pad" id="faq">
+        <div className="section">
+        <div className="section-head"><p className="eyebrow">{t(copy.faq.eyebrow)}</p><h2 className="font-serif"><HeadingText text={copy.faq.title} accent="Worth Knowing." /></h2><p>{t(copy.faq.intro || defaultHomepage.copy.faq.intro)}</p></div>
+        <div className="faq-list">{faqs.map(([question, answer], index) => {
+          const isOpen = openFaq === index
+          return <div className="faq-item" key={question}>
+            <h3><button type="button" aria-expanded={isOpen} aria-controls={`faq-answer-${index}`} onClick={() => { setOpenFaq(isOpen ? -1 : index); if (!isOpen) track('faq_open', { faq_id: index + 1 }) }}><span>{t(question)}</span><span aria-hidden="true">{t(isOpen ? '−' : '+')}</span></button></h3>
+            <div id={`faq-answer-${index}`} hidden={!isOpen}><p>{t(answer)}</p></div>
+          </div>
+        })}</div>
+        </div>
+      </section>
+
+      <section className="home-inquiry section-pad" id="inquiry">
+        <div className="section home-inquiry__layout">
+        <div className="home-inquiry__intro">
+          <p className="eyebrow">{t(copy.inquiry.eyebrow)}</p>
+          <h2 id="inquiry-heading" tabIndex={-1} className="font-serif"><HeadingText text={copy.inquiry.title} accent="Starts Here." /></h2>
+          <p>{t(copy.inquiry.intro)} {t(copy.inquiry.reassurance)}</p>
+        </div>
+        <Link className="btn btn-forest" to="/traveler/contact">{t("Start planning my journey")} <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
     </div>

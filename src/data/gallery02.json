@@ -1,0 +1,187 @@
+{
+  "/images/journeys-v7/chongqing-concept-panel.webp": {
+    "src": "/images/gallery02/26-e6f254506.webp",
+    "mobileSrc": "/images/gallery02/26-1b352154b-mobile.webp",
+    "alt": "Chongqing’s riverfront lit up at night",
+    "focalPoint": "52% 56%",
+    "sourceFile": "pexels-cake-cat-1407142923-26501931.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/qingcheng-daoist-concept-v1.webp": {
+    "src": "/images/gallery02/27-8afd30277.webp",
+    "mobileSrc": "/images/gallery02/27-d63dac958-mobile.webp",
+    "alt": "A pavilion on a wooded hillside",
+    "focalPoint": "53% 44%",
+    "sourceFile": "pexels-lu-zhao-145486608-29295626.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/lumichan-v4/city-discovery-popular-cities.webp": {
+    "src": "/images/gallery02/28-8fea61269.webp",
+    "mobileSrc": "/images/gallery02/28-0b8cd95d7-mobile.webp",
+    "alt": "City skylines, bridges and riverbanks",
+    "focalPoint": "50% 50%",
+    "sourceFiles": [
+      "pexels-dave-chen-283689699-14450066.jpg",
+      "pexels-dinoe-xu-1261776177-28883787.jpg",
+      "pexels-guillaume-kremer-2161367145-38942558.jpg"
+    ],
+    "width": 2640,
+    "mobileWidth": 750,
+    "mediumSrc": "/images/gallery02/28-c032ed795-1600.webp"
+  },
+  "/images/journeys-v7/gateway-opera-illustrative-panel.webp": {
+    "src": "/images/gallery02/29-7251f8674.webp",
+    "mobileSrc": "/images/gallery02/29-346b045dc-mobile.webp",
+    "alt": "A Sichuan opera performer breathing fire",
+    "focalPoint": "57% 41%",
+    "sourceFile": "pexels-2151389998-32276866.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/gateway-hotpot-illustrative-panel.webp": {
+    "src": "/images/gallery02/30-4368fa005.webp",
+    "mobileSrc": "/images/gallery02/30-a9f676cb2-mobile.webp",
+    "alt": "Hotpot with dried red chillies",
+    "focalPoint": "52% 48%",
+    "sourceFile": "78f0040088a44b3b84bbade358aaa96c.jpeg",
+    "width": 1242,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-hero-illustrative-panel.webp": {
+    "src": "/images/gallery02/31-972fd5068.webp",
+    "mobileSrc": "/images/gallery02/31-84726229f-mobile.webp",
+    "alt": "A winding road through a mountain pass",
+    "focalPoint": "60% 55%",
+    "sourceFile": "巴郎山下山到日隆_-_panoramio.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-v2-shuangqiao-illustrative-panel.webp": {
+    "src": "/images/gallery02/32-40c6540a2.webp",
+    "mobileSrc": "/images/gallery02/32-533471331-mobile.webp",
+    "alt": "Yaks grazing by a mountain stream",
+    "focalPoint": "48% 58%",
+    "sourceFile": "四姑娘山景区_Mount_Siguniang_Scenic_Area_18.jpg",
+    "width": 1750,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-v2-zhonglu-illustrative-panel.webp": {
+    "src": "/images/gallery02/33-3aaa50ccc.webp",
+    "mobileSrc": "/images/gallery02/33-967ad2ce9-mobile.webp",
+    "alt": "Tibetan houses in Zhonglu village",
+    "focalPoint": "38% 70%",
+    "sourceFile": "Jikayi,_Zhonglu,_Danba_county.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-v2-tagong-grassland-illustrative-panel.webp": {
+    "src": "/images/gallery02/34-4fddba091.webp",
+    "mobileSrc": "/images/gallery02/34-03bce9916-mobile.webp",
+    "alt": "Snowy peaks beyond the Tagong grasslands",
+    "focalPoint": "42% 60%",
+    "sourceFile": "Jinlong_Gompa_monastery_a_Zhara_Lhatse_massif.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-v2-butter-tea-illustrative-panel.webp": {
+    "src": "/images/gallery02/35-866a1d3b2.webp",
+    "mobileSrc": "/images/gallery02/35-b101417d5-mobile.webp",
+    "alt": "Tsampa cakes and butter tea",
+    "focalPoint": "47% 52%",
+    "sourceFile": "Tsampa_cakes_and_butter_tea_at_Makye_Ame_Restaurant,_Xining_(20230925150025).jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-v2-kangding-illustrative-panel.webp": {
+    "src": "/images/gallery02/36-f178cc349.webp",
+    "mobileSrc": "/images/gallery02/36-25742f220-mobile.webp",
+    "alt": "Kangding nestled in a steep valley",
+    "focalPoint": "48% 61%",
+    "sourceFile": "Kangding_from_above.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-v2-siguniang-peaks-illustrative-panel.webp": {
+    "src": "/images/gallery02/37-2c9f17f1b.webp",
+    "mobileSrc": "/images/gallery02/37-99b690b20-mobile.webp",
+    "alt": "The snow-capped peaks of Mount Siguniang",
+    "focalPoint": "48% 45%",
+    "sourceFile": "Mount_Siguniang_-_4_Sisters.jpg",
+    "width": 1000,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/road-v2-tagong-monastery-illustrative-panel.webp": {
+    "src": "/images/gallery02/38-e8eb0a0d5.webp",
+    "mobileSrc": "/images/gallery02/38-a8b322e70-mobile.webp",
+    "alt": "Prayer flags above Tagong Monastery",
+    "focalPoint": "49% 47%",
+    "sourceFile": "Lhagang_Gönba_front.jpg",
+    "width": 1000,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/deep-v2-ancient-shu-bronze-illustrative-panel.webp": {
+    "src": "/images/gallery02/39-235310d14.webp",
+    "mobileSrc": "/images/gallery02/39-f9f70f673-mobile.webp",
+    "alt": "An ancient Shu bronze mask with protruding eyes",
+    "focalPoint": "54% 30%",
+    "sourceFile": "青铜纵目面具B.jpg",
+    "width": 1750,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/deep-v2-wuhou-inspired-illustrative-panel.webp": {
+    "src": "/images/gallery02/40-6e2611898.webp",
+    "mobileSrc": "/images/gallery02/40-7ad30ef76-mobile.webp",
+    "alt": "A moon gate at Wuhou Shrine",
+    "focalPoint": "60% 51%",
+    "sourceFile": "Gateway_-_Wuhou_Shrine_-_Chengdu,_China_-_DSC05423.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/deep-v2-emei-illustrative-panel.webp": {
+    "src": "/images/gallery02/41-230d7831b.webp",
+    "mobileSrc": "/images/gallery02/41-fd35ccd3b-mobile.webp",
+    "alt": "The golden statue of Samantabhadra on Mount Emei",
+    "focalPoint": "52% 18%",
+    "sourceFile": "april123-tourist-attractions-2527996.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/deep-v2-qiang-village-illustrative-panel.webp": {
+    "src": "/images/gallery02/42-6717d58b8.webp",
+    "mobileSrc": "/images/gallery02/42-d544ca3d3-mobile.webp",
+    "alt": "The stone gateway to Jiaju village",
+    "focalPoint": "56% 46%",
+    "sourceFile": "四川_丹巴-甲居-寨门_-_panoramio.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/story-vlog-03-02-panel.webp": {
+    "src": "/images/gallery02/43-b31244717.webp",
+    "mobileSrc": "/images/gallery02/43-ac4756439-mobile.webp",
+    "alt": "Guests in a Chengdu teahouse",
+    "focalPoint": "62% 55%",
+    "sourceFile": "luc-l-ZowfV-3g9KQ-unsplash.jpg",
+    "width": 1600,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/deep-v2-leshan-illustrative-panel.webp": {
+    "src": "/images/gallery02/44-78f9ea4ea.webp",
+    "mobileSrc": "/images/gallery02/44-219c14659-mobile.webp",
+    "alt": "The Leshan Giant Buddha carved into a cliff",
+    "focalPoint": "50% 39%",
+    "sourceFile": "fannyss-china-1518330.jpg",
+    "width": 1000,
+    "mobileWidth": 750
+  },
+  "/images/journeys-v7/culture-hero-panel.webp": {
+    "src": "/images/gallery02/45-d967c5bea.webp",
+    "mobileSrc": "/images/gallery02/45-068f64bfc-mobile.webp",
+    "alt": "The courtyard of Jianfu Palace on Mount Qingcheng",
+    "focalPoint": "50% 49%",
+    "sourceFile": "青城山建福宫_01.jpg",
+    "width": 1760,
+    "mobileWidth": 750
+  }
+}

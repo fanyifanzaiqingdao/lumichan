@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "hero",
+      "order": 1,
+      "visible": true,
+      "title": "Travel Your Way.\nGo Deeper.",
+      "eyebrow": "Our travel services",
+      "body": "Four flexible service options for independent travelers, families and groups.\nClear starting prices. Direct local contact. Tailored to you.",
+      "ctaLabel": "Explore the services",
+      "ctaUrl": "/traveler/services#services",
+      "note": "All prices shown are starting references. Final pricing depends on your route, travel dates, group size and service needs.",
+      "image": {
+        "src": "/images/services/hero.webp",
+        "alt": "AI illustration of travelers and an SUV overlooking mountains in Western Sichuan",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      }
+    },
+    {
+      "id": "why",
+      "order": 2,
+      "visible": false,
+      "title": "Why Travelers Choose Lumichan",
+      "eyebrow": "",
+      "body": "",
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact",
+      "items": [
+        {
+          "title": "Clear Starting Prices",
+          "body": "Know where your journey begins."
+        },
+        {
+          "title": "Direct Local Team",
+          "body": "Book directly with the team designing your journey."
+        },
+        {
+          "title": "Tailored to Your Needs",
+          "body": "Final pricing and details are shaped around you."
+        },
+        {
+          "title": "English-Speaking Drivers & Premium Vehicles",
+          "body": "Travel comfortably with better support."
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "order": 3,
+      "visible": true,
+      "title": "Travel Your Way.",
+      "eyebrow": "Our Services",
+      "body": "Choose the support that fits your journey. Open a card for inclusions, imagery and booking terms.",
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact",
+      "note": ""
+    },
+    {
+      "id": "pricing",
+      "order": 5,
+      "visible": true,
+      "title": "How Pricing Works",
+      "eyebrow": "A clear path to your trip",
+      "body": "",
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact",
+      "items": [
+        {
+          "title": "Starting Price",
+          "body": ""
+        },
+        {
+          "title": "Your Needs",
+          "body": ""
+        },
+        {
+          "title": "Final Quote",
+          "body": ""
+        },
+        {
+          "title": "Confirm & Travel",
+          "body": ""
+        }
+      ],
+      "stripTitle": "",
+      "stripBody": ""
+    },
+    {
+      "id": "vehicles",
+      "order": 4,
+      "visible": true,
+      "title": "Our Vehicles & Drivers",
+      "eyebrow": "Vehicles & drivers",
+      "body": "",
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact",
+      "points": [
+        "Comfortable SUVs",
+        "English-speaking drivers",
+        "Vehicle class confirmed in writing",
+        "On-the-road support"
+      ],
+      "note": "Illustrative images. Vehicle class and availability are confirmed in your written quote."
+    },
+    {
+      "id": "idea",
+      "order": 6,
+      "visible": false,
+      "title": "You Bring the Idea.\nWe Help With the Rest.",
+      "eyebrow": "Why it feels easy",
+      "body": "Traveling in China can feel overwhelming if you’re doing everything on your own. With Lumichan, you can stay flexible while getting the local support you actually need.",
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact",
+      "image": {
+        "src": "/images/services/idea.webp",
+        "alt": "AI illustration of a mountain journey in Western Sichuan",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      },
+      "items": [
+        {
+          "title": "Before the trip",
+          "body": "We help you prepare clearly."
+        },
+        {
+          "title": "On the road",
+          "body": "We help make things smoother."
+        },
+        {
+          "title": "When plans change",
+          "body": "We help you adjust with less stress."
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "order": 7,
+      "visible": true,
+      "title": "Moments a Journey Could Make Possible",
+      "eyebrow": "Guest reviews / illustrative preview",
+      "body": "",
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact",
+      "note": "AI-generated images and fictional sample words. These are experience examples, not real guest reviews.",
+      "emptyText": "Traveler stories will appear here once their sources and photo permissions have been verified."
+    },
+    {
+      "id": "final",
+      "order": 8,
+      "visible": true,
+      "title": "Ready to Start Your Adventure?",
+      "eyebrow": "Your journey, your way",
+      "body": "Tell us what you want to experience — we’ll design a private journey around you.",
+      "ctaLabel": "Plan My Journey",
+      "ctaUrl": "/traveler/contact",
+      "primaryLabel": "Plan My Journey",
+      "primaryUrl": "/traveler/contact",
+      "secondaryLabel": "",
+      "secondaryUrl": "/traveler/itineraries"
+    }
+  ],
+  "services": [
+    {
+      "id": "planning",
+      "anchor": "planning-support",
+      "order": 1,
+      "visible": true,
+      "title": "Journey Planning & Local Support",
+      "subtitle": "Plan it yourself. Travel with a local expert in your pocket.",
+      "points": [
+        "Personalized planning support",
+        "Local guidance before and during the trip",
+        "Better decisions, fewer travel mistakes"
+      ],
+      "included": [
+        "Personalized itinerary planning and a digital travel planning booklet",
+        "Hotel and local transportation recommendations",
+        "Help with payments, mobile connectivity and pre-trip preparation",
+        "Guidance on travel insurance and practical questions",
+        "Online assistance during the journey and local recommendations when plans change"
+      ],
+      "bestFor": "Independent travelers who want freedom with a trusted local contact. Highlights Personal itinerary · Digital booklet · Local online support",
+      "image": {
+        "src": "/images/home-v22/ai_teahouse_planning.webp",
+        "alt": "AI illustration: Journey Planning & Local Support",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      },
+      "ctaLabel": "Plan with local support",
+      "ctaUrl": "/traveler/contact?service=planning",
+      "detailImage": {
+        "src": "/images/services/planning.webp",
+        "alt": "AI illustration: Journey Planning & Local Support",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      },
+      "inclusionNote": "Planning support is priced per trip. Transport, hotels, insurance purchases and other third-party services are separate unless listed in your written quote.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Explore independently with a practical route in hand and local guidance when questions arise."
+    },
+    {
+      "id": "road-trip",
+      "anchor": "private-road-trip",
+      "order": 2,
+      "visible": true,
+      "title": "Private Road Trip",
+      "subtitle": "Your own car. Your own pace. No tour-bus timetable.",
+      "points": [
+        "English-speaking driver",
+        "Comfortable or premium SUV selected for your route",
+        "Flexible private road trip experience",
+        "A practical choice for families and small groups"
+      ],
+      "included": [
+        "Personalized route planning and pre-trip support",
+        "Private vehicle throughout the confirmed journey",
+        "English-speaking driver and vehicle matched to route, group size and availability",
+        "Hotel and restaurant recommendations",
+        "Booking assistance and local support on the road",
+        "Insurance, welcome meal or gift only when included in the written quote"
+      ],
+      "bestFor": "Families and small groups seeking private transport and a flexible pace. Highlights Private vehicle · English-speaking driver · Route support",
+      "image": {
+        "src": "/images/home-v22/ai_private_road_trip_offroad_v2.webp",
+        "alt": "AI illustration: Private Road Trip",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      },
+      "ctaLabel": "Plan my road trip",
+      "ctaUrl": "/traveler/contact?service=road-trip",
+      "detailImage": {
+        "src": "/images/services/interior.webp",
+        "alt": "AI illustration of a private vehicle interior",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      },
+      "inclusionNote": "USD 299 is a starting reference, not a per-person or complete-package price. Accommodation, meals and third-party costs are included only when specified in your written quote.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Follow your own pace between destinations, with a dedicated vehicle and driver on the confirmed route."
+    },
+    {
+      "id": "signature",
+      "anchor": "signature-private-journey",
+      "order": 3,
+      "visible": true,
+      "title": "Signature Private Journey",
+      "subtitle": "Designed around you — not around a standard itinerary.",
+      "points": [
+        "Fully customized around your travel style",
+        "English-speaking driver and upgraded vehicle when quoted",
+        "Premium support and deeper local access",
+        "A smoother, richer travel experience"
+      ],
+      "included": [
+        "One-to-one journey planning and travel coordination",
+        "Private vehicle and English-speaking driver in the agreed itinerary",
+        "Guide or interpreter when quoted",
+        "Selected hotels, restaurants and cultural experiences when quoted",
+        "Local specialists and special-interest visits subject to availability",
+        "Insurance, priority support, welcome meal or gift only when specified in the written quote"
+      ],
+      "bestFor": "Travelers seeking privacy, flexibility and deeper cultural experiences. Highlights One-to-one planning · Private arrangements · Cultural access",
+      "image": {
+        "src": "/images/lumichan-v4/signature-arrival-ai.webp",
+        "alt": "AI illustration: Signature Private Journey",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      },
+      "ctaLabel": "Design my journey",
+      "ctaUrl": "/traveler/contact?service=signature",
+      "detailImage": {
+        "src": "/images/services/signature.webp",
+        "alt": "AI illustration: Signature Private Journey",
+        "focalPoint": "50% 50%",
+        "aiGenerated": true,
+        "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+        "authorized": false,
+        "published": true
+      },
+      "inclusionNote": "USD 699 is a starting reference, not a per-person or complete-package price. Accommodation, meals and special experiences are priced separately unless included in the confirmed written package.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Shape the journey around your interests, with personal coordination and selected local encounters when available."
+    },
+    {
+      "id": "education",
+      "anchor": "educational-cultural-journeys",
+      "order": 4,
+      "visible": true,
+      "title": "Educational & Cultural Journeys",
+      "subtitle": "Travel that goes beyond visiting — into learning and exchange.",
+      "points": [
+        "Custom study curriculum",
+        "Cultural exchange",
+        "Dedicated coordination"
+      ],
+      "included": [
+        "Customized study-tour curriculum and educational coordination",
+        "University or institutional cooperation when arranged",
+        "Chinese language, traditional arts and heritage learning experiences",
+        "Academic, cultural expert or specialist exchanges when arranged",
+        "Company and institutional visits when available",
+        "Private transportation, accommodation and dining coordination as quoted",
+        "Journey management from preparation through the agreed program"
+      ],
+      "bestFor": "Universities, schools, cultural organizations and institutional groups. Highlights Tailored curriculum · Cultural exchange · Dedicated coordination",
+      "image": {
+        "src": "/images/home-revision2/education.jpg",
+        "alt": "AI-generated illustration of European students learning Chinese calligraphy",
+        "focalPoint": "50% 60%",
+        "aiGenerated": true,
+        "licenseRecord": "Generated for Lumichan on 2026-10-23; docs/HOMEPAGE-REVISION-2.md",
+        "authorized": false,
+        "published": true
+      },
+      "ctaLabel": "Discuss a program",
+      "ctaUrl": "/traveler/contact?service=education",
+      "detailImage": {
+        "src": "/images/journeys-v7/culture-hero-hero.webp",
+        "alt": "AI illustration of a cultural heritage visit",
+        "focalPoint": "50% 60%",
+        "aiGenerated": true,
+        "licenseRecord": "Generated for Lumichan on 2026-10-23; docs/HOMEPAGE-REVISION-2.md",
+        "authorized": false,
+        "published": true
+      },
+      "inclusionNote": "Programs are quoted individually for groups of at least six. Transport, accommodation, meals and learning activities are confirmed item by item in the written proposal.",
+      "experienceTitle": "How it feels",
+      "experienceBody": "Turn the group's learning goals into shared encounters with Chinese culture and local specialists."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/services/road-trip.webp",
+      "alt": "AI illustration: Private vehicle in mountain scenery",
+      "focalPoint": "50% 50%",
+      "aiGenerated": true,
+      "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+      "authorized": false,
+      "published": true
+    },
+    {
+      "src": "/images/services/interior.webp",
+      "alt": "AI illustration: Private vehicle interior",
+      "focalPoint": "50% 50%",
+      "aiGenerated": true,
+      "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+      "authorized": false,
+      "published": true
+    },
+    {
+      "src": "/images/services/driver.webp",
+      "alt": "AI illustration: Driver and private vehicle",
+      "focalPoint": "50% 50%",
+      "aiGenerated": true,
+      "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+      "authorized": false,
+      "published": true
+    },
+    {
+      "src": "/images/home-v22/why-vehicle.webp",
+      "alt": "AI illustration: Vehicle for a private journey",
+      "focalPoint": "50% 50%",
+      "aiGenerated": true,
+      "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+      "authorized": false,
+      "published": true
+    },
+    {
+      "src": "/images/lumichan-v4/signature-arrival-ai.webp",
+      "alt": "AI illustration: Travelers welcomed by a driver and guide",
+      "focalPoint": "50% 50%",
+      "aiGenerated": true,
+      "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+      "authorized": false,
+      "published": true
+    },
+    {
+      "src": "/images/home-v22/ai_private_road_trip_offroad_v2.webp",
+      "alt": "AI illustration: Private vehicle on a mountain road",
+      "focalPoint": "50% 50%",
+      "aiGenerated": true,
+      "licenseRecord": "Supplied service-page prototype assets, 2026-10-27; illustration only",
+      "authorized": false,
+      "published": true
+    }
+  ],
+  "reviews": [],
+  "visualRevision": "4.0",
+  "sampleCopyRevision": "2026-11-24"
+}
