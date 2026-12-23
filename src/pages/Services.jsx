@@ -77,7 +77,9 @@ export default function Services() {
     const controller = new AbortController()
     publicContent('/api/services-page.php', { signal: controller.signal }).then((r) => r.ok ? r.json() : Promise.reject()).then((data) => setContent(normalizeServicesPage(data.page))).catch(() => {})
     publicContent('/api/homepage.php', { signal: controller.signal }).then((r) => r.ok ? r.json() : Promise.reject()).then((data) => setHome(normalizeHomepage(data.homepage))).catch(() => {})
-    if (servicesPreview) import('../data/serviceReviewPreview.js').then(({ default: reviews }) => { if (!controller.signal.aborted) setPreviewReviews(reviews) })
+    if (import.meta.env.DEV || import.meta.env.MODE === 'staging') import('../data/guestReviews.js').then(({ serviceReviews }) => {
+      if (!controller.signal.aborted) setPreviewReviews(serviceReviews)
+    })
     const previousTitle = document.title
     document.title = t('Travel Services | Lumichan')
     return () => { controller.abort(); document.title = previousTitle }
@@ -131,7 +133,22 @@ export default function Services() {
     }))}</p><p className="sp-education">{t("Planning an educational or cultural group journey? ")}<Link to="/traveler/contact?service=education">{t("Discuss a tailored program →")}</Link></p></div></section>,
     pricing: (m) => <section className="sp-section sp-pricing"><div className="sp-container"><SectionHead module={m} centered /><ol className="sp-four-grid sp-pricing-steps">{m.items.map((item, i) => <li key={i}><span className="sp-step-icon">{String(i + 1).padStart(2, '0')}</span><h3>{t(item.title)}</h3><p>{t(item.body)}</p></li>)}</ol>{m.stripTitle && <div className="sp-direct"><div><ShieldCheck aria-hidden="true" /><div><strong>{t(m.stripTitle)}</strong><p>{t(m.stripBody)}</p></div></div><Action label={m.ctaLabel} to={m.ctaUrl} section="pricing" /></div>}</div></section>,
     vehicles: (m) => <section className="sp-section sp-vehicles"><div className="sp-container"><SectionHead module={m} centered /><div className="sp-four-grid sp-vehicle-points">{m.points.map((point, i) => <div key={point}>{t(icons(vehicleIcons, i))}<span>{t(point)}</span></div>)}</div><div className="sp-gallery-wrap"><button type="button" className="sp-gallery-arrow is-prev" aria-label={t("Previous vehicle images")} disabled={activeGalleryPage === 0} onClick={() => moveGallery(-1)}><ChevronLeft /></button><div className="sp-gallery sp-gallery--paged" tabIndex={0} role="region" aria-label={t("Vehicle and journey images")} onKeyDown={(event) => { if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); moveGallery(event.key === 'ArrowLeft' ? -1 : 1) } }}>{galleryPages[activeGalleryPage].map((image, i) => <ServiceImage key={i} image={image} />)}</div><button type="button" className="sp-gallery-arrow is-next" aria-label={t("Next vehicle images")} disabled={activeGalleryPage === galleryPages.length - 1} onClick={() => moveGallery(1)}><ChevronRight /></button><span className="sp-gallery-page" role="status" aria-live="polite">{activeGalleryPage + 1} / {galleryPages.length}</span></div><p className="sp-note">{t(m.note)}</p></div></section>,
-    reviews: (m) => <section className="sp-section sp-reviews"><div className="sp-container"><SectionHead module={m} />{!content.reviews.length && servicesPreview && <p className="sp-sample-notice">{t(m.note === "AI-generated images and fictional sample words. These are experience examples, not real guest reviews." ? "Fictional examples of travel experiences." : m.note)}</p>}<div className="sp-review-grid">{reviews.map((review, i) => <article key={i}>{visibleServiceMedia(review.image) && <button className="sp-review-image" aria-label={`${t("Full travel image")} ${i + 1}`} onClick={(event) => { opener.current = event.currentTarget; setFullImage(galleryMedia(review.image)) }}><ServiceImage image={review.image} /></button>}<div>{!content.reviews.length && <strong className="sp-sample-label">{t("SAMPLE / FICTIONAL COPY · NOT A CUSTOMER REVIEW")}</strong>}<blockquote>“{t(review.text)}”</blockquote>{content.reviews.length > 0 && review.displayName && <p>{t(review.displayName)}</p>}</div></article>)}</div>{!reviews.length && <p className="sp-review-empty">{t(m.emptyText)}</p>}</div></section>,
+    reviews: (m) => <section className="sp-section sp-reviews"><div className="sp-container">
+      <SectionHead module={m.eyebrow === 'Guest reviews / illustrative preview' ? { ...m, eyebrow: 'Guest reviews' } : m} />
+      <div className="sp-review-grid">{reviews.map((review, i) => (
+        <article key={i}>
+          {visibleServiceMedia(review.image) && <button className="sp-review-image" aria-label={`${t('Full travel image')} ${i + 1}`}
+            onClick={(event) => { opener.current = event.currentTarget; setFullImage(galleryMedia(review.image)) }}>
+            <ServiceImage image={review.image} sizes="(min-width: 768px) min(32vw, 420px), 100vw" />
+          </button>}
+          <div>
+            {review.displayName && <p className="sp-review-author">{review.displayName}{review.country && <> / {t(review.country)}</>}</p>}
+            <blockquote lang={content.reviews.length ? undefined : 'en'}>“{content.reviews.length ? t(review.text) : review.text}”</blockquote>
+          </div>
+        </article>
+      ))}</div>
+      {!reviews.length && !servicesPreview && <p className="sp-review-empty">{t(m.emptyText)}</p>}
+    </div></section>,
     final: (m) => <section className="sp-section sp-final"><div className="sp-container"><p className="eyebrow">{t(m.eyebrow)}</p><h2>{t(m.title)}</h2><p>{t(m.body)}</p><div><Action label={m.primaryLabel} to={m.primaryUrl} section="services_final" />{m.secondaryLabel && <Link className="btn btn-outline" to={safeServiceLink(m.secondaryUrl, '/traveler/itineraries')}>{t(m.secondaryLabel)}</Link>}</div></div></section>,
   }
   return <div className="services-page sp-page">{publicModules(content.modules).map((module) => <div key={module.id} data-service-module={module.id}>{t(render[module.id]?.(module))}</div>)}

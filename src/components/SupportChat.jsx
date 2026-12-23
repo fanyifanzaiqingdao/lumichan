@@ -120,9 +120,9 @@ export default function SupportChat({ initiallyOpen = false }) {
     } catch (e) { setError(e.name === 'AbortError' ? 'Connection timed out. Please retry your message.' : e.message); if (e.status === 404) forget(); return false }
     finally { inFlight.current = false; setBusy(false) }
   }
-  async function send(value = text, topic = '') {
-    if (!value.trim()) return
-    if (!draft.current || draft.current.text !== value || draft.current.topic !== topic) draft.current = { text: value, topic, request_id: messageId() }
+  async function send() {
+    if (!text.trim()) return
+    if (draft.current?.text !== text) draft.current = { text, request_id: messageId() }
     if (await run('message', draft.current)) { setText(''); draft.current = null }
   }
   if (!(pathname === '/' || pathname.startsWith('/traveler'))) return null
@@ -149,7 +149,6 @@ export default function SupportChat({ initiallyOpen = false }) {
           {t(chat?.messages.map(m => <div key={m.id} className={`lc-chat-message lc-chat-message--${m.role}`}><small>{t(({ assistant: 'Lumichan assistant', agent: 'Lumichan team', visitor: 'You', system: 'Conversation update' })[m.role])}</small><p><SupportMessageText text={m.body} /></p><time>{t(supportDate(m.created_at, getDateLocale()))}{t(" CST")}</time></div>))}
           {t(busy && <p role="status">{t("Sending…")}</p>)}
         </div>
-        {t(chat?.state === 'ai' && <div className="lc-chat-topics">{t([['services', 'Our services'], ['pricing', 'Starting prices'], ['planning-five-days', '5-day planning'], ['contact', 'Contact the team']].map(([id, label]) => <button key={id} disabled={busy} onClick={() => send(label, id)}>{t(label)}</button>))}</div>)}
         {t(chat && <div className="lc-chat-controls">
           {t(chat.state !== 'closed' && <>
             <section className="lc-chat-followup" aria-label={t('Email follow-up')}>
@@ -167,8 +166,9 @@ export default function SupportChat({ initiallyOpen = false }) {
                 <label>{t('Your email for a reply')}<input type="email" required autoComplete="email" maxLength={200} placeholder="you@example.com" value={email ?? chat.email ?? ''} onChange={e => setEmail(e.target.value)} /></label>
                 <button disabled={busy} type="submit">{t('Save email and wait for the team')}</button>
               </form>}
-              <p className="lc-chat-note">{t(chat.email ? 'You can leave this page. If a team reply remains unread, we will send an email reminder. Return in this browser to read and reply.' : 'Leave your email so we can notify you when a team reply remains unread. You can also wait here without an email.')}</p>
-              {chat.state !== 'ai' && <p className="lc-chat-note" role="status">{t('Your conversation is with the team. You can add more details below. Replies are handled during office hours.')}</p>}
+              <p className="lc-chat-note">{t(chat.email && !editingEmail
+                ? 'You can leave this page. If a team reply remains unread, we will send an email reminder. Return in this browser to read and reply.'
+                : 'Leave your email so we can notify you when a team reply remains unread. Replies are handled during office hours.')}</p>
             </section>
             <form className="lc-chat-composer" onSubmit={e => { e.preventDefault(); send() }}><textarea aria-label={t("Your message")} maxLength={2000} rows={2} placeholder={t("Your question…")} value={text} onChange={e => setText(e.target.value)} /><button type="submit" disabled={busy || !text.trim()} title={t("Send message")} aria-label={t("Send message")}><Send size={19} /></button></form>
           </>)}

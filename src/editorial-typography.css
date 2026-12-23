@@ -61,7 +61,14 @@
 .page .page-main .sp-page .sp-price>p { font-size: 11px; line-height: 1.4; }
 .page .page-main .sp-page .sp-service-panel h4 { font: 400 30px/1.1 var(--font-serif); }
 .page .page-main .sp-page .sp-service-panel :is(p,li) { font-size: 13px; line-height: 1.58; }
-.page .page-main .sp-page .sp-review-grid blockquote { line-height: 1.21; }
+.page .page-main .home .review-preview .review-card__body p,
+.page .page-main .sp-page .sp-review-grid blockquote {
+  font-size: clamp(20px, 1.6vw, 23px);
+  line-height: 1.3;
+  white-space: pre-line;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
 .page .page-main .jv-page { --v4-ink: #17241e; --v4-muted: #657068; font-size: 16px; line-height: 1.55; }
 .page .page-main .jv-page :is(h1,h2,h3) { line-height: 1.04; letter-spacing: -.043em; }
 .page .page-main .jv-page .jv-eyebrow { letter-spacing: .17em; }

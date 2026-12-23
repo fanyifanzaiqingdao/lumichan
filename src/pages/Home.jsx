@@ -14,7 +14,9 @@ import { Car, UserRound, Route, ChevronDown } from 'lucide-react'
 import { journeyPriceBadge, normalizeHomepage, publishedReviews, serviceImage } from '../lib/homepageContent.js'
 import './HomeBase.css'
 
-const ReviewPreview = lazy(() => import('../components/ReviewPreview.jsx'))
+const ReviewPreview = import.meta.env.DEV || import.meta.env.MODE === 'staging'
+  ? lazy(() => import('../components/ReviewPreview.jsx'))
+  : null
 
 function HeadingText({ text, accent }) {
   text = t(text)

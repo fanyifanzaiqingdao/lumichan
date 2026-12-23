@@ -300,7 +300,6 @@
   "已启用": "Enabled",
   "未启用": "Disabled",
   "已配置密钥（未检测连通性）": "API key configured (connection not tested)",
-  "未配置，使用快捷问题与人工接待": "Not configured; quick answers and human support remain available",
   "企业微信": "WeCom",
   "已配置（实际发送结果见会话）": "Configured (check conversation for delivery result)",
   "邮件发送": "Email delivery",
@@ -501,5 +500,6 @@
   "Our Approach": "Our Approach",
   "Experience more deeply.": "Experience more deeply.",
   "Explore all journeys": "Explore all journeys",
-  "展开详情图片": "Expanded detail image"
+  "展开详情图片": "Expanded detail image",
+  "未配置，可转人工客服": "Not configured. Human support is available."
 }

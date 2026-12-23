@@ -4,6 +4,10 @@ foreach (['你好啊'=>false,'我的退款'=>false,'不要转人工'=>false,'如
     if (support_wants_human($input)!==$expected) throw new RuntimeException('Routing failed: '.$input);
 }
 foreach (['greeting','no_match','consent_required','timeout','quota_exceeded'] as $reason) {
-    foreach ([true,false] as $zh) if (!support_auto_fallback($reason,$zh)) throw new RuntimeException('Missing reply');
+    foreach ([true,false] as $zh) {
+        $reply = support_auto_fallback($reason,$zh);
+        if (!$reply) throw new RuntimeException('Missing reply');
+        if (preg_match('/quick question|快捷问题/i', $reply)) throw new RuntimeException('Removed quick questions still referenced');
+    }
 }
 echo "PASS explicit handoff, negation, ordinary questions and bilingual fallback replies\n";
