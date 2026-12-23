@@ -30,6 +30,7 @@ try {
         if ($email!=='' && !filter_var($email,FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Invalid email');
         support_query('UPDATE support_conversations SET email=? WHERE id=?',[$email,$id]);
         if ($email!==$row['email']) support_query("UPDATE support_followups SET status='skipped' WHERE site_key=? AND conversation_id=? AND status<>'sending'",[support_notification_site(),$id]);
+        if ($email!=='') support_followup_register($id);
         db()->commit();
         api_json(200,['ok'=>true,'conversation'=>support_snapshot(support_conversation($id))]);
     }

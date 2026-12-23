@@ -9,12 +9,17 @@ function support_reopen(array $row, array $staff): void {
     support_query("UPDATE support_conversations SET state='human',assignee=?,updated_at=UTC_TIMESTAMP() WHERE id=?",[$staff['email'],$row['id']]);
     support_message($row['id'],'system',support_content_language($row['language'])==='zh'?'Lumichan 团队已重新接待此会话，你可以继续回复。AI 自动回复已暂停。':'The Lumichan team has reopened this conversation. You can reply here; automated replies are paused.');
 }
+// A staff reply can only schedule a reminder on the site where the visitor saved an email.
+// The conversation and staff inbox can be shared between sites.
+function support_followup_register(string $id): void {
+    support_query("INSERT INTO support_followups (site_key,conversation_id) VALUES (?,?) ON DUPLICATE KEY UPDATE conversation_id=conversation_id",[support_notification_site(),$id]);
+}
 function support_followup_queue(string $id): void {
     $last=(int)support_query("SELECT MAX(id) FROM support_messages WHERE conversation_id=? AND role='agent'",[$id])->fetchColumn();
     if (!$last) return;
-    support_query("INSERT INTO support_followups (site_key,conversation_id,message_id,status,due_at) VALUES (?,?,?,'pending',DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 MINUTE)) ON DUPLICATE KEY UPDATE
+    support_query("UPDATE support_followups SET
         due_at=IF(status='pending',due_at,GREATEST(DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 MINUTE),COALESCE(DATE_ADD(last_sent_at,INTERVAL 10 MINUTE),UTC_TIMESTAMP()))),
-        message_id=GREATEST(message_id,VALUES(message_id)),status='pending',attempts=0",[support_notification_site(),$id,$last]);
+        message_id=GREATEST(message_id,?),status='pending',attempts=0 WHERE site_key=? AND conversation_id=?",[$last,support_notification_site(),$id]);
 }
 function support_followup_seen(string $id,int $seen): void {
     // A caller cannot acknowledge future/foreign/non-agent message IDs.

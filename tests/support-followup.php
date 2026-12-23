@@ -25,7 +25,12 @@ try{
  support_reopen(row(),$staff);check(row()['state']==='human' && row()['assignee']===$staff['email'],'reopen claims and pauses AI');
  $count=support_query('SELECT COUNT(*) FROM support_messages WHERE conversation_id=?',[$id])->fetchColumn();support_reopen(row(),$staff);
  check(support_query('SELECT COUNT(*) FROM support_messages WHERE conversation_id=?',[$id])->fetchColumn()===$count,'reopen retry creates no duplicate event');
- $mid=reply();support_followup_send($id,$send);check(!$calls,'initial read grace');
+ support_followup_register($id);
+ $site='https://lumichan.com.cn';
+ support_message($id,'agent','Reply from a different site');support_followup_queue($id);
+ check(!job(),'a reply cannot enroll an email saved on another site');
+ $site='https://test.lumichan.com.cn';
+ $mid=reply();support_followup_register($id);check(job()['status']==='pending','saving the same email cannot reset a pending reminder');support_followup_send($id,$send);check(!$calls,'initial read grace');
  support_followup_seen($id,$mid+999);check(job()['seen_id']===0,'cannot mark a future message read');
  support_followup_seen($id,$mid);due();support_followup_send($id,$send);check(!$calls && job()['status']==='read','online seen suppresses email');
  reply();due();support_followup_send($id,$send);support_followup_send($id,$send);check(count($calls)===1 && job()['status']==='sent','unread reply emails once');
