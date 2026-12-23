@@ -1,3 +1,4 @@
+import { SITE } from '../config/site.js'
 import { href } from '../i18n/router.jsx'
 import { getLanguage, getDateLocale, t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
@@ -21,8 +22,8 @@ const replyReasons = {
 }
 const unavailableReply = ['AI is temporarily unavailable. You can continue with automated support.', 'AI 暂时无法使用，会话仍保留自动咨询，可继续提问。']
 const KEY = 'lumichan-support-v1'
-const EMAIL = 'jin.lu@lumichan.com.cn'
-const states = { ai: 'Automated support', waiting: 'Waiting for the team', human: 'Team conversation', closed: 'Conversation closed' }
+const EMAIL = SITE.contactEmail
+const states = { ai: 'Automated support', human: 'Team conversation', closed: 'Conversation closed' }
 function readSession() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY))
@@ -93,6 +94,7 @@ export default function SupportChat({ initiallyOpen = false }) {
     if (!visible) return
     panel.current?.querySelector('button')?.focus()
     function keys(e) {
+      if (document.querySelector('dialog[open]')) return
       if (e.key === 'Escape') { setOpen(false); setTimeout(() => launcher.current?.focus(), 0) }
       if (e.key !== 'Tab') return
       const items = [...panel.current.querySelectorAll('button:not(:disabled),a,input,textarea,summary')].filter(el => el.getClientRects().length)
@@ -129,8 +131,21 @@ export default function SupportChat({ initiallyOpen = false }) {
   return <div className="lc-chat">
     {t(!open && <button ref={launcher} className="lc-chat-launcher" aria-label={t("Chat with Lumichan")} title={t("Chat with Lumichan")} onClick={() => setOpen(true)}><MessageCircle size={24} /><span>{t("Ask Lumichan")}</span></button>)}
     {t(open && <section ref={panel} className="lc-chat-panel" role="dialog" aria-label={t("Lumichan travel support")}>
-      <header className="lc-chat-header"><div><strong>{t("LUMICHAN")}</strong><span>{t(chat ? states[chat.state] : 'A little local guidance')}</span></div><button title={t("Close chat")} aria-label={t("Close chat")} onClick={() => { setOpen(false); setTimeout(() => launcher.current?.focus(), 0) }}><X size={21} /></button></header>
-      <div className="lc-chat-hours">{t("Mon–Fri 08:30–16:00 · Sat–Sun 09:00–13:00")}<br />{t("China time (UTC+8)")}{t(settings && <span>{t(settings.office_open ? 'Within office hours' : 'Outside office hours')}</span>)}</div>
+      <header className="lc-chat-header">
+        <div className="lc-chat-title">
+          <strong>{t("LUMICHAN")}</strong>
+          {!chat && <span>{t('A little local guidance')}</span>}
+          {chat && states[chat.state] && <span>{t(states[chat.state])}</span>}
+        </div>
+        <div className="lc-chat-hours">
+          <div>{t("Mon–Fri 08:30–16:00 · Sat–Sun 09:00–13:00")}</div>
+          <div className="lc-chat-zone">
+            {t("China time (UTC+8)")}
+            {settings && <span>{t(settings.office_open ? 'Within office hours' : 'Outside office hours')}</span>}
+          </div>
+        </div>
+        <button title={t("Close chat")} aria-label={t("Close chat")} onClick={() => { setOpen(false); setTimeout(() => launcher.current?.focus(), 0) }}><X size={21} /></button>
+      </header>
       {replyInfo && <p className="lc-chat-note" role="status">{(replyReasons[replyInfo.reason] || unavailableReply)[getLanguage().startsWith('zh') ? 1 : 0]}</p>}
       {t(error && <p className="lc-chat-error" role="alert">{t(error)}</p>)}
       {t(!session ? <div className="lc-chat-welcome">
@@ -150,7 +165,14 @@ export default function SupportChat({ initiallyOpen = false }) {
           {t(busy && <p role="status">{t("Sending…")}</p>)}
         </div>
         {t(chat && <div className="lc-chat-controls">
-          {t(chat.state !== 'closed' && <>
+          {chat.state !== 'closed' && (
+            <form className="lc-chat-composer" onSubmit={e => { e.preventDefault(); send() }}><textarea aria-label={t("Your message")} maxLength={2000} rows={2} placeholder={t("Your question…")} value={text} onChange={e => setText(e.target.value)} /><button type="submit" disabled={busy || !text.trim()} title={t("Send message")} aria-label={t("Send message")}><Send size={19} /></button></form>
+          )}
+          {t(chat.state === 'closed' && <button className="lc-chat-primary" onClick={forget}><RotateCw size={16} />{t("Start a new conversation")}</button>)}
+          <div className="lc-chat-tools"><button disabled={busy || chat.state !== 'ai'} onClick={() => run('handoff')}><UserRound size={15} />{t("Human support")}</button><button disabled={busy} title={t("Delete this conversation")} aria-label={t("Delete this conversation")} onClick={() => { if (confirm(t('Permanently delete this conversation and your saved contact details?'))) run('delete') }}><Trash2 size={16} /></button></div>
+          {t((chat.state === 'waiting' || chat.state === 'human') && <p className="lc-chat-note">{t("Replies appear here. Keep this chat open or return on this browser. For email support: ")}<a href={`mailto:${EMAIL}`}>{t(EMAIL)}</a>.</p>)}
+          <small className="lc-chat-expiry">{t("Scheduled deletion: ")}{t(supportDate(chat.expires_at, getDateLocale()))}{t(" CST")}</small>
+          {chat.state !== 'closed' && (
             <section className="lc-chat-followup" aria-label={t('Email follow-up')}>
               <strong><Mail size={15} />{t(chat.state === 'ai' ? 'Prefer a reply from our team?' : 'Waiting for a team reply')}</strong>
               {chat.email && !editingEmail ? <div>
@@ -163,19 +185,14 @@ export default function SupportChat({ initiallyOpen = false }) {
                 setEmail(null); setEditingEmail(false)
                 if (chat.state === 'ai') await run('handoff')
               }}>
-                <label>{t('Your email for a reply')}<input type="email" required autoComplete="email" maxLength={200} placeholder="you@example.com" value={email ?? chat.email ?? ''} onChange={e => setEmail(e.target.value)} /></label>
+                <input aria-label={t('Your email for a reply')} type="email" required autoComplete="email" maxLength={200} placeholder="you@example.com" value={email ?? chat.email ?? ''} onChange={e => setEmail(e.target.value)} />
                 <button disabled={busy} type="submit">{t('Save email and wait for the team')}</button>
               </form>}
               <p className="lc-chat-note">{t(chat.email && !editingEmail
                 ? 'You can leave this page. If a team reply remains unread, we will send an email reminder. Return in this browser to read and reply.'
                 : 'Leave your email so we can notify you when a team reply remains unread. Replies are handled during office hours.')}</p>
             </section>
-            <form className="lc-chat-composer" onSubmit={e => { e.preventDefault(); send() }}><textarea aria-label={t("Your message")} maxLength={2000} rows={2} placeholder={t("Your question…")} value={text} onChange={e => setText(e.target.value)} /><button type="submit" disabled={busy || !text.trim()} title={t("Send message")} aria-label={t("Send message")}><Send size={19} /></button></form>
-          </>)}
-          {t(chat.state === 'closed' && <button className="lc-chat-primary" onClick={forget}><RotateCw size={16} />{t("Start a new conversation")}</button>)}
-          <div className="lc-chat-tools"><button disabled={busy || chat.state !== 'ai'} onClick={() => run('handoff')}><UserRound size={15} />{t("Human support")}</button><button disabled={busy} title={t("Delete this conversation")} aria-label={t("Delete this conversation")} onClick={() => { if (confirm(t('Permanently delete this conversation and your saved contact details?'))) run('delete') }}><Trash2 size={16} /></button></div>
-          {t((chat.state === 'waiting' || chat.state === 'human') && <p className="lc-chat-note">{t("Replies appear here. Keep this chat open or return on this browser. For email support: ")}<a href={`mailto:${EMAIL}`}>{t(EMAIL)}</a>.</p>)}
-          <small className="lc-chat-expiry">{t("Scheduled deletion: ")}{t(supportDate(chat.expires_at, getDateLocale()))}{t(" CST")}</small>
+          )}
         </div>)}
       </>)}
     </section>)}

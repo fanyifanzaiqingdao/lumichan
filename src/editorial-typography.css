@@ -32,7 +32,13 @@
 .page .page-main .home .journey-card p { line-height: 1.55; }
 .page .page-main .home .home-why__items h3 { line-height: 1.06; letter-spacing: -.02em; }
 .page .page-main .home .home-why__items p { line-height: 1.5; }
-.page .page-main .home .review-card__body p { font: 400 25px/1.19 var(--font-serif); }
+.page .page-main .home .review-excerpt,
+.page .page-main .home .review-dialog p {
+  font: 400 clamp(16px, 1.4vw, 18px)/1.5 "Lumichan DM Sans", var(--font-sans);
+  letter-spacing: normal;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 .page .page-main .home .faq-item h3 button { font: 400 24px/1.16 var(--font-serif); letter-spacing: 0; }
 .page .page-main .home .faq-item>div p { font-size: 12.5px; line-height: 1.58; }
 .page .page-main .home .service-feature__photo-title h3 { letter-spacing: -.055em; }
@@ -61,7 +67,6 @@
 .page .page-main .sp-page .sp-price>p { font-size: 11px; line-height: 1.4; }
 .page .page-main .sp-page .sp-service-panel h4 { font: 400 30px/1.1 var(--font-serif); }
 .page .page-main .sp-page .sp-service-panel :is(p,li) { font-size: 13px; line-height: 1.58; }
-.page .page-main .home .review-preview .review-card__body p,
 .page .page-main .sp-page .sp-review-grid blockquote {
   font-size: clamp(20px, 1.6vw, 23px);
   line-height: 1.3;
@@ -118,8 +123,6 @@
   .page .page-main .jv-detail .jv-know .jv-heading h2 { font-size: 52px; }
   .page .page-main .jv-detail .jv-know-grid h3 { font-size: 27px; }
   .page .page-main .jv-detail .jv-story h2 { font-size: clamp(38px,3.65vw,54px); }
-  .page .page-main .jv-detail[data-journey="deep-cultural-journey"] #journey-experiences>.jv-heading h2 { font-size: 60px; }
-  .page .page-main .jv-detail[data-journey="deep-cultural-journey"] .jv-story h2 { font-size: 66px; }
   .page .page-main .about-page .about-hero h1 { font-size: 105px; line-height: .9; }
   .page .page-main .about-page .about-vision h2 { font-size: 58px; line-height: .99; }
   .page .page-main .about-page .about-team__head h2 { font-size: 69px; line-height: .98; }

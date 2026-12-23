@@ -5,6 +5,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
 import { homeGalleryPhoto } from '../lib/galleryPhotos.js'
 import SoftImage from '../components/SoftImage.jsx'
+import HomeReviewCard from '../components/HomeReviewCard.jsx'
 import HomePlanningCard from '../components/HomePlanningCard.jsx'
 import defaultHomepage from '../data/homepage.js'
 import { track } from '../lib/analytics.js'
@@ -34,7 +35,7 @@ function HeroTitle({ text }) {
   const translated = String(t(text))
   const standard = translated.replace(/\s+/g, ' ').trim()
   if (/^Explore China More Deeply\.\s*Travel With Confidence\.?$/i.test(standard)) {
-    return <><span>Explore China</span><span>More Deeply.</span><em><span>Travel With</span><span>Confidence.</span></em></>
+    return <><span>Explore China</span>{' '}<span>More Deeply.</span>{' '}<em><span>Travel With</span>{' '}<span>Confidence.</span></em></>
   }
   return <SentenceLines text={text} />
 }
@@ -43,19 +44,6 @@ function SentenceLines({ text }) {
   return String(t(text)).split(/\n+|(?<=[.!?])\s+/).map((line, index) => (
     <span className="sentence-line" key={index}>{t(index > 0 && ' ')}{t(line)}</span>
   ))
-}
-
-function ReviewQuote({ item }) {
-  const [expanded, setExpanded] = useState(false)
-  const long = item.quote.length > 280
-  return <blockquote>
-    <SoftImage src={item.image} alt={t(item.imageAlt)} style={{ objectPosition: item.imageFocalPoint || '50% 50%' }} loading="lazy" width={1600} height={1000} />
-    <div className="review-card__body">
-    <p>“{t(long && !expanded ? `${item.quote.slice(0, 277)}…` : item.quote)}”</p>
-    {long && <button type="button" className="review-expand" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{t(expanded ? 'Show less' : 'Read more')}</button>}
-    <footer>{t(item.guestDisplayName)} · {t(item.tripContext)}</footer>
-    </div>
-  </blockquote>
 }
 
 export default function Home() {
@@ -81,16 +69,6 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
-    const seo = content.seo || defaultHomepage.seo
-    if (seo.title) document.title = t(seo.title)
-    for (const [selector, value] of [
-      ['meta[name="description"]', seo.description],
-      ['meta[property="og:title"]', seo.title],
-      ['meta[property="og:description"]', seo.description],
-    ]) {
-      const element = document.head.querySelector(selector)
-      if (element && value) element.setAttribute('content', t(value))
-    }
     const script = document.createElement('script')
     script.type = 'application/ld+json'
     script.textContent = JSON.stringify({
@@ -152,7 +130,7 @@ export default function Home() {
                 <div className="journey-card__body">
                   <h3 className="font-serif">{t(journey.title)}</h3>
                   <p>{t(journey.summary)}</p>
-                  <div className="journey-card__tags">{safeList(journey.tags, []).map((tag) => <span key={tag}>{t(tag)}</span>)}</div>
+                  <div className="journey-card__tags">{safeList(journey.tags, []).map((tag, i) => <span key={tag}>{journey.slug === 'deep-cultural-journey' && i > 0 && '· '}{t(tag)}</span>)}</div>
                   {journey.showHomepagePrice === true && journey.priceApproved && journey.price && journey.groupBasis && !/\[|placeholder|RMB\s*[—-]/i.test(`${journey.price} ${journey.groupBasis}`) ? (
                     <div className="journey-card__price"><strong>{t(journey.price)}</strong><small>{t(journey.groupBasis)}</small></div>
                   ) : null}
@@ -244,12 +222,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-reviews section section-pad" id="reviews" aria-labelledby="reviews-heading">
+      {(reviews.length > 0 || ReviewPreview) && <section className="home-reviews section section-pad" id="reviews" aria-labelledby="reviews-heading">
         <div className="section-head"><p className="eyebrow">{t(copy.reviews.eyebrow)}</p><h2 id="reviews-heading" className="font-serif"><HeadingText text={copy.reviews.title} accent="Stay With You." /></h2><p>{t(copy.reviews.intro)}</p></div>
         {reviews.length > 0
-          ? <div className="review-grid">{reviews.map((item) => <ReviewQuote key={item.id} item={item} />)}</div>
-          : ReviewPreview ? <Suspense fallback={null}><ReviewPreview /></Suspense> : <p className="home-review-empty">{t("Traveler stories will appear here once their sources and photo permissions have been verified.")}</p>}
-      </section>
+          ? <div className="review-grid">{reviews.map(item => (
+              <HomeReviewCard key={item.id} text={t(item.quote)}
+                image={{ src: item.image, alt: item.imageAlt, focalPoint: item.imageFocalPoint }}
+                byline={t(item.guestDisplayName) + ' · ' + t(item.tripContext)} />
+            ))}</div>
+          : <Suspense fallback={null}><ReviewPreview /></Suspense>}
+      </section>}
 
       <section className="home-faq section-pad" id="faq">
         <div className="section">

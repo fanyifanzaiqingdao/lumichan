@@ -10,7 +10,7 @@ const JOURNEYS = {
   'western-sichuan-private-road-trip': 'Western Sichuan Road Trip',
   'deep-cultural-journey': 'Heritage Journey',
 }
-const journeySource = (value) => ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/about', '/journeys'].includes(value) || /^\/journeys\/(cultural-gateway|western-sichuan-private-road-trip|deep-cultural-journey)$/.test(value || '') ? value : '/traveler'
+const journeySource = (value) => ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/services/educational-tours', '/traveler/about', '/journeys'].includes(value) || /^\/journeys\/(cultural-gateway|western-sichuan-private-road-trip|deep-cultural-journey)$/.test(value || '') ? value : '/traveler'
 const CONTACTS = ['Email', 'Ins', 'WeChat']
 
 function ErrorText({ message, field }) {

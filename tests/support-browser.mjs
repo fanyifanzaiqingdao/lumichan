@@ -36,7 +36,7 @@ try {
   await visitor.getByLabel('Your email for a reply').fill('browser-test@example.com')
   await visitor.getByRole('button',{name:'Save email and wait for the team',exact:true}).click()
   await visitor.getByText('browser-test@example.com',{exact:true}).waitFor()
-  await visitor.getByText('Waiting for the team',{exact:true}).waitFor()
+  await visitor.getByText('Waiting for a team reply',{exact:true}).waitFor()
   await staff.goto(base+'/support')
   await staff.getByRole('link',{name:'使用现有管理员账号登录'}).click()
   await staff.locator('input[type=password]').fill(process.env.SUPPORT_TEST_ADMIN_PASSWORD)

@@ -9,5 +9,9 @@ export function journeyInquiry(journey, sourcePage = journeyPath(journey?.slug))
 }
 export const ordered = list => [...(list || [])].sort((a,b) => (a.order || 0) - (b.order || 0))
 export function usableJourneysPage(page) {
-  return page?.schemaVersion === 1 && Array.isArray(page.journeys) && page.landing && Array.isArray(page.landing.hero) && Array.isArray(page.landing.featured) && Array.isArray(page.landing.moods) && page.journeys.every(j => JOURNEY_SLUGS.includes(j.slug) && j.hero && j.intro && j.experience?.items && j.gallery?.items && j.story && j.cta && j.goodToKnow)
+  return page?.schemaVersion === 1 && Array.isArray(page.journeys) && page.landing && Array.isArray(page.landing.hero) && Array.isArray(page.landing.featured) && Array.isArray(page.landing.moods) && page.journeys.every(j =>
+    JOURNEY_SLUGS.includes(j.slug) && j.hero && j.story && j.cta && Array.isArray(j.goodToKnow) && Array.isArray(j.experience?.items) &&
+    (j.slug === 'deep-cultural-journey' && j.detailHero
+      ? j.experience.items.length === 4 && j.experience.items.every(item => item.slides?.length && Array.isArray(item.paragraphs))
+      : j.intro && j.gallery?.items))
 }

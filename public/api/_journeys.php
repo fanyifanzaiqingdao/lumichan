@@ -29,7 +29,48 @@ function journeys_record(): array {
         }
     }
     unset($journey);
-    return ['page'=>sample_copy_upgrade($page, 'journeys'), 'revision'=>(int)$row['revision']];
+    $page = journeys_upgrade_heritage(sample_copy_upgrade($page, 'journeys'), $seed);
+    return ['page'=>journeys_upgrade_seo($page, $seed), 'revision'=>(int)$row['revision']];
+}
+
+// Match the old sample defaults by slug so that editor-written SEO is retained.
+function journeys_upgrade_seo(array $page, array $seed): array {
+    if (($page['seoRevision'] ?? 0) >= $seed['seoRevision']) return $page;
+    $defaults = array_column($seed['journeys'], null, 'slug');
+    $sample = json_decode(file_get_contents(__DIR__.'/data/sample-copy-v4.json'), true, 64, JSON_THROW_ON_ERROR);
+    $legacy = [];
+    foreach ($sample['pages']['journeys'] as $op) {
+        $path = $op['path'];
+        if (($path[0] ?? '') === 'journeys' && in_array($path[2] ?? '', ['seoTitle','seoDescription'], true)) {
+            $legacy[$path[1]['value']][$path[2]] = $op['value'];
+        }
+    }
+    foreach ($page['journeys'] as $index => $journey) {
+        $slug = $journey['slug'];
+        if (!isset($defaults[$slug])) continue;
+        foreach (['seoTitle','seoDescription'] as $key) {
+            $old = $journey[$key] ?? '';
+            if ($old === '' || $old === ($legacy[$slug][$key] ?? null) ||
+                ($slug === 'deep-cultural-journey' && $key === 'seoDescription' &&
+                 $old === 'Discover Daoist traditions, heritage crafts, Chinese medicine and your family roots through personalized experiences.')) {
+                $page['journeys'][$index][$key] = $defaults[$slug][$key];
+            }
+        }
+    }
+    $page['seoRevision'] = $seed['seoRevision'];
+    return $page;
+}
+// The old six-stop itinerary used a shared cover. Keep the card and publication
+// state intact when switching to the four-topic template. Only a CMS save persists it.
+function journeys_upgrade_heritage(array $page, array $seed): array {
+    foreach ($page['journeys'] as $index => $journey) {
+        if ($journey['slug'] !== 'deep-cultural-journey' || isset($journey['detailHero'])) continue;
+        foreach ($seed['journeys'] as $new) {
+            if ($new['slug'] !== $journey['slug']) continue;
+            $page['journeys'][$index] = array_intersect_key($journey, array_flip(['title','hero','status'])) + $new;
+        }
+    }
+    return $page;
 }
 function journeys_load(): array { return journeys_record()['page']; }
 function journeys_save(array $page, int $revision): bool {
@@ -66,13 +107,39 @@ function journeys_validate(array $page): ?string {
         foreach($l['hero'] as $m)$media($m);if(isset($l['finalImage']))$media($l['finalImage']);
         $slugs=['cultural-gateway','western-sichuan-private-road-trip','deep-cultural-journey'];$seen=[];
         foreach($list($page['journeys']??null) as $j){
-            $fields($j,'slug title eyebrow subtitle body seoTitle seoDescription status inquiryJourneyId');
+            $fields($j,'slug title eyebrow body seoTitle seoDescription status inquiryJourneyId');
             foreach(['featuredBody','goodToKnowTitle'] as $key)if(array_key_exists($key,$j))$text($j[$key]);
             if(!in_array($j['slug'],$slugs,true)||in_array($j['slug'],$seen,true)||!in_array($j['status'],['draft','published'],true))throw new Exception('Invalid slug or status');$seen[]=$j['slug'];
             if($j['inquiryJourneyId']!==$j['slug'])throw new Exception('Inquiry ID must equal slug');
             $publishing=$j['status']==='published';
             if(isset($j['finalImage']))$media($j['finalImage']);
-            $media($j['hero']??null);$fields($j['intro']??null,'eyebrow title');$strings($j['intro']['paragraphs']??null);$strings($j['intro']['regionCues']??null);
+            $media($j['hero']??null);
+            if ($j['slug'] === 'deep-cultural-journey' && isset($j['detailHero'])) {
+                $fields($j, 'featuredBody ctaLabel goodToKnowTitle');
+                $media($j['detailHero']);
+                $topics = ['daoist-culture', 'heritage-crafts', 'chinese-medicine', 'family-roots'];
+                $items = $list($j['experience']['items'] ?? null);
+                if (count($items) !== 4) throw new Exception('Incorrect experience count');
+                foreach ($items as $item) {
+                    $fields($item, 'topic title navLabel ctaLabel');
+                    $key = array_search($item['topic'], $topics, true);
+                    if ($key === false || !is_int($item['order'] ?? null) || $item['order'] < 0) throw new Exception('Invalid heritage topic');
+                    unset($topics[$key]);
+                    $strings($item['paragraphs'] ?? null);
+                    $slides = $list($item['slides'] ?? null);
+                    if (!$slides) throw new Exception('Image source and alt required');
+                    foreach ($slides as $slide) $media($slide);
+                }
+                $fields($j['story'] ?? null, 'title eyebrow body ctaLabel');
+                $gtk = $list($j['goodToKnow'] ?? null);
+                if (!in_array(count($gtk), [4,5], true)) throw new Exception('Incorrect good-to-know count');
+                foreach ($gtk as $item) $fields($item, 'title body');
+                $fields($j['cta'] ?? null, 'title primaryLabel');
+                $strings($j['cta']['paragraphs'] ?? null);
+                continue;
+            }
+            $fields($j,'subtitle');
+            $fields($j['intro']??null,'eyebrow title');$strings($j['intro']['paragraphs']??null);$strings($j['intro']['regionCues']??null);
             if(isset($j['travelInformation']))$strings($j['travelInformation']);
             $gateway=$j['slug']==='cultural-gateway';$fields($j['experience']??null,'eyebrow title body');$items=$list($j['experience']['items']??null);
             if($gateway ? !in_array(count($items),[3,4],true) : count($items)!==6)throw new Exception('Incorrect experience count');

@@ -3,11 +3,11 @@ import SoftImage from '../components/SoftImage.jsx'
 import { publicContent } from '../lib/publicContent.js'
 import { t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from '../i18n/router.jsx'
+import { Link, Navigate, useLocation } from '../i18n/router.jsx'
 import { Users, Compass, CarFront, ShieldCheck, Headphones, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import defaultHomepage from '../data/homepage.js'
 import { normalizeHomepage } from '../lib/homepageContent.js'
-import { normalizeServicesPage, safeServiceLink, servicesPreview, visibleServiceMedia } from '../lib/servicesPage.js'
+import { normalizeServicesPage, serviceModules, safeServiceLink, servicesPreview, visibleServiceMedia } from '../lib/servicesPage.js'
 import BookingPolicy from '../components/BookingPolicy.jsx'
 import { track } from '../lib/analytics.js'
 import './Services.css'
@@ -17,14 +17,6 @@ const serviceKinds = {
   'road-trip': 'Independent small-group travel',
   signature: 'Elevated private travel',
   education: 'Learn together',
-}
-
-// Older published layouts still include the retired sections and put pricing first.
-function publicModules(modules) {
-  const visible = modules.filter(m => m.visible && m.id !== 'why' && m.id !== 'idea')
-  const pricing = visible.find(m => m.id === 'pricing')
-  if (!pricing || !visible.some(m => m.id === 'vehicles')) return visible
-  return visible.filter(m => m !== pricing).flatMap(m => m.id === 'vehicles' ? [m, pricing] : [m])
 }
 
 function ServiceSummary({ service, number }) {
@@ -44,8 +36,15 @@ function ServiceSummary({ service, number }) {
 const vehicleIcons = [CarFront, Users, ShieldCheck, Headphones]
 const icons = (list, index) => { const Icon = list[index % list.length]; return <Icon aria-hidden="true" strokeWidth={1.5} /> }
 
+// Use the supplied gallery photograph in place of its old illustration.
+function servicePhoto(image) {
+  if (!image || image.published === false) return null
+  const photo = galleryMedia(image)
+  return photo !== image ? photo : visibleServiceMedia(image)
+}
+
 function ServiceImage({ image, className = '', eager = false, sizes = '(min-width: 768px) min(46vw, 610px), 100vw' }) {
-  const media = galleryMedia(visibleServiceMedia(image))
+  const media = servicePhoto(image)
   if (!media) return <div className={'sp-image-empty ' + className} aria-hidden="true"><Compass /></div>
   return <div className={'sp-image ' + className}>
     <SoftImage src={media.src} srcSet={media.srcSet} sizes={sizes} mobileSrc={media.mobileSrc} alt={t(media.alt)} style={{ objectPosition: media.focalPoint }} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
@@ -64,7 +63,37 @@ function Action({ label = 'Plan My Journey', to = '/traveler/contact', section, 
   return <Link to={href} className={'btn btn-gold ' + className} onClick={() => track('cta_click', { label, destination: href, section })}>{t(label)} <span aria-hidden="true">↗</span></Link>
 }
 
-export default function Services() {
+function Education({ service }) {
+  if (!service?.visible) return <Navigate to="/traveler/services" replace />
+  return <div className="services-page sp-page study-page">
+    <section className="sp-hero" aria-labelledby="study-title">
+      <ServiceImage image={service.image} className="sp-hero-image" sizes="100vw" eager />
+      <div className="sp-container sp-hero-copy">
+        <p className="eyebrow">{t('Learn together')}</p>
+        <h1 id="study-title">{t('China Educational Tours')}</h1>
+        <p className="sp-lead">{t(service.subtitle)}</p>
+        <div className="sp-hero-actions">
+          <Action label={service.ctaLabel} to="/traveler/contact?service=education" section="education" />
+        </div>
+      </div>
+    </section>
+    <section className="sp-section sp-container study-program">
+      <div>
+        <p className="eyebrow">{t('China Study Tours')}</p>
+        <h2>{t(service.title)}</h2>
+        <p>{t(service.experienceBody)}</p>
+        <p>{t(service.inclusionNote)}</p>
+      </div>
+      <div>
+        <h3>{t("What's included")}</h3>
+        <ul>{service.included.map(item => <li key={item}>{t(item)}</li>)}</ul>
+        <Link to="/traveler/services#educational-cultural-journeys">← {t('Services')}</Link>
+      </div>
+    </section>
+  </div>
+}
+
+export default function Services({ educationOnly = false }) {
   const [content, setContent] = useState(() => normalizeServicesPage())
   const [home, setHome] = useState(defaultHomepage)
   const [previewReviews, setPreviewReviews] = useState([])
@@ -80,9 +109,7 @@ export default function Services() {
     if (import.meta.env.DEV || import.meta.env.MODE === 'staging') import('../data/guestReviews.js').then(({ serviceReviews }) => {
       if (!controller.signal.aborted) setPreviewReviews(serviceReviews)
     })
-    const previousTitle = document.title
-    document.title = t('Travel Services | Lumichan')
-    return () => { controller.abort(); document.title = previousTitle }
+    return () => controller.abort()
   }, [])
   useEffect(() => {
     // Preserve existing links from homepage and older shared URLs.
@@ -97,7 +124,7 @@ export default function Services() {
     element.showModal()
     return () => { element.close(); document.body.style.overflow = overflow; opener.current?.focus() }
   }, [fullImage])
-  const galleryImages = content.gallery.filter(image => visibleServiceMedia(image))
+  const galleryImages = content.gallery.filter(servicePhoto)
   const galleryPages = galleryImages.length > 3 ? [galleryImages.slice(0, Math.ceil(galleryImages.length / 2)), galleryImages.slice(Math.ceil(galleryImages.length / 2))] : [galleryImages]
   const activeGalleryPage = Math.min(galleryPage, galleryPages.length - 1)
   function moveGallery(direction) {
@@ -105,6 +132,8 @@ export default function Services() {
   }
   const [expandedService, setExpandedService] = useState(null)
   const reviews = content.reviews.length ? content.reviews : servicesPreview ? previewReviews : []
+  const program = content.services.find(service => service.id === 'education')
+  if (educationOnly) return <Education service={program} />
   const render = {
     hero: (m) => <section className="sp-hero" aria-labelledby="sp-title">
       <ServiceImage image={m.image} className="sp-hero-image" sizes="100vw" eager />
@@ -130,10 +159,10 @@ export default function Services() {
     })}</div><p className="sp-note sp-price-note">{t(m.note.replace(/USD (?:99|299|699)\b/g, (amount) => {
       const id = { 'USD 99':'planning', 'USD 299':'road-trip', 'USD 699':'signature' }[amount]
       return (home.services.find((service) => service.id === id)?.price || amount).replace(/^From\s+/i, '')
-    }))}</p><p className="sp-education">{t("Planning an educational or cultural group journey? ")}<Link to="/traveler/contact?service=education">{t("Discuss a tailored program →")}</Link></p></div></section>,
+    }))}</p>{program?.visible && <p className="sp-education">{t("Planning an educational or cultural group journey? ")}<Link to="/traveler/services/educational-tours">{t('China Study Tours')} →</Link></p>}</div></section>,
     pricing: (m) => <section className="sp-section sp-pricing"><div className="sp-container"><SectionHead module={m} centered /><ol className="sp-four-grid sp-pricing-steps">{m.items.map((item, i) => <li key={i}><span className="sp-step-icon">{String(i + 1).padStart(2, '0')}</span><h3>{t(item.title)}</h3><p>{t(item.body)}</p></li>)}</ol>{m.stripTitle && <div className="sp-direct"><div><ShieldCheck aria-hidden="true" /><div><strong>{t(m.stripTitle)}</strong><p>{t(m.stripBody)}</p></div></div><Action label={m.ctaLabel} to={m.ctaUrl} section="pricing" /></div>}</div></section>,
     vehicles: (m) => <section className="sp-section sp-vehicles"><div className="sp-container"><SectionHead module={m} centered /><div className="sp-four-grid sp-vehicle-points">{m.points.map((point, i) => <div key={point}>{t(icons(vehicleIcons, i))}<span>{t(point)}</span></div>)}</div><div className="sp-gallery-wrap"><button type="button" className="sp-gallery-arrow is-prev" aria-label={t("Previous vehicle images")} disabled={activeGalleryPage === 0} onClick={() => moveGallery(-1)}><ChevronLeft /></button><div className="sp-gallery sp-gallery--paged" tabIndex={0} role="region" aria-label={t("Vehicle and journey images")} onKeyDown={(event) => { if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); moveGallery(event.key === 'ArrowLeft' ? -1 : 1) } }}>{galleryPages[activeGalleryPage].map((image, i) => <ServiceImage key={i} image={image} />)}</div><button type="button" className="sp-gallery-arrow is-next" aria-label={t("Next vehicle images")} disabled={activeGalleryPage === galleryPages.length - 1} onClick={() => moveGallery(1)}><ChevronRight /></button><span className="sp-gallery-page" role="status" aria-live="polite">{activeGalleryPage + 1} / {galleryPages.length}</span></div><p className="sp-note">{t(m.note)}</p></div></section>,
-    reviews: (m) => <section className="sp-section sp-reviews"><div className="sp-container">
+    reviews: (m) => reviews.length > 0 && <section className="sp-section sp-reviews"><div className="sp-container">
       <SectionHead module={m.eyebrow === 'Guest reviews / illustrative preview' ? { ...m, eyebrow: 'Guest reviews' } : m} />
       <div className="sp-review-grid">{reviews.map((review, i) => (
         <article key={i}>
@@ -147,11 +176,10 @@ export default function Services() {
           </div>
         </article>
       ))}</div>
-      {!reviews.length && !servicesPreview && <p className="sp-review-empty">{t(m.emptyText)}</p>}
     </div></section>,
     final: (m) => <section className="sp-section sp-final"><div className="sp-container"><p className="eyebrow">{t(m.eyebrow)}</p><h2>{t(m.title)}</h2><p>{t(m.body)}</p><div><Action label={m.primaryLabel} to={m.primaryUrl} section="services_final" />{m.secondaryLabel && <Link className="btn btn-outline" to={safeServiceLink(m.secondaryUrl, '/traveler/itineraries')}>{t(m.secondaryLabel)}</Link>}</div></div></section>,
   }
-  return <div className="services-page sp-page">{publicModules(content.modules).map((module) => <div key={module.id} data-service-module={module.id}>{t(render[module.id]?.(module))}</div>)}
+  return <div className="services-page sp-page">{serviceModules(content.modules).map((module) => <div key={module.id} data-service-module={module.id}>{t(render[module.id]?.(module))}</div>)}
     {servicesPreview && <p className="sp-prototype-note">{t("Service page design preview. Images marked AI are illustrative concepts.")}</p>}
     <dialog ref={dialog} className="sp-lightbox" aria-label={t("Full travel image")} onCancel={(event) => { event.preventDefault(); setFullImage(null) }} onClick={(event) => { if (event.target === event.currentTarget) setFullImage(null) }}><button type="button" aria-label={t("Close full image")} onClick={() => setFullImage(null)}><X /></button>{fullImage && <img src={fullImage.src} alt={t(fullImage.alt)} />}{fullImage?.aiGenerated && <p>{t("AI illustration · not a customer photograph")}</p>}</dialog>
   </div>

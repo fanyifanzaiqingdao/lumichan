@@ -16,10 +16,17 @@ export function setLanguage(value) {
 }
 const catalogs = { en }
 const loading = new Map()
+// Vite serves JSON catalogs as JavaScript modules. Only native Node imports need a JSON attribute.
+const catalogOptions = typeof window === 'undefined' ? { with: { type: 'json' } } : undefined
 const loaders = {
-  zh: () => import('./zh.json', { with: { type: 'json' } }),
-  ja: () => import('./ja.json', { with: { type: 'json' } }), es: () => import('./es.json', { with: { type: 'json' } }), 'zh-TW': () => import('./zh-TW.json', { with: { type: 'json' } }),
-  ko: () => import('./ko.json', { with: { type: 'json' } }), fr: () => import('./fr.json', { with: { type: 'json' } }), de: () => import('./de.json', { with: { type: 'json' } }), it: () => import('./it.json', { with: { type: 'json' } }),
+  'zh': () => import('./zh.json', catalogOptions),
+  'ja': () => import('./ja.json', catalogOptions),
+  'es': () => import('./es.json', catalogOptions),
+  'zh-TW': () => import('./zh-TW.json', catalogOptions),
+  'ko': () => import('./ko.json', catalogOptions),
+  'fr': () => import('./fr.json', catalogOptions),
+  'de': () => import('./de.json', catalogOptions),
+  'it': () => import('./it.json', catalogOptions),
 }
 export const hasCatalog = code => !!catalogs[code]
 export const getCatalog = code => catalogs[code] || {}

@@ -123,13 +123,6 @@
 .page .page-main .jv-detail .jv-know-grid>div:first-child{padding-left:0}
 .page .page-main .jv-detail .jv-know-grid>div:last-child{border-right:0}
 .page .page-main .jv-detail .jv-know-grid h3{margin:11px 0 8px}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] #journey-experiences{padding:80px 0 132px}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] #journey-experiences>.jv-heading{margin-bottom:85px}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-gallery-section .jv-section{padding:125px 0 134px}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-story{padding:132px 0}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-story>.jv-media{height:660px}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-story>div{padding:50px 10%}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-story h2{font-size:66px}
 .page .page-main .jv-detail .jv-final{margin-top:24px;padding:64px 40px 68px}
 .page .page-main .jv-page .jv-final h2{max-width:740px;margin:20px auto 18px}
 .page .page-main .jv-page .jv-final .jv-shell>p:not(.jv-eyebrow){max-width:540px;margin:0 auto 28px}
@@ -187,8 +180,6 @@
 .page .page-main .home .home-timeline h3{font-size:22px;line-height:1.12}
 .page .page-main .home .home-timeline li{padding-right:20px}
 .page .page-main .home .home-timeline__number{font-size:10px;font-weight:600;margin-bottom:8px}
-.page .page-main .home .review-card__body{padding:22px 24px 28px}
-.page .page-main .home .review-card__body p{margin:0 0 18px}
 .page .page-main .home .faq-item:last-child{border-bottom:1px solid #c8cdc4}
 .page .page-main .home .faq-item>div p{margin:0;padding-top:0;line-height:1.58}
 .page .page-main .sp-page .sp-hero-copy{height:690px;padding:90px 0 0;display:flex;flex-direction:column;justify-content:center;align-items:start}
@@ -212,10 +203,6 @@
 .page .page-main .jv-detail .jv-experience--panorama h3{margin:12px 0 0}
 .page .page-main .jv-detail .jv-know{width:100%;padding-inline:max(32px,calc((100% - 1320px)/2))}
 .page .page-main .jv-detail .jv-know .jv-heading .jv-eyebrow{display:none}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-experiences{gap:86px}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-hero h1{margin:22px 0 26px;max-width:930px}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] .jv-subtitle{max-width:980px;font-style:italic}
-.page .page-main .jv-detail[data-journey='deep-cultural-journey'] #journey-experiences>.jv-heading h2{max-width:620px}
 .page .page-main .jv-landing .jv-hero h1{margin:21px 0 14px}
 .page .page-main .jv-landing .jv-hero-copy>p:not(.jv-eyebrow){font-size:19px;line-height:1.65;max-width:580px}
 .page .page-main .jv-landing .jv-feature{min-height:710px;border-radius:21px}

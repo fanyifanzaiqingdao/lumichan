@@ -9,6 +9,20 @@ import { approvedPolicy, journeyPriceBadge, normalizeHomepage, publishedReviews,
 
 const seed = JSON.parse(await readFile(new URL('../public/api/data/homepage.json', import.meta.url), 'utf8'))
 
+test('Heritage card changes only its copy once, identified by slug', () => {
+  const old = structuredClone(seed)
+  old.journeys.reverse()
+  const card = old.journeys[0]
+  delete card.heritageRevision
+  Object.assign(card, {summary:'Old text', tags:['Old'], image:'/uploads/custom.jpg'})
+  const updated = normalizeHomepage(old)
+  assert.equal(updated.journeys[0].image,card.image)
+  assert.equal(updated.journeys[0].summary,seed.journeys[2].summary)
+  assert.deepEqual(updated.journeys[0].tags,['Living Traditions','Hands-on Learning','Family Roots'])
+  updated.journeys[0].summary = 'Later CMS edit'
+  assert.equal(normalizeHomepage(updated).journeys[0].summary,'Later CMS edit')
+})
+
 test('contact address follows V4 while legal registration wording remains unchanged', async () => {
   const address = 'No. 140, Annex of Tianfu Avenue, Chengdu High-tech Zone, Chengdu, Sichuan, China'
   assert.ok((await readFile(new URL('../src/config/site.js', import.meta.url), 'utf8')).includes('No. 140, Annex to No. 198 Shijicheng Road, Chengdu High-tech Zone, Chengdu, Sichuan, China'))

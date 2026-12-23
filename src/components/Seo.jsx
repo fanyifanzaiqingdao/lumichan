@@ -1,78 +1,91 @@
+import { useEffect, useState } from 'react'
 import { publicContent } from '../lib/publicContent.js'
 import { t } from '../i18n/runtime.js'
 import { useLanguage } from '../i18n/LanguageProvider.jsx'
-import { useEffect, useState } from 'react'
 import { useLocation } from '../i18n/router.jsx'
-import { DEFAULT_SEO as DEFAULT, SEO_ROUTES as ROUTES } from '../i18n/seo.js'
+import { pageSeo, structuredData } from '../i18n/seo.js'
 import { LOCALES, localeFor } from '../i18n/locales.js'
-import { canonicalPath } from '../i18n/routes.js'
+import { canonicalPath, PUBLIC_PATHS } from '../i18n/routes.js'
 import { SITE } from '../config/site.js'
 
-function setMeta(name, content, attr = 'name') {
-  if (!content) return
-  let el = document.head.querySelector(`meta[${attr}="${name}"]`)
-  if (!el) {
-    el = document.createElement('meta')
-    el.setAttribute(attr, name)
-    document.head.appendChild(el)
-  }
-  el.setAttribute('content', content)
-  document.head.querySelectorAll(`meta[${attr}="${name}"]`).forEach(other => { if (other !== el) other.remove() })
-}
-
-function setCanonical(url) {
-  let el = document.head.querySelector('link[rel="canonical"]')
-  if (!el) {
-    el = document.createElement('link')
-    el.setAttribute('rel', 'canonical')
-    document.head.appendChild(el)
-  }
-  el.setAttribute('href', url)
+function setMeta(name, content) {
+  const attr = name.startsWith('og:') ? 'property' : 'name'
+  const [current, ...duplicates] = document.head.querySelectorAll('meta[' + attr + '="' + name + '"]')
+  duplicates.forEach(el => el.remove())
+  if (!content) return current?.remove()
+  const el = current || document.createElement('meta')
+  el.setAttribute(attr, name)
+  el.content = content
+  if (!current) document.head.appendChild(el)
 }
 
 export default function Seo() {
   const { pathname } = useLocation()
   const { language, revision } = useLanguage()
+  const [content, setContent] = useState(null)
+  const source = pathname === '/' ? '/api/homepage.php'
+    : pathname.startsWith('/journeys/') ? '/api/journeys.php' : null
 
-  const [journeysPage, setJourneysPage] = useState(null)
-  const journeyPage = pathname === '/journeys' || pathname.startsWith('/journeys/')
   useEffect(() => {
-    if (!journeyPage) return
+    if (!source) return
     const controller = new AbortController()
-    publicContent('/api/journeys.php', {signal:controller.signal}).then(r => r.ok ? r.json() : Promise.reject()).then(data => { if (Array.isArray(data.page?.journeys)) setJourneysPage(data.page) }).catch(() => {})
+    publicContent(source, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (data?.ok && !controller.signal.aborted) setContent(data)
+      }).catch(() => {})
     return () => controller.abort()
-  }, [journeyPage])
-  useEffect(() => {
-    const slug = pathname.startsWith('/journeys/') ? pathname.split('/')[2] : null
-    const journey = journeysPage?.journeys.find(item => item.slug === slug)
-    const unavailable = !!(slug && journeysPage && !journey)
-    const page = journey ? {title:journey.seoTitle,description:journey.seoDescription} : ROUTES[pathname] || (
-      pathname.startsWith('/journeys/')
-        ? { title: 'Private China Journey | Lumichan', description: 'Discover a customizable private journey in China with Lumichan.' }
-        : DEFAULT
-    )
-    const url = `${SITE.siteUrl}${canonicalPath(pathname, language)}`
+  }, [source])
 
-    document.title = t(page.title)
-    setMeta('description', t(page.description))
-    setMeta('og:site_name', 'Lumichan', 'property')
-    setMeta('twitter:title', t(page.title))
-    setMeta('twitter:description', t(page.description))
-    setMeta('og:title', t(page.title), 'property')
-    setMeta('og:description', t(page.description), 'property')
-    setMeta('og:url', url, 'property')
-    setCanonical(url)
-    document.head.querySelectorAll('link[data-lumichan-alternate]').forEach(el => el.remove())
-    const publicPage = pathname === '/' || pathname.startsWith('/traveler') || pathname === '/guide' || journeyPage
-    if (publicPage) for (const locale of [...LOCALES,{code:'en',html:'x-default'}]) {
-      const link = document.createElement('link')
-      link.rel = 'alternate'; link.hreflang = locale.html
-      link.href = SITE.siteUrl + canonicalPath(pathname, locale.code)
-      link.dataset.lumichanAlternate = 'true'; document.head.appendChild(link)
+  useEffect(() => {
+    const locale = localeFor(language)
+    const home = pathname === '/' ? content?.homepage : null
+    const journeys = pathname.startsWith('/journeys/') ? content?.page?.journeys : null
+    const journey = journeys?.find(item => item.slug === pathname.split('/')[2])
+    const published = PUBLIC_PATHS.includes(pathname) && (!journeys || !!journey)
+    // Older CMS responses may arrive briefly during a rolling release.
+    const cms = home?.seoRevision ? home.seo
+      : journey && content.page.seoRevision ? { title: journey.seoTitle, description: journey.seoDescription } : null
+    const page = pageSeo(pathname, language, t, cms)
+    const url = SITE.siteUrl + canonicalPath(pathname, language)
+    const indexable = published && import.meta.env.MODE === 'production' && SITE.indexHosts.includes(window.location.hostname)
+    document.title = page.title
+    setMeta('description', page.description)
+    setMeta('keywords', page.keywords)
+    setMeta('robots', indexable ? 'index,follow' : 'noindex,nofollow')
+    setMeta('og:type', 'website')
+    setMeta('og:site_name', SITE.brand)
+    setMeta('og:locale', locale.og)
+    setMeta('og:url', url)
+    setMeta('twitter:card', 'summary_large_image')
+    for (const key of ['title', 'description', 'image']) {
+      setMeta('og:' + key, page[key])
+      setMeta('twitter:' + key, page[key])
     }
-    setMeta('og:locale', localeFor(language).og, 'property')
-    setMeta('robots', unavailable || pathname.startsWith('/admin') || pathname.startsWith('/support') || import.meta.env.MODE !== 'production' || !['lumichan.com.cn', 'www.lumichan.com.cn'].includes(window.location.hostname) ? 'noindex,nofollow' : 'index,follow')
-  }, [pathname, language, revision, journeysPage, journeyPage])
+    const canonical = document.head.querySelector('link[rel="canonical"]') || document.createElement('link')
+    const schema = document.getElementById('lumichan-brand') || document.createElement('script')
+    document.head.querySelectorAll('link[data-lumichan-alternate]').forEach(el => el.remove())
+    if (!published) {
+      canonical.remove()
+      schema.remove()
+      return
+    }
+    canonical.rel = 'canonical'
+    canonical.href = url
+    if (!canonical.isConnected) document.head.appendChild(canonical)
+    schema.id = 'lumichan-brand'
+    schema.type = 'application/ld+json'
+    schema.textContent = JSON.stringify(structuredData(url, locale.html, page))
+    if (!schema.isConnected) document.head.appendChild(schema)
+    for (const other of [...LOCALES, { code: 'en', html: 'x-default' }]) {
+      const link = document.createElement('link')
+      link.rel = 'alternate'
+      link.hreflang = other.html
+      link.href = SITE.siteUrl + canonicalPath(pathname, other.code)
+      link.dataset.lumichanAlternate = 'true'
+      document.head.appendChild(link)
+    }
+  }, [pathname, language, revision, content])
 
   return null
 }

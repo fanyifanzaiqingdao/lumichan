@@ -158,7 +158,24 @@ function homepage_upgrade(array $homepage): array
     $homepage['storySequences'] ??= $seed['storySequences'];
     $homepage['footer'] ??= $seed['footer'];
     $homepage['legalIdentity'] ??= $seed['legalIdentity'];
-    return sample_copy_upgrade($homepage, 'homepage');
+    $homepage = sample_copy_upgrade($homepage, 'homepage');
+    if (($homepage['seoRevision'] ?? 0) < $seed['seoRevision']) {
+        if (in_array($homepage['seo']['title'] ?? '', ['', 'Lumichan — Private Journeys in China & Western Sichuan', 'Lumichan | Private China Tours & Cultural Journeys'], true)) {
+            $homepage['seo']['title'] = $seed['seo']['title'];
+        }
+        if (in_array($homepage['seo']['description'] ?? '', ['', 'Plan private journeys in China and Western Sichuan with local knowledge, clear planning and support tailored to your way of traveling.'], true)) {
+            $homepage['seo']['description'] = $seed['seo']['description'];
+        }
+        $homepage['seoRevision'] = $seed['seoRevision'];
+    }
+    foreach ($homepage['journeys'] ?? [] as $index => $card) {
+        if ($card['slug'] !== 'deep-cultural-journey' || isset($card['heritageRevision'])) continue;
+        foreach ($seed['journeys'] as $current) {
+            if ($current['slug'] !== $card['slug']) continue;
+            foreach (['tags', 'summary', 'heritageRevision'] as $key) $homepage['journeys'][$index][$key] = $current[$key];
+        }
+    }
+    return $homepage;
 }
 
 function homepage_policy_error(array $service, string $version): ?string
@@ -245,7 +262,7 @@ function homepage_validate(array $homepage): ?string
     if (!empty($hero['mobileImage']) && !homepage_valid_media($hero['mobileImage'])) return 'Invalid mobile hero image';
     if (isset($hero['imageFocalPoint']) && !preg_match('/^(100|\d{1,2})% (100|\d{1,2})%$/', $hero['imageFocalPoint'])) return 'Invalid hero focal point';
     if (!homepage_valid_media($hero['image'])) return 'Invalid hero image';
-    if (empty($hero['primaryCta']['label']) || !in_array($hero['primaryCta']['href'] ?? '', ['#inquiry', '/traveler#inquiry'], true)) return 'Invalid primary CTA';
+    if (empty($hero['primaryCta']['label']) || !in_array($hero['primaryCta']['href'] ?? '', ['/traveler/contact', '#inquiry', '/traveler#inquiry'], true)) return 'Invalid primary CTA';
     if (empty($hero['secondaryCta']['label']) || ($hero['secondaryCta']['href'] ?? '') !== '/traveler/services') return 'Invalid secondary CTA';
     if (!is_array($hero['trustPoints'] ?? null) || count($hero['trustPoints']) !== 4) return 'Hero needs four trust points';
     foreach ($hero['trustPoints'] as $point) if (!is_string($point) || trim($point) === '') return 'Invalid trust point';

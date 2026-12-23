@@ -14,12 +14,15 @@ try {
   page.setDefaultTimeout(6000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  let conversation, actions
+  let conversation, actions, cmsReviews
   await page.route('**/*', async route => {
     const request = route.request()
     const url = new URL(request.url())
     if (url.origin !== new URL(base).origin) return route.abort()
     if (!url.pathname.startsWith('/api/')) return route.continue()
+    if (cmsReviews && url.pathname === '/api/homepage.php') {
+      return route.fulfill({ json: { ok: true, homepage: { reviews: cmsReviews } } })
+    }
     if (url.pathname !== '/api/support.php') return route.fulfill({ json: { ok: true } })
     if (request.method() === 'GET' && !url.search) return route.fulfill({ json: { ok: true, settings: { enabled: true, office_open: true } } })
     if (request.method() === 'POST') {
@@ -72,7 +75,56 @@ try {
       for (const ratio of await cards.locator('img').evaluateAll(images => images.map(img => img.clientWidth / img.clientHeight))) {
         assert.ok(Math.abs(ratio - 5/3) < 0.02, 'unexpected crop at '+width+': '+ratio)
       }
-      if ([1440,768,390].includes(width)) await section.screenshot({ ...screenshots, path: out+'/'+(home?'home':'services')+'-'+width+'.png' })
+      if (home || [1440,768,390].includes(width)) await section.screenshot({ ...screenshots, path: out+'/'+(home?'home':'services')+'-'+width+'.png' })
+      if (home) {
+        const metrics = await cards.evaluateAll(items => items.map(card => {
+          const p = card.querySelector('.review-excerpt')
+          const style = getComputedStyle(p)
+          return {
+            height: card.offsetHeight, top: card.offsetTop,
+            author: card.querySelector('small').getBoundingClientRect().bottom,
+            lines: p.clientHeight / parseFloat(style.lineHeight),
+            overflow: p.scrollHeight > p.clientHeight + 1,
+            link: !!card.querySelector('.review-expand'),
+            size: style.fontSize, leading: style.lineHeight, font: style.fontFamily,
+            inset: p.getBoundingClientRect().left - card.getBoundingClientRect().left,
+          }
+        }))
+        for (const item of metrics) {
+          assert.match(item.font, /DM Sans/)
+          assert.ok(item.inset >= 16)
+          assert.ok(item.lines <= 4.05)
+          assert.equal(item.overflow, item.link)
+          if (width === 1440) assert.deepEqual([item.size, item.leading], ['18px','27px'])
+          if (item.top === metrics[0].top) {
+            assert.equal(item.height, metrics[0].height)
+            assert.ok(Math.abs(item.author - metrics[0].author) < 1)
+          }
+        }
+        const link = cards.first().getByRole('button', {name:'Read full review'})
+        if (metrics[0].overflow) {
+          await link.click()
+          const dialog = page.getByRole('dialog', {name: authors[0]})
+          await dialog.waitFor()
+          const fullText = await dialog.locator('p').textContent()
+          assert.equal(fullText.replace(/\n{2,}/g, '\n'), quotes[0])
+          assert.match(fullText, /\n\nWe wish you all the best/)
+          assert.deepEqual(await cards.evaluateAll(items => items.map(x => x.offsetHeight)), metrics.map(x => x.height))
+          if ([1440,390].includes(width)) await page.screenshot({path:out+'/full-'+width+'.png'})
+          if (width === 390) await dialog.getByRole('button', {name:'Close'}).click()
+          else await page.keyboard.press('Escape')
+          await dialog.waitFor({state:'hidden'})
+          assert.ok(await link.evaluate(el=>el === document.activeElement))
+        }
+        if (width === 1440) {
+          const changeable = cards.nth(1).locator('.review-expand')
+          await changeable.waitFor()
+          await page.setViewportSize({width:768, height:1024})
+          await changeable.waitFor({state:'detached'})
+          await page.setViewportSize({width,height})
+          await changeable.waitFor()
+        }
+      }
       if (!home) {
         await cards.first().getByRole('button').click()
         const full = page.locator('.sp-lightbox[open] img')
@@ -98,6 +150,10 @@ try {
     assert.equal(await help.innerText(),note)
     assert.equal(await panel.locator('.lc-chat-topics').count(),0)
     assert.equal(await panel.locator('.lc-chat-hours').evaluate(el=>getComputedStyle(el).fontSize),'13px')
+    assert.equal(await panel.locator('.lc-chat-header .lc-chat-hours').count(),1)
+    assert.equal(await panel.locator('.lc-chat-controls > :last-child.lc-chat-followup').count(),1)
+    assert.equal(await panel.getByText('Your email for a reply',{exact:true}).count(),0)
+    await followup.getByLabel('Your email for a reply').waitFor()
     await checkWidth('.lc-chat-panel,.lc-chat-controls,.lc-chat-contact,.lc-chat-followup')
     await panel.screenshot({path:out+'/chat-'+width+'.png'})
     if (width !== 1440) {
@@ -113,7 +169,15 @@ try {
     assert.ok(!(await followup.innerText()).includes(note))
     await followup.getByRole('button',{name:'Change email'}).click()
     assert.equal(await help.innerText(),note)
-    if (width===1440) await panel.screenshot({path:out+'/waiting.png'})
+    assert.equal(await panel.getByText('Waiting for the team',{exact:true}).count(),0)
+    const sizes = await panel.evaluate(el=>['.lc-chat-header','.lc-chat-log','.lc-chat-followup'].map(sel=>el.querySelector(sel).offsetHeight))
+    console.log(width,'header, messages, email heights',sizes)
+    if (width === 1440) assert.ok(sizes[2] <= 152 && sizes[1] >= 320)
+    if ([1440,390].includes(width)) {
+      await followup.locator('input').fill('')
+      await followup.locator('input').blur()
+      await panel.screenshot({path:out+'/waiting-'+width+'.png'})
+    }
     console.log('PASS', width, 'reviews, lightbox, chat and email handoff')
   }
   conversation.email = ''
@@ -123,8 +187,24 @@ try {
     await help.waitFor()
     assert.ok((await help.innerText()).length > 12)
     assert.notEqual(await help.innerText(),note)
+    const reviewLink = page.locator('.review-expand').first()
+    await reviewLink.waitFor()
+    assert.notEqual((await reviewLink.innerText()).trim(),'Read full review')
+    await checkWidth('.review-card,.review-card__footer,.lc-chat-header')
     await checkWidth('.lc-chat-panel,.lc-chat-controls,.lc-chat-followup,.lc-chat-contact')
   }
-  console.log('PASS localized email prompt on mobile')
+  console.log('PASS localized email prompt and review links on mobile')
+  cmsReviews = ['Short review.', 'First\nSecond\nThird\nFourth\nFifth'].map((quote, i) => ({
+    id: String(i), quote, guestDisplayName: 'Guest ' + i, tripContext: 'Fixture',
+    published: true, status: 'approved', image: '/favicon.webp', imageAlt: 'Test',
+    imageConsentRecord: 'fixture', reviewConsentRecord: 'fixture', reviewSource: 'fixture',
+  }))
+  await page.goto(base + '/')
+  const cms = page.locator('.home-reviews .review-card')
+  await cms.first().locator('small').filter({hasText:'Guest 0 · Fixture'}).waitFor()
+  assert.equal(await cms.first().locator('.review-expand').count(), 0)
+  await cms.nth(1).getByRole('button',{name:'Read full review'}).click()
+  assert.equal(await page.locator('.review-dialog[open] p').textContent(), '“' + cmsReviews[1].quote + '”')
+  console.log('PASS short and five-line CMS reviews')
   assert.deepEqual(errors,[])
 } finally { await browser.close() }

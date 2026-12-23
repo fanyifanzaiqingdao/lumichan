@@ -1,3 +1,5 @@
+import { SITE } from '../src/config/site.js'
+import { SEO_ROUTES } from '../src/i18n/seo.js'
 import {LOCALES} from '../src/i18n/locales.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -22,4 +24,49 @@ test('built HTML has the correct language and canonical before JavaScript',async
  for(const path of ['admin','support'])assert.match(await readFile(`dist/${path}/index.html`,'utf8'),/name="robots" content="noindex,nofollow"/)
  await assert.rejects(access('dist-dev/sitemap.xml'))
  await assert.rejects(access('dist/api/data/translations.live.json'))
+})
+
+test('six search intents, sharing previews, CMS seeds and all locale pages agree', async () => {
+  const journeys = JSON.parse(await readFile('public/api/data/journeys.json','utf8')).journeys
+  const homepage = JSON.parse(await readFile('public/api/data/homepage.json','utf8'))
+  const targeted = PUBLIC_PATHS.filter(path => SEO_ROUTES[path].keywords)
+  assert.equal(targeted.length, 6)
+  assert.equal(SEO_ROUTES['/'].title, 'Private China Tours & Tailor-Made Travel | Lumichan')
+  assert.equal(homepage.footer.email, SITE.contactEmail)
+  assert.equal(homepage.seo.title, SEO_ROUTES['/'].title)
+  assert.equal(homepage.seo.description, SEO_ROUTES['/'].description)
+  for (const item of journeys) {
+    const {title, description} = SEO_ROUTES['/journeys/' + item.slug]
+    assert.equal(item.seoTitle, title)
+    assert.equal(item.seoDescription, description)
+  }
+  for (const locale of LOCALES) {
+    const titles = new Set()
+    for (const path of PUBLIC_PATHS) {
+      const canonical = canonicalPath(path, locale.code)
+      const html = await readFile('dist'+canonical+'index.html','utf8')
+      const graph = JSON.parse(html.match(/id="lumichan-brand">(.+?)<\/script>/)[1])['@graph']
+      const org = graph.find(node => node['@type'] === 'Organization')
+      const page = graph.find(node => node['@type'] === 'WebPage')
+      assert.equal(org.email, SITE.contactEmail)
+      assert.equal(org.name, 'Lumichan Travel')
+      assert.equal(page.url, SITE.siteUrl + canonical)
+      assert.equal(page.inLanguage, locale.html)
+      assert.ok(!titles.has(page.name), locale.code + ' duplicate ' + page.name)
+      titles.add(page.name)
+      const title = html.match(/<title>(.*)<\/title>/)[1]
+      assert.equal(html.match(/property="og:title" content="([^"]+)"/)[1], title)
+      assert.equal(html.match(/name="twitter:title" content="([^"]+)"/)[1], title)
+      assert.ok(!html.includes('name="robots" content="noindex'))
+      await access('dist' + new URL(page.image).pathname)
+      if (locale.code === 'en' && targeted.includes(path)) {
+        assert.ok(html.includes('name="keywords" content="' + SEO_ROUTES[path].keywords + '"'))
+        assert.equal(page.name, SEO_ROUTES[path].title)
+      } else assert.ok(!html.includes('name="keywords"'))
+      if (locale.code !== 'en' && targeted.includes(path)) {
+        assert.notEqual(page.name, SEO_ROUTES[path].title)
+        assert.notEqual(page.description, SEO_ROUTES[path].description)
+      }
+    }
+  }
 })

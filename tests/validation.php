@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/../public/api/_inquiry.php';
 require __DIR__ . '/../public/api/_homepage.php';
+require __DIR__ . '/../public/api/_translations.php';
 
 function expect_valid(bool $condition, string $label): void
 {
@@ -20,6 +21,7 @@ function expect_invalid(array $input, string $label): void
 $input = [
     'request_id' => 'd28178c2-c77b-4d85-8616-619f5a8a214b',
     'name' => 'Test Traveler',
+    'country' => 'Italy',
     'email' => 'traveler@example.test',
     'preferred_contact' => 'Email',
     'travelers' => 2,
@@ -30,6 +32,8 @@ $input = [
     'language' => 'en',
 ];
 $valid = inquiry_validate($input);
+$education = inquiry_validate([...$input, 'source_page' => '/traveler/services/educational-tours', 'travelers' => null, 'preferred_service' => 'Educational & Cultural Journeys']);
+expect_valid(inquiry_journey_metadata($education)['source_page'] === '/traveler/services/educational-tours', 'study tour source retained');
 expect_valid($valid['travelers'] === 2 && $valid['contact_handle'] === '', 'valid inquiry');
 expect_invalid([...$input, 'privacy_consent' => false], 'consent required');
 expect_invalid([...$input, 'travelers' => 0], 'travelers required');
@@ -45,6 +49,31 @@ expect_invalid([...$input, 'interests' => [['nested']]], 'nested interests rejec
 
 $homepage = json_decode((string) file_get_contents(__DIR__ . '/../public/api/data/homepage.json'), true);
 expect_valid(homepage_validate($homepage) === null, 'default homepage is valid');
+$legacySeo = $homepage;
+unset($legacySeo['seoRevision']);
+$legacySeo['seo']['title'] = 'Lumichan — Private Journeys in China & Western Sichuan';
+$legacySeo['seo']['description'] = 'Editor description';
+$migratedSeo = homepage_upgrade($legacySeo);
+expect_valid($migratedSeo['seo']['title'] === $homepage['seo']['title'] && $migratedSeo['seo']['description'] === 'Editor description', 'upgrade legacy SEO without overwriting editor content');
+$inventory = translations_page_strings([
+    'homepage' => $homepage,
+    'services-page' => ['modules' => [['id'=>'idea', 'title'=>'Old'], ['id'=>'services', 'title'=>'Current']]],
+    'journeys' => ['landing'=>['title'=>'Overview', 'moods'=>[['title'=>'Mood']]]],
+]);
+$legacy = array_column($inventory, 'legacy', 'path');
+foreach (['homepage.hero.title','homepage.process.steps.0.title','services-page.modules.1.title','journeys.landing.title'] as $path) {
+    expect_valid(($legacy[$path] ?? null) === false, 'active text retained for ' . $path);
+}
+foreach (['homepage.copy.stories.title','homepage.storySequences.0.title','services-page.modules.0.title','journeys.landing.moods.0.title'] as $path) {
+    expect_valid(($legacy[$path] ?? null) === true, 'old text available under All for ' . $path);
+}
+$cta = $homepage;
+foreach (['/traveler/contact', '#inquiry', '/traveler#inquiry'] as $url) {
+    $cta['hero']['primaryCta']['href'] = $url;
+    expect_valid(homepage_validate($cta) === null, 'current and legacy inquiry destinations are valid');
+}
+$cta['hero']['primaryCta']['href'] = 'https://example.com/';
+expect_valid(homepage_validate($cta) === 'Invalid primary CTA', 'other inquiry destinations are rejected');
 $draft = $homepage;
 $draft['services'][0]['booking'] = 'An unapproved refund promise';
 $draft['services'][0]['bookingApproved'] = false;
@@ -114,9 +143,9 @@ $legacy['services'][0]['details'] = ['priceDetail' => 'Old price', 'support' => 
 $legacy['journeys'][0]['title'] = 'Old title';
 $updated = homepage_upgrade($legacy);
 expect_valid($updated['services'][0]['price'] === 'From USD 99', 'USD price migration');
-expect_valid($updated['services'][0]['details']['priceDetail'] === '1–5 days: USD 99 · 6–10 days: USD 199', 'detail price migration');
+expect_valid($updated['services'][0]['details']['priceDetail'] === $homepage['services'][0]['priceNote'], 'detail price migration');
 expect_valid($updated['services'][0]['details']['support'] === 'Keep this' && $updated['hero']['title'] === 'Preserved custom hero', 'unrelated CMS edits kept');
-expect_valid($updated['journeys'][0]['title'] === 'Cultural gateway', 'journey migration');
+expect_valid($updated['journeys'][0]['title'] === $homepage['journeys'][0]['title'], 'journey migration');
 expect_valid(homepage_upgrade($updated) === $updated, 'migration idempotent');
 $updated['services'][0]['price'] = 'From USD 109';
 expect_valid(homepage_upgrade($updated)['services'][0]['price'] === 'From USD 109', 'later CMS edits preserved');

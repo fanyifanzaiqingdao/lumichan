@@ -1,7 +1,8 @@
 {
+  "seoRevision": 1,
   "seo": {
-    "title": "Lumichan — Private Journeys in China & Western Sichuan",
-    "description": "Plan private journeys in China and Western Sichuan with local knowledge, clear planning and support tailored to your way of traveling."
+    "title": "Private China Tours & Tailor-Made Travel | Lumichan",
+    "description": "Plan a private China tour with Lumichan Travel. Our Chengdu team designs tailor-made China travel around local food, living traditions and the Sichuan highlands."
   },
   "copy": {
     "services": {
@@ -425,17 +426,18 @@
       "priceBadge": "",
       "priceBadgeApproved": false,
       "duration": "7-10 days",
-      "summary": "Explore Taoist heritage, Sanxingdui, the Leshan Giant Buddha, and the living traditions of Bashu",
+      "summary": "Explore Daoist culture, learn traditional crafts, discover Chinese medicine or trace your family roots.",
       "tags": [
-        "Living Culture",
-        "Cultural Exploration",
-        "Deep Connection"
+        "Living Traditions",
+        "Hands-on Learning",
+        "Family Roots"
       ],
       "image": "/images/journeys-v7/culture-hero-hero.webp",
       "imageAlt": "Illustrative heritage architecture",
       "price": null,
       "groupBasis": null,
-      "showHomepagePrice": false
+      "showHomepagePrice": false,
+      "heritageRevision": 1
     }
   ],
   "whyItems": [

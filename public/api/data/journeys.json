@@ -1,4 +1,5 @@
 {
+  "seoRevision": 1,
   "schemaVersion": 1,
   "landing": {
     "title": "Find Your Journey",
@@ -160,8 +161,8 @@
       "eyebrow": "CITY LIFE & LOCAL EXPERIENCES",
       "subtitle": "",
       "body": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights.",
-      "seoTitle": "City Discovery",
-      "seoDescription": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights.",
+      "seoTitle": "Chengdu Private Tours & Local Experiences | Lumichan",
+      "seoDescription": "Explore Chengdu with a private guide. Pair a panda visit with a neighborhood teahouse, local food and Sichuan opera, or continue to Chongqing.",
       "status": "published",
       "inquiryJourneyId": "cultural-gateway",
       "hero": {
@@ -654,8 +655,8 @@
       "eyebrow": "SCENIC ROADS & HIGHLANDS",
       "subtitle": "",
       "body": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace.",
-      "seoTitle": "Western Sichuan Road Trip",
-      "seoDescription": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace.",
+      "seoTitle": "Western Sichuan Road Trip | Sichuan Private Tours | Lumichan",
+      "seoDescription": "Start your Western Sichuan road trip in Chengdu. Choose your pace through mountain valleys, Tibetan villages and the grasslands of Tagong with a private driver.",
       "status": "published",
       "inquiryJourneyId": "western-sichuan-private-road-trip",
       "hero": {
@@ -1009,11 +1010,6 @@
     {
       "slug": "deep-cultural-journey",
       "title": "Heritage Journey",
-      "eyebrow": "HISTORY & LIVING HERITAGE",
-      "subtitle": "Discover China's Cultural Depth Through Sichuan.",
-      "body": "Discover the ancient Shu civilization, the Shu-Han legacy, Daoist philosophy, Buddhist heritage and the living traditions that reveal China's cultural depth.",
-      "seoTitle": "Heritage Journey",
-      "seoDescription": "Discover the ancient Shu civilization, the Shu-Han legacy, Daoist philosophy, Buddhist heritage and the living traditions that reveal China's cultural depth.",
       "status": "published",
       "inquiryJourneyId": "deep-cultural-journey",
       "hero": {
@@ -1032,332 +1028,216 @@
         "usage": "website illustrative",
         "replacementStatus": "concept"
       },
-      "intro": {
-        "eyebrow": "THE CULTURAL LANDSCAPE",
-        "title": "One Region. Many Cultural Worlds.",
-        "paragraphs": [
-          "Sichuan is more than a destination. It is a meeting ground of histories, beliefs and living traditions.",
-          "The Chengdu Plain preserves the legacy of ancient Shu and Shu-Han, while Mount Qingcheng, Mount Emei and Leshan reveal the region’s profound Daoist and Buddhist heritage.",
-          "Beyond the basin, Tibetan and Qiang communities bring other cultural landscapes into view.",
-          "Together, these traditions offer a deeper way to understand southwest China — not through landmarks alone, but through the stories, ideas and practices that give them meaning."
-        ],
-        "regionCues": []
+      "featuredBody": "Discover Daoist traditions, heritage crafts, Chinese medicine and your family roots through personalized experiences.",
+      "eyebrow": "Living Traditions of China",
+      "detailHero": {
+        "assetId": "deep-v2-ancient-shu-bronze-illustrative",
+        "src": "/images/journeys-v7/deep-v2-ancient-shu-bronze-illustrative-hero.webp",
+        "mobileSrc": "",
+        "alt": "Bronze mask and sacred tree in a museum gallery",
+        "caption": "",
+        "focalPoint": "50% 50%",
+        "mobileFocalPoint": "50% 50%",
+        "illustrative": true,
+        "rightsStatus": "illustrative",
+        "source": "Supplied brief assets/deep-v2-ancient-shu-bronze-illustrative.png",
+        "realLocation": "",
+        "portraitPermission": "not applicable",
+        "usage": "website illustrative",
+        "replacementStatus": "concept"
       },
+      "body": "Explore Daoist traditions, try a heritage craft, discover Chinese medicine or trace your family roots. Choose a single experience or build your journey around it.",
+      "ctaLabel": "Plan My Journey",
       "experience": {
-        "eyebrow": "WHAT YOU’LL EXPERIENCE",
-        "title": "One Region. Many Cultural Worlds.",
-        "body": "Explore Sichuan’s ancient legacies and sacred traditions, alongside the living cultures of Tibetan and Qiang communities.",
         "items": [
           {
-            "title": "Ancient Shu Civilization",
-            "body": "Explore Sanxingdui and the archaeological story of Jinsha. Bronze masks, ritual objects and other treasures reveal a distinctive civilization that flourished in the Sichuan Basin thousands of years ago.",
+            "topic": "daoist-culture",
             "order": 1,
-            "image": {
-              "assetId": "deep-v2-ancient-shu-bronze-illustrative",
-              "src": "/images/journeys-v7/deep-v2-ancient-shu-bronze-illustrative-panel.webp",
-              "mobileSrc": "",
-              "alt": "Ancient Shu Civilization — AI illustration",
-              "caption": "Ancient Shu Civilization — AI illustration",
-              "focalPoint": "50% 50%",
-              "mobileFocalPoint": "50% 50%",
-              "illustrative": true,
-              "rightsStatus": "illustrative",
-              "source": "Supplied brief assets/deep-v2-ancient-shu-bronze-illustrative.png",
-              "realLocation": "",
-              "portraitPermission": "not applicable",
-              "usage": "website illustrative",
-              "replacementStatus": "concept"
-            }
+            "navLabel": "Daoist Culture",
+            "title": "Discover Daoist Culture",
+            "paragraphs": [
+              "Follow a forest path on Mount Qingcheng into a quiet temple courtyard. What does it mean to live in harmony with nature? A local teacher might share a story from a Daoist text or guide you through a few minutes of seated meditation.",
+              "Tell us what you’d like to learn. We’ll ask about a guided visit, an afternoon of conversation or several days of study."
+            ],
+            "ctaLabel": "Ask about Daoist traditions",
+            "slides": [
+              {
+                "assetId": "heritage-qingcheng",
+                "src": "/images/heritage/qingcheng.webp",
+                "mobileSrc": "/images/heritage/qingcheng-mobile.webp",
+                "alt": "A temple gate among trees on Mount Qingcheng",
+                "caption": "Mount Qingcheng",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": false,
+                "rightsStatus": "verified",
+                "source": "Nyx Ning, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:四川_青城山-道观一景_-_panoramio.jpg",
+                "realLocation": "Mount Qingcheng, Sichuan",
+                "portraitPermission": "not-required",
+                "usage": "Website, resized to WebP, cropped for display",
+                "replacementStatus": "photo"
+              },
+              {
+                "assetId": "heritage-jianfu",
+                "src": "/images/gallery02/45-d967c5bea.webp",
+                "mobileSrc": "/images/gallery02/45-068f64bfc-mobile.webp",
+                "alt": "The courtyard of Jianfu Palace on Mount Qingcheng",
+                "caption": "Jianfu Palace",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": false,
+                "rightsStatus": "verified",
+                "source": "Kcx36, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:青城山建福宫_01.jpg",
+                "realLocation": "Mount Qingcheng, Sichuan",
+                "portraitPermission": "not-required",
+                "usage": "Website, resized to WebP, cropped for display",
+                "replacementStatus": "photo"
+              }
+            ]
           },
           {
-            "title": "Shu-Han & Three Kingdoms Legacy",
-            "body": "Explore Chengdu’s Wuhou Shrine and the stories of Liu Bei and Zhuge Liang. Discover the history of Shu-Han and its lasting place in China’s Three Kingdoms heritage.",
+            "topic": "heritage-crafts",
             "order": 2,
-            "image": {
-              "assetId": "deep-v2-wuhou-inspired-illustrative",
-              "src": "/images/journeys-v7/deep-v2-wuhou-inspired-illustrative-panel.webp",
-              "mobileSrc": "",
-              "alt": "Shu-Han & Three Kingdoms Legacy — AI illustration",
-              "caption": "Shu-Han & Three Kingdoms Legacy — AI illustration",
-              "focalPoint": "50% 50%",
-              "mobileFocalPoint": "50% 50%",
-              "illustrative": true,
-              "rightsStatus": "illustrative",
-              "source": "Supplied brief assets/deep-v2-wuhou-inspired-illustrative.png",
-              "realLocation": "",
-              "portraitPermission": "not applicable",
-              "usage": "website illustrative",
-              "replacementStatus": "concept"
-            }
+            "navLabel": "Heritage Crafts",
+            "title": "Hands-on Heritage Crafts",
+            "paragraphs": [
+              "Weave thin strips of bamboo into a pattern in Daoming, or learn how a change in stitch direction gives a flower its sheen in Shu embroidery.",
+              "These skills pass from hand to hand. Choose a craft and we’ll look for a local artisan who can teach you in a single workshop or over several visits."
+            ],
+            "ctaLabel": "Ask about a workshop",
+            "slides": [
+              {
+                "assetId": "heritage-bamboo",
+                "src": "/images/heritage/bamboo.webp",
+                "mobileSrc": "/images/heritage/bamboo-mobile.webp",
+                "alt": "An artisan teaching a visitor to weave bamboo",
+                "caption": "Daoming bamboo weaving",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              },
+              {
+                "assetId": "heritage-embroidery",
+                "src": "/images/heritage/embroidery.webp",
+                "mobileSrc": "/images/heritage/embroidery-mobile.webp",
+                "alt": "A pink flower embroidered on silk",
+                "caption": "Shu embroidery",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
           },
           {
-            "title": "Daoist Philosophy & Qingcheng Mountain",
-            "body": "Walk through forested mountain paths and ancient temples at Mount Qingcheng, closely connected to the origins of Daoism. Explore a tradition shaped by reflection, cultivation and the relationship between humanity and nature.",
+            "topic": "chinese-medicine",
             "order": 3,
-            "image": {
-              "assetId": "qingcheng-daoist-concept-v1",
-              "src": "/images/journeys-v7/qingcheng-daoist-concept-v1.webp",
-              "mobileSrc": "",
-              "alt": "AI concept inspired by Mount Qingcheng Daoist heritage; not a verified site photograph",
-              "caption": "Mount Qingcheng — AI illustration",
-              "focalPoint": "50% 50%",
-              "mobileFocalPoint": "50% 50%",
-              "illustrative": true,
-              "rightsStatus": "illustrative",
-              "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
-              "realLocation": "",
-              "portraitPermission": "not applicable",
-              "usage": "website illustrative",
-              "replacementStatus": "concept"
-            }
+            "navLabel": "Chinese Medicine",
+            "title": "Traditional Chinese Medicine",
+            "paragraphs": [
+              "Discover what’s inside the drawers of a Chinese herbal pharmacy and how practitioners prepare the herbs.",
+              "For a consultation, ask us about appointments and interpreting. If your clinician recommends follow-up visits, we can help plan transport and accommodation for a longer stay."
+            ],
+            "ctaLabel": "Ask about a visit",
+            "slides": [
+              {
+                "assetId": "heritage-herbs",
+                "src": "/images/heritage/herbs.webp",
+                "mobileSrc": "/images/heritage/herbs-mobile.webp",
+                "alt": "Preparing herbs in a traditional Chinese pharmacy",
+                "caption": "",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
           },
           {
-            "title": "Buddhist Heritage & Sacred Landscapes",
-            "body": "Discover the Buddhist heritage of Mount Emei and the monumental Leshan Giant Buddha. Explore the relationship between spiritual traditions, ancient architecture, sculpture and the natural landscape.",
+            "topic": "family-roots",
             "order": 4,
-            "image": {
-              "assetId": "deep-v2-emei-illustrative",
-              "src": "/images/journeys-v7/deep-v2-emei-illustrative-panel.webp",
-              "mobileSrc": "",
-              "alt": "Mount Emei Buddhist heritage theme — AI illustration",
-              "caption": "Mount Emei Buddhist heritage theme — AI illustration",
-              "focalPoint": "50% 50%",
-              "mobileFocalPoint": "50% 50%",
-              "illustrative": true,
-              "rightsStatus": "illustrative",
-              "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/deep-v2-emei-illustrative.png",
-              "realLocation": "",
-              "portraitPermission": "not applicable",
-              "usage": "website illustrative",
-              "replacementStatus": "concept"
-            }
-          },
-          {
-            "title": "Tibetan & Qiang Cultural Traditions",
-            "body": "Explore selected cultural landscapes of western and northern Sichuan, where Tibetan and Qiang traditions are expressed through architecture, craftsmanship, festivals and everyday life.",
-            "order": 5,
-            "image": {
-              "assetId": "deep-v2-qiang-village-illustrative",
-              "src": "/images/journeys-v7/deep-v2-qiang-village-illustrative-panel.webp",
-              "mobileSrc": "",
-              "alt": "Tibetan & Qiang Cultural Traditions — AI illustration",
-              "caption": "Tibetan & Qiang Cultural Traditions — AI illustration",
-              "focalPoint": "50% 50%",
-              "mobileFocalPoint": "50% 50%",
-              "illustrative": true,
-              "rightsStatus": "illustrative",
-              "source": "Supplied brief assets/deep-v2-qiang-village-illustrative.png",
-              "realLocation": "",
-              "portraitPermission": "not applicable",
-              "usage": "website illustrative",
-              "replacementStatus": "concept"
-            }
-          },
-          {
-            "title": "Living Bashu Culture",
-            "body": "Experience culture beyond historical sites. Share tea in traditional Chengdu teahouses, discover local food traditions and encounter the folk arts and craftsmanship that remain part of everyday life.",
-            "order": 6,
-            "image": {
-              "assetId": "story-vlog-03-02",
-              "src": "/images/journeys-v7/story-vlog-03-02-panel.webp",
-              "mobileSrc": "",
-              "alt": "Living tea culture — AI illustration",
-              "caption": "Living tea culture — AI illustration",
-              "focalPoint": "50% 50%",
-              "mobileFocalPoint": "50% 50%",
-              "illustrative": true,
-              "rightsStatus": "illustrative",
-              "source": "lumichan-web/public/images/home-v22/story-vlog-03-02.webp",
-              "realLocation": "",
-              "portraitPermission": "not applicable",
-              "usage": "website illustrative",
-              "replacementStatus": "concept"
-            }
-          }
-        ]
-      },
-      "gallery": {
-        "eyebrow": "PLACES, PRACTICES & LIVING TRADITIONS",
-        "title": "Places That Carry Stories.",
-        "body": "From ancient archaeological treasures and historic shrines to sacred mountains, highland communities and traditional teahouses, discover how culture is reflected in the landscapes and everyday life of Sichuan.",
-        "items": [
-          {
-            "assetId": "deep-v2-ancient-shu-bronze-illustrative",
-            "src": "/images/journeys-v7/deep-v2-ancient-shu-bronze-illustrative-panel.webp",
-            "mobileSrc": "",
-            "alt": "Ancient Shu — AI illustration",
-            "caption": "Ancient Shu — AI illustration",
-            "focalPoint": "50% 50%",
-            "mobileFocalPoint": "50% 50%",
-            "illustrative": true,
-            "rightsStatus": "illustrative",
-            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/deep-v2-ancient-shu-bronze-illustrative.png",
-            "realLocation": "",
-            "portraitPermission": "not applicable",
-            "usage": "website illustrative",
-            "replacementStatus": "concept"
-          },
-          {
-            "assetId": "deep-v2-wuhou-inspired-illustrative",
-            "src": "/images/journeys-v7/deep-v2-wuhou-inspired-illustrative-panel.webp",
-            "mobileSrc": "",
-            "alt": "Wuhou-inspired heritage — AI illustration",
-            "caption": "Wuhou-inspired heritage — AI illustration",
-            "focalPoint": "50% 50%",
-            "mobileFocalPoint": "50% 50%",
-            "illustrative": true,
-            "rightsStatus": "illustrative",
-            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/deep-v2-wuhou-inspired-illustrative.png",
-            "realLocation": "",
-            "portraitPermission": "not applicable",
-            "usage": "website illustrative",
-            "replacementStatus": "concept"
-          },
-          {
-            "assetId": "qingcheng-daoist-concept-v1",
-            "src": "/images/journeys-v7/qingcheng-daoist-concept-v1.webp",
-            "mobileSrc": "",
-            "alt": "AI concept inspired by Mount Qingcheng Daoist heritage; not a verified site photograph",
-            "caption": "Mount Qingcheng — AI illustration",
-            "focalPoint": "50% 50%",
-            "mobileFocalPoint": "50% 50%",
-            "illustrative": true,
-            "rightsStatus": "illustrative",
-            "source": "Generated using built-in image_gen on 2026-10-30; prompt recorded in docs/JOURNEYS-V7-GENERATED-IMAGES.md",
-            "realLocation": "",
-            "portraitPermission": "not applicable",
-            "usage": "website illustrative",
-            "replacementStatus": "concept"
-          },
-          {
-            "assetId": "deep-v2-emei-illustrative",
-            "src": "/images/journeys-v7/deep-v2-emei-illustrative-panel.webp",
-            "mobileSrc": "",
-            "alt": "Mount Emei theme — AI illustration",
-            "caption": "Mount Emei theme — AI illustration",
-            "focalPoint": "50% 50%",
-            "mobileFocalPoint": "50% 50%",
-            "illustrative": true,
-            "rightsStatus": "illustrative",
-            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/deep-v2-emei-illustrative.png",
-            "realLocation": "",
-            "portraitPermission": "not applicable",
-            "usage": "website illustrative",
-            "replacementStatus": "concept"
-          },
-          {
-            "assetId": "deep-v2-leshan-illustrative",
-            "src": "/images/journeys-v7/deep-v2-leshan-illustrative-panel.webp",
-            "mobileSrc": "",
-            "alt": "Leshan theme — AI illustration",
-            "caption": "Leshan theme — AI illustration",
-            "focalPoint": "50% 50%",
-            "mobileFocalPoint": "50% 50%",
-            "illustrative": true,
-            "rightsStatus": "illustrative",
-            "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/deep-v2-leshan-illustrative.png",
-            "realLocation": "",
-            "portraitPermission": "not applicable",
-            "usage": "website illustrative",
-            "replacementStatus": "concept"
-          },
-          {
-            "assetId": "story-vlog-03-02",
-            "src": "/images/journeys-v7/story-vlog-03-02-panel.webp",
-            "mobileSrc": "",
-            "alt": "Chengdu teahouse theme — AI illustration",
-            "caption": "Chengdu teahouse theme — AI illustration",
-            "focalPoint": "50% 50%",
-            "mobileFocalPoint": "50% 50%",
-            "illustrative": true,
-            "rightsStatus": "illustrative",
-            "source": "lumichan-web/public/images/home-v22/story-vlog-03-02.webp",
-            "realLocation": "",
-            "portraitPermission": "not applicable",
-            "usage": "website illustrative",
-            "replacementStatus": "concept"
+            "navLabel": "Family Roots",
+            "title": "Discover Your Roots",
+            "paragraphs": [
+              "A village name in a letter or a doorway in an old photograph can be the first clue to your family’s story.",
+              "Where records allow, we can help research your family tree, trace relatives and plan a visit to your ancestral village. We’ll only arrange introductions with everyone’s consent."
+            ],
+            "ctaLabel": "Ask about family research",
+            "slides": [
+              {
+                "assetId": "heritage-roots",
+                "src": "/images/heritage/roots.webp",
+                "mobileSrc": "/images/heritage/roots-mobile.webp",
+                "alt": "Comparing an old family photograph with a village gate",
+                "caption": "",
+                "focalPoint": "50% 50%",
+                "mobileFocalPoint": "50% 50%",
+                "illustrative": true,
+                "rightsStatus": "illustrative",
+                "source": "Generated for the Heritage Journey page",
+                "realLocation": "",
+                "portraitPermission": "not applicable",
+                "usage": "website illustrative",
+                "replacementStatus": "concept"
+              }
+            ]
           }
         ]
       },
       "story": {
-        "eyebrow": "BEYOND THE LANDMARKS",
-        "title": "Understand the Culture, Not Just the Place.",
-        "paragraphs": [
-          "Visiting a temple or historic site is only the beginning.",
-          "With thoughtful interpretation and local knowledge, these places become more than beautiful backdrops. They reveal the ideas, beliefs, craftsmanship and everyday lives that have shaped the region.",
-          "We create room for meaningful cultural encounters, helping you connect the past with the present and discover the stories behind what you see."
-        ],
-        "image": {
-          "assetId": "culture-hero",
-          "src": "/images/journeys-v7/culture-hero-panel.webp",
-          "mobileSrc": "",
-          "alt": "Daoist courtyard — AI illustration",
-          "caption": "Daoist courtyard — AI illustration",
-          "focalPoint": "50% 50%",
-          "mobileFocalPoint": "50% 50%",
-          "illustrative": true,
-          "rightsStatus": "illustrative",
-          "source": "Journey 的二级&三级页面/Journey 的二级&三级页面/assets/culture-hero.png",
-          "realLocation": "",
-          "portraitPermission": "not applicable",
-          "usage": "website illustrative",
-          "replacementStatus": "concept"
-        }
+        "eyebrow": "More Possibilities",
+        "title": "What else draws you to China?",
+        "body": "Explore Tibetan traditions in western Sichuan or trace the history of Shu Han at Chengdu’s Wuhou Shrine. You can also ask about visiting a local company to meet people in your field. Tell us what interests you and we’ll check what’s possible with local hosts.",
+        "ctaLabel": "Share your idea"
       },
+      "goodToKnowTitle": "Good to Know",
       "goodToKnow": [
         {
-          "icon": "calendar",
-          "title": "Best Time to Go",
-          "body": "Spring (Mar–May) and autumn (Sep–Nov) are popular."
+          "title": "Where to Begin",
+          "body": "Most visits start in Chengdu. For family research, we’ll start with the places you know."
         },
         {
-          "icon": "route",
-          "title": "Trip Duration",
-          "body": "Flexible and shaped around your plans."
+          "title": "Time Together",
+          "body": "A few hours, a full day or a series of visits, depending on your interests."
         },
         {
-          "icon": "start",
-          "title": "Starting Point",
-          "body": "Chengdu (also available from Chongqing)."
+          "title": "Your Itinerary",
+          "body": "Plan a trip around one interest or add an experience to a journey you’ve already planned."
         },
         {
-          "icon": "compass",
-          "title": "Best for",
-          "body": "Travelers seeking to explore Chinese culture in greater depth."
+          "title": "Language Support",
+          "body": "Let us know which language you prefer so we can check interpreter availability."
         },
         {
-          "icon": "custom",
-          "title": "Can Be Customized",
-          "body": "Yes — tell us your interests and we’ll tailor the journey."
+          "title": "Before You Book",
+          "body": "We’ll confirm who can host you, what’s included and the cost before you decide."
         }
       ],
       "cta": {
         "title": "Your Journey Starts Here.",
         "paragraphs": [
-          "Tell us a little about your travel plans. We'll help you find the right way to experience China. Not sure yet? That is completely fine. We can help you shape the trip from there."
+          "Tell us what you’d like to learn, who you hope to meet and how much time you have. If you already have travel plans, we’ll explore how an experience could fit into your trip."
         ],
-        "primaryLabel": "Start planning my journey",
-        "secondaryLabel": "ASK FOR A QUOTE",
-        "note": "",
-        "image": {
-          "assetId": "deep-v2-emei-illustrative",
-          "src": "/images/journeys-v7/deep-v2-emei-illustrative-hero.webp",
-          "mobileSrc": "",
-          "alt": "Cultural landscape — AI illustration",
-          "caption": "Cultural landscape — AI illustration",
-          "focalPoint": "50% 50%",
-          "mobileFocalPoint": "50% 50%",
-          "illustrative": true,
-          "rightsStatus": "illustrative",
-          "source": "Supplied brief assets/deep-v2-emei-illustrative.png",
-          "realLocation": "",
-          "portraitPermission": "not applicable",
-          "usage": "website illustrative",
-          "replacementStatus": "concept"
-        }
+        "primaryLabel": "Start planning my journey"
       },
-      "goodToKnowTitle": "Good to Know",
-      "featuredBody": "Explore Daoist heritage, Tibetan traditions and Shu-Han/Bashu history across Sichuan."
+      "seoTitle": "China Cultural Tours & Heritage Experiences | Lumichan",
+      "seoDescription": "Find authentic China experiences in Sichuan. Explore Daoist temples, learn bamboo weaving, visit a Chinese herbal pharmacy or trace your family roots."
     }
   ],
   "sampleCopyRevision": "2026-11-24"

@@ -133,6 +133,7 @@ export default function App() {
             <Route path="guides" element={<FindGuides />} />
             <Route path="itineraries" element={<Itineraries />} />
             <Route path="services" element={<Services />} />
+            <Route path="services/educational-tours" element={<Services educationOnly />} />
             <Route path="journeys" element={<JourneyRedirect />} />
             <Route path="journeys/:slug" element={<JourneyRedirect />} />
             <Route path="about" element={<About />} />

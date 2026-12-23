@@ -72,7 +72,13 @@ export function normalizeHomepage(saved = {}) {
   homepage.footer = { ...defaults.footer, ...saved.footer }
   homepage.legalIdentity = { ...defaults.legalIdentity, ...saved.legalIdentity }
   homepage.storySequences ??= defaults.storySequences
-  return applySampleCopy({ ...homepage, sampleCopyRevision: saved.sampleCopyRevision }, 'homepage')
+  const current = applySampleCopy({ ...homepage, sampleCopyRevision: saved.sampleCopyRevision }, 'homepage')
+  current.journeys = current.journeys.map(item => {
+    if (item.slug !== 'deep-cultural-journey' || item.heritageRevision) return item
+    const { tags, summary, heritageRevision } = defaults.journeys.find(card => card.slug === item.slug)
+    return { ...item, tags, summary, heritageRevision }
+  })
+  return current
 }
 
 export function journeyPriceBadge(journey) {

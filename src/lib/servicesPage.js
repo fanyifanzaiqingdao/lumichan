@@ -11,6 +11,14 @@ export function visibleServiceMedia(image) {
 export function verifiedServiceReview(review) {
   return review?.status === 'published' && review.verified === true && review.aiSample !== true && !!review.source?.trim() && !!review.permission?.trim() && !!review.text?.trim() && (!review.image?.src || review.image.authorized === true && review.image.aiGenerated !== true && !!review.image.licenseRecord?.trim())
 }
+// Older published layouts still include the retired sections and put pricing first.
+export function serviceModules(modules, includeHidden = false) {
+  const visible = modules.filter(m => (includeHidden || m.visible) && m.id !== 'why' && m.id !== 'idea')
+  const pricing = visible.find(m => m.id === 'pricing')
+  if (!pricing || !visible.some(m => m.id === 'vehicles')) return visible
+  return visible.filter(m => m !== pricing).flatMap(m => m.id === 'vehicles' ? [m, pricing] : [m])
+}
+
 export function normalizeServicesPage(saved = {}) {
   const legacyGallery = ['/images/services/road-trip.webp','/images/services/interior.webp','/images/services/driver.webp','/images/services/signature.webp','/images/services/planning.webp']
   const replaceLegacyGallery = saved.visualRevision !== '4.0' && Array.isArray(saved.gallery) && saved.gallery.length === legacyGallery.length && saved.gallery.every((image,index) => image.src === legacyGallery[index] && image.authorized !== true && image.published !== false)

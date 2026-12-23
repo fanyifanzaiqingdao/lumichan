@@ -133,15 +133,11 @@
 .page .home.home--v22 .home-reviews{background:var(--v4-cream);color:var(--v4-ink)}
 .page .home.home--v22 .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .page .home.home--v22 .review-grid>*{margin:0;background:var(--v4-paper);border:0;border-radius:14px;overflow:hidden;color:var(--v4-ink)}
-.page .home.home--v22 .review-preview{display:flex;flex-direction:column}
-.page .home.home--v22 .review-preview .review-card__body{display:flex;flex:1;flex-direction:column}
-.page .home.home--v22 .review-preview .review-card__body p{margin:0 0 18px}
-.page .home.home--v22 .review-preview .review-card__body small{margin-top:auto}
-.page .home.home--v22 .review-grid>blockquote>picture{height:245px;display:block}
-.page .home.home--v22 .review-grid img{width:100%;height:245px;object-fit:cover}
-.page .home.home--v22 .review-preview__image img{height:auto;aspect-ratio:5/3}
-.page .home.home--v22 .review-card__body{padding:24px}.page .home.home--v22 .review-card__body p{font:400 26px/1.2 var(--font-serif);color:var(--v4-ink)}
-.page .home.home--v22 .review-card__body :is(small,footer),
+.page .home.home--v22 .review-card{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.page .home.home--v22 .review-grid img{flex:none;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover}
+.page .home.home--v22 .review-card__body{display:flex;flex:1;flex-direction:column;padding:22px clamp(16px,2vw,24px) 18px}
+.page .home.home--v22 .review-card__body p{margin:0 0 14px;color:var(--v4-ink)}
+.page .home.home--v22 .review-card__body small,
 .page .sp-page .sp-reviews .sp-review-author{font:500 14px/1.5 var(--font-sans);color:var(--v4-muted)}
 .page .home.home--v22 .home-faq{background:var(--v4-paper);color:var(--v4-ink)}
 .page .home.home--v22 .home-faq>.section{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}

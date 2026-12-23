@@ -63,7 +63,7 @@ function inquiry_validate(array $input): array
     if ($journeyId !== '' && !isset($journeys[$journeyId])) throw new InvalidArgumentException('Invalid journey_id');
     $journeyName = inquiry_text($input, 'journey_name', 100);
     $sourcePage = inquiry_text($input, 'source_page', 255, true);
-    if (!in_array($sourcePage, ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/about', '/journeys'], true) && !in_array($sourcePage, array_map(fn($slug) => '/journeys/' . $slug, array_keys($journeys)), true)) throw new InvalidArgumentException('Invalid source_page');
+    if (!in_array($sourcePage, ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/services/educational-tours', '/traveler/about', '/journeys'], true) && !in_array($sourcePage, array_map(fn($slug) => '/journeys/' . $slug, array_keys($journeys)), true)) throw new InvalidArgumentException('Invalid source_page');
     // Preserve attribution in existing JSON storage without changing the insert schema.
     $cleanUtm['journey'] = ['id' => $journeyId, 'name' => $journeyId === '' ? '' : ($journeyName ?: $journeys[$journeyId]), 'source_page' => $sourcePage];
 
@@ -99,7 +99,7 @@ function inquiry_journey_metadata(array $row): array
     $allowed = ['cultural-gateway', 'western-sichuan-private-road-trip', 'deep-cultural-journey'];
     try {
         $source = inquiry_text(['source_page' => $row['source_page'] ?? $stored['source_page'] ?? ''], 'source_page', 255);
-        if (in_array($source, ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/about', '/journeys'], true) || in_array($source, array_map(fn($id) => '/journeys/' . $id, $allowed), true)) $result['source_page'] = $source;
+        if (in_array($source, ['/', '/traveler', '/traveler/contact', '/traveler/services', '/traveler/services/educational-tours', '/traveler/about', '/journeys'], true) || in_array($source, array_map(fn($id) => '/journeys/' . $id, $allowed), true)) $result['source_page'] = $source;
     } catch (InvalidArgumentException $e) { /* Ignore malformed historical metadata. */ }
     try {
         $id = inquiry_text($stored, 'id', 64);

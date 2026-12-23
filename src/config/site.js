@@ -1,12 +1,15 @@
 /** Site-wide contact settings */
 export const SITE = {
+  brand: 'Lumichan',
+  businessName: 'Lumichan Travel',
   siteUrl: 'https://lumichan.com.cn',
+  indexHosts: ['lumichan.com.cn', 'www.lumichan.com.cn'],
   contactEmail: 'jin.lu@lumichan.com.cn',
   legalCompanyName: '寰宇纵横国际旅行社（重庆）有限公司四川第四分公司',
   wechatHandle: 'lumichan_china',
   phoneDisplay: '+86 13551117121',
   // International format, digits only (no + / spaces)
-  whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '',
+  whatsappNumber: import.meta.env?.VITE_WHATSAPP_NUMBER || '',
   // Contact location; legal registration is separately reviewed in homepage.legalIdentity.
   address:
     'No. 140, Annex to No. 198 Shijicheng Road, Chengdu High-tech Zone, Chengdu, Sichuan, China',

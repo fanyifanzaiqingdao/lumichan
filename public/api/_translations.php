@@ -25,22 +25,42 @@ function translations_validate(mixed $entries): ?string {
     return null;
 }
 function translations_inventory(): array {
+    $pages = [];
+    foreach (['homepage','services-page','journeys'] as $name) {
+        if ($name === 'journeys') {
+            require_once __DIR__.'/_journeys.php';
+            $data = journeys_load();
+        } elseif ($name === 'homepage') {
+            require_once __DIR__.'/_homepage.php';
+            $data = homepage_upgrade(content_homepage());
+        } else {
+            $data = content_load($name,[__DIR__.'/data/'.$name.'.live.json',__DIR__.'/data/'.$name.'.json']);
+        }
+        if (is_array($data)) $pages[$name] = $data;
+    }
+    return translations_page_strings($pages);
+}
+
+function translations_page_strings(array $pages): array {
     $result = [];
-    $walk = function (mixed $node, string $path, string $key = '') use (&$walk, &$result): void {
+    $walk = function (mixed $node, string $path, string $key = '', bool $legacy = false) use (&$walk, &$result): void {
         if (is_array($node)) {
             foreach ($node as $k => $v) {
                 if (in_array((string)$k, ['translations','media','bookingPolicy','legalIdentity'], true)) continue;
-                $walk($v, $path . '.' . $k, is_int($k) ? $key : (string)$k);
+                // Keep old overrides searchable under All without mixing retired sections into page copy.
+                $retired = ($path === 'homepage' && in_array($k, ['steps','storySequences','whyImageAlt','whyGallery','vlogs'], true))
+                    || ($path === 'homepage.copy' && $k === 'stories')
+                    || (str_starts_with($path, 'homepage.') && $k === 'details')
+                    || ($path === 'services-page.modules' && in_array($v['id'] ?? '', ['why','idea'], true))
+                    || ($path === 'journeys.landing' && in_array($k, ['moods','finalImage'], true))
+                    || ($k === 'story' && ($node['slug'] ?? '') === 'cultural-gateway');
+                $walk($v, $path . '.' . $k, is_int($k) ? $key : (string)$k, $legacy || $retired);
             }
         } elseif (is_string($node) && trim($node) !== '' && preg_match('/(?:title|subtitle|summary|description|intro|eyebrow|body|label|text|note|reassurance|disclaimer|question|answer|highlights|included|bestFor|points|tags|trustPoints|faqs|whyItems|successTitle|successBody|errorMessage|contactAddress|alt|caption|paragraphs|regionCues|goodToKnowTitle|travelInformation)/i', $key)) {
             if (preg_match('~^(?:https?://|/(?! ))~', $node)) return;
-            $result[] = ['source' => $node, 'path' => $path];
+            $result[] = ['source' => $node, 'path' => $path, 'legacy' => $legacy];
         }
     };
-    foreach (['homepage','services-page','journeys'] as $name) {
-        if ($name==='journeys') { require_once __DIR__.'/_journeys.php'; $data=journeys_load(); }
-        else $data=content_load($name,[__DIR__.'/data/'.$name.'.live.json',__DIR__.'/data/'.$name.'.json']);
-        if (is_array($data)) $walk($data, $name);
-    }
+    foreach ($pages as $name => $data) $walk($data, $name);
     return $result;
 }

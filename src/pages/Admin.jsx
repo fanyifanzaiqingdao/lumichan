@@ -9,7 +9,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
 import defaultHomepage from '../data/homepage.js'
 import { normalizeHomepage, quotationTemplate } from '../lib/homepageContent.js'
-import ServicesPageEditor, { Fields as ContentFields } from '../components/ServicesPageEditor.jsx'
+import HomepageEditor from '../components/HomepageEditor.jsx'
+import { ChevronDown, ExternalLink, LogOut } from 'lucide-react'
+import ServicesPageEditor from '../components/ServicesPageEditor.jsx'
 import './Admin.css'
 
 const AUTH_API = '/api/admin-auth.php'
@@ -19,6 +21,16 @@ const HOMEPAGE_API = '/api/admin-homepage.php'
 const LEADS_API = '/api/admin-leads.php'
 const INQUIRIES_API = '/api/admin-inquiries.php'
 const UPLOAD_API = '/api/admin-upload.php'
+
+const mainTabs = [
+  ['homepage', '首页配置'], ['journeys', '旅程页面'], ['services-page', 'Services 页面'],
+  ['translations', 'Translations'], ['inquiries', '咨询线索'], ['chat-history', '客户聊天记录'],
+]
+const otherTabs = [['products', '产品管理'], ['guides', '向导管理'], ['leads', '旅游线索']]
+const previewUrls = {
+  journeys: '/journeys', 'services-page': '/traveler/services', guides: '/traveler/guides',
+  products: '/traveler/itineraries', inquiries: '/traveler/contact',
+}
 
 const EMPTY_PRODUCT = {
   id: '',
@@ -122,7 +134,12 @@ export default function Admin() {
   const [booting, setBooting] = useState(true)
   const [loggedIn, setLoggedIn] = useState(false)
   const [password, setPassword] = useState('')
-  const [tab, setTab] = useState('homepage') // homepage | products | guides | leads
+  const [tab, setTab] = useState('homepage')
+  const [section, setSection] = useState('hero')
+  const [showMore, setShowMore] = useState(false)
+  const [dirty, setDirty] = useState({})
+  const unsaved = Object.values(dirty).some(Boolean)
+  const [reloading, setReloading] = useState(false)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -172,6 +189,8 @@ export default function Admin() {
   async function loadHomepage() {
     const data = await api(HOMEPAGE_API)
     const saved = normalizeHomepage(data.homepage || {})
+    setHomepageSaved(false)
+    markDirty('homepage', false)
     setHomepage({
       ...defaultHomepage,
       ...saved,
@@ -215,15 +234,42 @@ export default function Admin() {
     setDeepseekConfigured(!!data.deepseek_configured)
   }
 
-  async function loadAll() {
-    await Promise.all([loadHomepage(), loadProducts(), loadGuides(guideStatus), loadLeads()])
+  function markDirty(key, value) {
+    setDirty(previous => ({ ...previous, [key]: value }))
   }
+
+  function selectTab(key) {
+    setTab(key)
+    setError('')
+    if (!otherTabs.some(([id]) => id === key)) setShowMore(false)
+    const load = { inquiries: loadInquiries, products: loadProducts, guides: loadGuides, leads: loadLeads }[key]
+    if (load) load().catch(err => setError(err.message))
+  }
+
+  async function reloadHomepage() {
+    if (dirty.homepage && !window.confirm(t('放弃未保存的修改？'))) return
+    setReloading(true)
+    setError('')
+    try { await loadHomepage() }
+    catch (err) { setError(err.message) }
+    finally { setReloading(false) }
+  }
+
+  useEffect(() => {
+    if (!unsaved) return
+    const protect = event => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', protect)
+    return () => window.removeEventListener('beforeunload', protect)
+  }, [unsaved])
 
   useEffect(() => {
     ;(async () => {
       try {
         const ok = await refreshSession()
-        if (ok) await loadAll()
+        if (ok) await loadHomepage()
       } catch (err) {
         setError(err.message)
       } finally {
@@ -277,15 +323,23 @@ export default function Admin() {
       })
       setLoggedIn(true)
       setPassword('')
-      await loadAll()
+      await loadHomepage()
     } catch (err) {
       setError(err.message)
     }
   }
 
   async function handleLogout() {
+    if (unsaved && !window.confirm(t('放弃未保存的修改？'))) return
     await api(AUTH_API, { method: 'POST', body: JSON.stringify({ action: 'logout' }) })
     setLoggedIn(false)
+    setTab('homepage')
+    setSection('hero')
+    setShowMore(false)
+    setDirty({})
+    setLeads([])
+    setInquiries([])
+    setGuideCounts({ all: 0, pending: 0, approved: 0, rejected: 0 })
     setProducts([])
     setGuides([])
     setHomepage(null)
@@ -301,6 +355,7 @@ export default function Admin() {
       })
       setHomepage(data.homepage || homepage)
       setHomepageSaved(true)
+      markDirty('homepage', false)
     } catch (err) {
       setError(err.message)
     } finally {
@@ -309,55 +364,26 @@ export default function Admin() {
   }
 
   function updateHomepage(path, value) {
+    markDirty('homepage', true)
     setHomepageSaved(false)
     setHomepage((current) => {
       const next = structuredClone(current || {})
       let target = next
-      path.slice(0, -1).forEach((key) => {
-        if (target[key] == null) target[key] = typeof key === 'number' ? [] : {}
+      path.slice(0, -1).forEach((key, index) => {
+        if (target[key] == null) target[key] = typeof path[index + 1] === 'number' ? [] : {}
         target = target[key]
       })
       if (path[0] === 'services' && path.length === 3 && path[2] === 'image' && target.image !== value) {
         target.media = { ...target.media, source: '', consentOrLicenseRecord: '', published: false }
       }
       target[path.at(-1)] = value
+      // Both step formats are required by the homepage API. Keep a single editing surface.
+      if (path[0] === 'process' && path[1] === 'steps') {
+        const { number, title, body, reassurance } = next.process.steps[path[2]]
+        next.steps[path[2]] = [number, title, body, reassurance]
+      }
       return next
     })
-  }
-
-  function updateHomepageList(path, value) {
-    updateHomepage(
-      path,
-      value
-        .split('\n')
-        .map((item) => item.trim())
-        .filter(Boolean),
-    )
-  }
-
-  function updateHomepagePairList(path, value) {
-    updateHomepage(
-      path,
-      value
-        .split('\n')
-        .map((line) => line.split('|').map((item) => item.trim()))
-        .filter((items) => items[0] || items[1]),
-    )
-  }
-
-  function updateHomepageGallery(path, value) {
-    updateHomepage(path, value.split('\n').map((line) => {
-      const [src, alt] = line.split('|').map((part) => part.trim())
-      return { src, alt }
-    }).filter((item) => item.src || item.alt))
-  }
-
-  function addHomepageItem(key, item) {
-    updateHomepage([key], [...(homepage?.[key] || []), item])
-  }
-
-  function removeHomepageItem(key, index) {
-    updateHomepage([key], homepage[key].filter((_, itemIndex) => itemIndex !== index))
   }
 
   async function uploadHomepageImage(file, path) {
@@ -711,296 +737,60 @@ export default function Admin() {
     )
   }
 
+  const counts = { guides: guideCounts.pending, leads: leads.filter(lead => lead.status === 'new').length }
+  const activeTool = otherTabs.find(([key]) => key === tab)
+  function tabButton([key, label]) {
+    return <button type="button" key={key} className={tab === key ? 'is-active' : ''}
+      aria-pressed={tab === key} aria-description={dirty[key] ? t('有未保存修改') : undefined} onClick={() => selectTab(key)}>
+      {t(label)}
+      {dirty[key] && <span className="admin-dirty" aria-hidden="true" title={t('有未保存修改')} />}
+      {counts[key] > 0 && <span className="admin-tab-badge">{counts[key]}</span>}
+    </button>
+  }
+
   return (
     <div className="admin-page">
       <header className="admin-top">
-        <div>
-          <h1 className="font-serif">{t("运营后台")}</h1>
-          <p className="admin-muted">{t("首页配置 · 产品上架 · 向导审核 · 旅游线索")}</p>
-        </div>
-        <div className="admin-top__actions"><LanguageSwitcher />
-          <Link to="/support" className="btn btn-outline">{t("客服中心")}</Link>
-          <Link
-            to={tab === 'journeys' ? '/journeys' : tab === 'services-page' ? '/traveler/services' : tab === 'homepage' ? '/traveler' : tab === 'guides' ? '/traveler/guides' : '/traveler/itineraries'}
-            className="btn btn-outline"
-          >{t("查看前台")}</Link>
-          <button type="button" className="btn btn-outline" onClick={handleLogout}>{t("退出")}</button>
-          {t(tab === 'products' ? (
-            <button type="button" className="btn btn-gold" onClick={openCreateProduct}>{t("+ 新建产品")}</button>
-          ) : tab === 'guides' ? (
-            <button type="button" className="btn btn-gold" onClick={openCreateGuide}>{t("+ 新建向导")}</button>
-          ) : tab === 'leads' ? (
-            <button type="button" className="btn btn-gold" onClick={() => openCreateLead()}>{t("+ 导入线索")}</button>
-          ) : tab === 'journeys' || tab === 'services-page' || tab === 'inquiries' || tab === 'chat-history' || tab === 'translations' ? null : (
-            <button type="button" className="btn btn-gold" disabled={saving} onClick={saveHomepage}>
-              {t(saving ? '保存中…' : '保存首页配置')}
-            </button>
-          ))}
+        <h1>{t("运营后台")}</h1>
+        <div className="admin-top__actions">
+          <LanguageSwitcher />
+          <Link to="/support" target="_blank" rel="noopener" className="btn btn-outline">{t("客服中心")}</Link>
+          <Link to={previewUrls[tab] || '/traveler'} target="_blank" rel="noopener" className="btn btn-outline">
+            {t("查看前台")} <ExternalLink size={15} aria-hidden="true" />
+          </Link>
+          <button type="button" className="btn btn-outline" onClick={handleLogout}><LogOut size={15} aria-hidden="true" />{t("退出")}</button>
+          {tab === 'products' && <button type="button" className="btn btn-gold" onClick={openCreateProduct}>{t("+ 新建产品")}</button>}
+          {tab === 'guides' && <button type="button" className="btn btn-gold" onClick={openCreateGuide}>{t("+ 新建向导")}</button>}
+          {tab === 'leads' && <button type="button" className="btn btn-gold" onClick={() => openCreateLead()}>{t("+ 导入线索")}</button>}
         </div>
       </header>
-
-      <div className="admin-tabs">
-        <button type="button" className={tab === 'translations' ? 'is-active' : ''} onClick={() => setTab('translations')}>{t("Translations")}</button>
-        <button type="button" className={tab === 'chat-history' ? 'is-active' : ''} onClick={() => setTab('chat-history')}>{t("客户聊天记录")}</button>
-        <button type="button" className={tab === 'services-page' ? 'is-active' : ''} onClick={() => setTab('services-page')}>{t("Services 页面")}</button>
-        <button type="button" className={tab === 'journeys' ? 'is-active' : ''} onClick={() => setTab('journeys')}>{t("Journeys CMS")}</button>
-        <button type="button" className={tab === 'homepage' ? 'is-active' : ''} onClick={() => setTab('homepage')}>{t("首页配置")}</button>
-        <button type="button" className={tab === 'inquiries' ? 'is-active' : ''} onClick={() => { setTab('inquiries'); loadInquiries().catch((err) => setError(err.message)) }}>{t("咨询线索")}</button>
-        <button type="button" className={tab === 'products' ? 'is-active' : ''} onClick={() => setTab('products')}>{t("产品管理")}</button>
-        <button type="button" className={tab === 'guides' ? 'is-active' : ''} onClick={() => setTab('guides')}>{t("向导管理")}{t(guideCounts.pending > 0 && <span className="admin-tab-badge">{t(guideCounts.pending)}</span>)}
+      <nav className="admin-tabs" aria-label={t('运营后台')}>
+        {mainTabs.map(tabButton)}
+        <button className={activeTool ? 'is-active' : ''} type="button" aria-expanded={showMore}
+          aria-controls="admin-tools" onClick={() => setShowMore(!showMore)}>
+          {t(activeTool && !showMore ? activeTool[1] : '更多工具')} <ChevronDown size={15} aria-hidden="true" />
         </button>
-        <button type="button" className={tab === 'leads' ? 'is-active' : ''} onClick={() => setTab('leads')}>{t("旅游线索")}{t(leads.filter((lead) => lead.status === 'new').length > 0 && (
-            <span className="admin-tab-badge">{t(leads.filter((lead) => lead.status === 'new').length)}</span>
-          ))}
-        </button>
-      </div>
+        <div id="admin-tools" hidden={!showMore}>{otherTabs.map(tabButton)}</div>
+      </nav>
 
-      {t(error && <p className="admin-error">{t(error)}</p>)}
+      {tab !== 'homepage' && error && <p role="alert" className="admin-error">{t(error)}</p>}
 
-      {t(tab === 'translations' && <TranslationEditor />)}
-      {tab === 'journeys' && <JourneysPageEditor />}
-      {t(tab === 'services-page' && <ServicesPageEditor onSharedSettings={() => setTab('homepage')} />)}
-
-      {t(tab === 'chat-history' && <AdminChatHistory />)}
-      {t(tab === 'homepage' && (
-        <section className="admin-homepage-editor">
-          <div className="admin-toolbar">
-            <div>
-              <strong>{t("首页表单配置")}</strong>
-              <p className="admin-muted">{t("编辑首页文案、图片路径、服务卡片、旅程卡片、步骤和 FAQ。保存后刷新前台生效。")}</p>
-            </div>
-            <button type="button" className="btn btn-outline" onClick={loadHomepage}>{t("重新加载")}</button>
-          </div>
-
-          {t(homepage && (
-            <div className="admin-home-form">
-              <div className="admin-home-card">
-                <h2 className="font-serif">{t("SEO / 页面文案")}</h2>
-                <div className="admin-form-grid">
-                  <label className="span-2">{t("SEO 标题")}<input maxLength={80} value={homepage.seo?.title || ''} onChange={(e) => updateHomepage(['seo', 'title'], e.target.value)} />
-                  </label>
-                  <label className="span-2">{t("SEO 描述")}<textarea rows={2} maxLength={180} value={homepage.seo?.description || ''} onChange={(e) => updateHomepage(['seo', 'description'], e.target.value)} />
-                  </label>
-                  {t(Object.entries(homepage.copy || {}).map(([section, fields]) => (
-                    <div className="admin-home-repeat span-2" key={section}>
-                      <strong>{t(section)}</strong>
-                      <div className="admin-form-grid">
-                        {t(Object.entries(fields).map(([field, value]) => (
-                          <label className="span-2" key={field}>{t(field)}
-                            <textarea rows={field === 'intro' ? 2 : 1} value={value} onChange={(e) => updateHomepage(['copy', section, field], e.target.value)} />
-                          </label>
-                        )))}
-                      </div>
-                    </div>
-                  )))}
-                </div>
-              </div>
-              <div className="admin-home-card">
-                <h2 className="font-serif">{t("Hero")}</h2>
-                <div className="admin-form-grid">
-                  <label>{t("Eyebrow")}<input value={homepage.hero?.eyebrow || ''} onChange={(e) => updateHomepage(['hero', 'eyebrow'], e.target.value)} />
-                  </label>
-                  <label>{t("图片路径")}<input value={homepage.hero?.image || ''} onChange={(e) => updateHomepage(['hero', 'image'], e.target.value)} />
-                    <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadHomepageImage(e.target.files?.[0], ['hero', 'image'])} />
-                  </label>
-                  <label>{t("手机首屏图片（留空沿用桌面图）")}<input value={homepage.hero?.mobileImage || ''} onChange={(event) => updateHomepage(['hero','mobileImage'],event.target.value)} /><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => uploadHomepageImage(event.target.files?.[0],['hero','mobileImage'])} /></label>
-                  <label>{t("首屏裁切焦点")}<input value={homepage.hero?.imageFocalPoint || '50% 50%'} onChange={(event) => updateHomepage(['hero','imageFocalPoint'],event.target.value)} /></label>
-                  <label className="span-2">{t("标题")}<input value={homepage.hero?.title || ''} onChange={(e) => updateHomepage(['hero', 'title'], e.target.value)} />
-                  </label>
-                  <label className="span-2">{t("副标题")}<textarea rows={3} value={homepage.hero?.subtitle || ''} onChange={(e) => updateHomepage(['hero', 'subtitle'], e.target.value)} />
-                  </label>
-                  <label>{t("主按钮文字")}<input value={homepage.hero?.primaryCta?.label || ''} onChange={(e) => updateHomepage(['hero', 'primaryCta', 'label'], e.target.value)} />
-                  </label>
-                  <label>{t("主按钮链接")}<input value={homepage.hero?.primaryCta?.href || ''} onChange={(e) => updateHomepage(['hero', 'primaryCta', 'href'], e.target.value)} />
-                  </label>
-                  <label>{t("次按钮文字")}<input value={homepage.hero?.secondaryCta?.label || ''} onChange={(e) => updateHomepage(['hero', 'secondaryCta', 'label'], e.target.value)} />
-                  </label>
-                  <label>{t("次按钮链接")}<input value={homepage.hero?.secondaryCta?.href || ''} onChange={(e) => updateHomepage(['hero', 'secondaryCta', 'href'], e.target.value)} />
-                  </label>
-                  <label className="span-2">{t("信任点（每行一个）")}<textarea rows={4} value={(homepage.hero?.trustPoints || []).join('\n')} onChange={(e) => updateHomepageList(['hero', 'trustPoints'], e.target.value)} />
-                  </label>
-                </div>
-              </div>
-
-              <div className="admin-home-card">
-                <h2 className="font-serif">{t("服务卡片")}</h2>
-                <label>{t("Booking policy version（运营和法律批准后填写）")}<input value={homepage.bookingPolicyVersion || ''} onChange={(e) => updateHomepage(['bookingPolicyVersion'], e.target.value)} />
-                </label>
-                {t((homepage.services || []).map((item, index) => (
-                  <div className="admin-home-repeat" key={item.id || index}>
-                    <div className="admin-form-grid">
-                      <label>{t("编号")}<input value={item.number || ''} onChange={(e) => updateHomepage(['services', index, 'number'], e.target.value)} />
-                      </label>
-                      <label>{t("ID")}<input value={item.id || ''} onChange={(e) => updateHomepage(['services', index, 'id'], e.target.value)} />
-                      </label>
-                      <label className="span-2">{t("标题")}<input value={item.title || ''} onChange={(e) => updateHomepage(['services', index, 'title'], e.target.value)} />
-                      </label>
-                      <label className="span-2">{t("简介")}<textarea rows={2} value={item.summary || ''} onChange={(e) => updateHomepage(['services', index, 'summary'], e.target.value)} />
-                      </label>
-                      <label>{t("价格")}<input value={item.price || ''} onChange={(e) => updateHomepage(['services', index, 'price'], e.target.value)} />
-                      </label>
-                      <label>{t("链接")}<input value={item.href || ''} onChange={(e) => updateHomepage(['services', index, 'href'], e.target.value)} />
-                      </label>
-                      <label>{t("服务详情地址")}<input value={item.detailPageUrl || item.href || ''} onChange={(event) => updateHomepage(['services',index,'detailPageUrl'],event.target.value)} /></label>
-                      <label><span><input type="checkbox" disabled={item.id === 'education'} checked={item.id !== 'education' && item.titleLinkEnabled !== false} onChange={(event) => updateHomepage(['services',index,'titleLinkEnabled'],event.target.checked)} />{t(" 标题链接")}</span></label>
-                      <label><span><input type="checkbox" disabled={item.id === 'education'} checked={item.id !== 'education' && item.imageLinkEnabled !== false} onChange={(event) => updateHomepage(['services',index,'imageLinkEnabled'],event.target.checked)} />{t(" 主图链接")}</span></label>
-                      <label>{t("图片路径")}<input value={item.image || ''} onChange={(e) => updateHomepage(['services', index, 'image'], e.target.value)} />
-                        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadHomepageImage(e.target.files?.[0], ['services', index, 'image'])} />
-                      </label>
-                      <label>{t("图片 alt")}<input value={item.imageAlt || ''} onChange={(e) => updateHomepage(['services', index, 'imageAlt'], e.target.value)} />
-                      </label>
-                      {t(['unit', 'priceNote', 'imageCaption', 'imageFocalPoint'].map((field) => <label key={field}>{t(field)}
-                        <input value={item[field] || ''} onChange={(e) => updateHomepage(['services', index, field], e.target.value)} />
-                      </label>))}
-                      {t(['road-trip','signature'].includes(item.id) && <label className="span-2"><span><input type="checkbox" checked={item.unitApproved === true} onChange={(event) => updateHomepage(['services', index, 'unitApproved'], event.target.checked)} />{t(" 计价单位已获业务确认（请先填写准确单位）")}</span></label>)}
-                      <label className="span-2">{t("包含亮点（每行一项，共三项）")}<textarea rows={3} value={(item.includedHighlights || []).join('\n')} onChange={(e) => updateHomepageList(['services', index, 'includedHighlights'], e.target.value)} /></label>
-                      <label>{t("图片来源")}<input value={item.media?.source || ''} onChange={(e) => updateHomepage(['services', index, 'media', 'source'], e.target.value)} /></label>
-                      <label>{t("图片授权记录")}<input value={item.media?.consentOrLicenseRecord || ''} onChange={(e) => updateHomepage(['services', index, 'media', 'consentOrLicenseRecord'], e.target.value)} /></label>
-                      <label className="span-2"><input type="checkbox" checked={item.media?.published !== false} onChange={(e) => updateHomepage(['services', index, 'media', 'published'], e.target.checked)} />{t(" 发布服务图片")}</label>
-                      <label className="span-2"><input type="checkbox" checked={!!item.media?.aiGenerated} onChange={(e) => updateHomepage(['services', index, 'media', 'aiGenerated'], e.target.checked)} />{t(" AI 生成示意图")}</label>
-                      <p className="span-2 admin-muted">{t("替换图片后默认未发布，请填写新图片的来源和授权记录后再发布。下架图片不影响服务文案和预约入口。")}</p>
-                      <div className="span-2 admin-service-preview">
-                        <figure><img src={item.image} alt={t(item.imageAlt || '')} style={{ objectPosition: item.imageFocalPoint }} /><figcaption>{t("桌面裁切")}</figcaption></figure>
-                        <figure><img src={item.image} alt={t(item.imageAlt || '')} style={{ objectPosition: item.imageFocalPoint }} /><figcaption>{t("手机裁切")}</figcaption></figure>
-                      </div>
-                      <label className="span-2"><input type="checkbox" checked={!!item.bookingApproved} onChange={(e) => updateHomepage(['services', index, 'bookingApproved'], e.target.checked)} />{t(" 取消/改期条款已审批")}</label>
-                      <label>{t("政策状态")}<select value={item.bookingPolicy?.status || 'draft'} onChange={(e) => updateHomepage(['services', index, 'bookingPolicy', 'status'], e.target.value)}><option value="draft">{t("草稿")}</option><option value="approved">{t("已审批")}</option></select></label>
-                      {t(['version', 'dateChange', 'termsHref', 'confirmedBy', 'confirmedOn', 'sourceDocument', 'sourceSha256'].map((field) => <label key={field}>{t(field)}
-                        <input value={item.bookingPolicy?.[field] || ''} onChange={(e) => updateHomepage(['services', index, 'bookingPolicy', field], e.target.value)} />
-                      </label>))}
-                      <p className="span-2 admin-muted">{t("首页固定引用第 1 档 100% 摘要。修改条款时请更新审批记录和版本；完整档位及脚注同步用于详情、条款页和报价模板。")}</p>
-                      {t((item.bookingPolicy?.refundSteps || []).map((step, stepIndex) => <div className="span-2 admin-form-grid" key={stepIndex}>
-                        <label>{t("适用时间 / 阶段")}<input value={step.when} onChange={(e) => updateHomepage(['services', index, 'bookingPolicy', 'refundSteps', stepIndex, 'when'], e.target.value)} /></label>
-                        <label>{t("退款比例 / 状态")}<input value={step.refund} onChange={(e) => updateHomepage(['services', index, 'bookingPolicy', 'refundSteps', stepIndex, 'refund'], e.target.value)} /></label>
-                      </div>))}
-                      <label className="span-2">{t("政策脚注（每行一项）")}<textarea rows={3} value={(item.bookingPolicy?.footnotes || []).join('\n')} onChange={(e) => updateHomepageList(['services', index, 'bookingPolicy', 'footnotes'], e.target.value)} /></label>
-                      <button type="button" className="btn btn-outline span-2" onClick={() => downloadQuotation(item.id)}>{t("下载报价模板（使用已保存的政策）")}</button>
-                      {t(['tagline', 'priceDetail', 'description', 'perfectFor', 'support', 'goodToKnow'].map((field) => (
-                        <label className="span-2" key={field}>{t("详情 ")}{t(field)}
-                          <textarea rows={field === 'description' ? 4 : 2} value={item.details?.[field] || ''} onChange={(e) => updateHomepage(['services', index, 'details', field], e.target.value)} />
-                        </label>
-                      )))}
-                      <label className="span-2">{t("详情 included（每行一项）")}<textarea rows={6} value={(item.details?.included || []).join('\n')} onChange={(e) => updateHomepageList(['services', index, 'details', 'included'], e.target.value)} />
-                      </label>
-                    </div>
-                  </div>
-                )))}
-              </div>
-
-              <div className="admin-home-card">
-                <h2 className="font-serif">{t("旅程卡片")}</h2>
-                {t((homepage.journeys || []).map((item, index) => (
-                  <div className="admin-home-repeat" key={item.slug || index}>
-                    <div className="admin-form-grid">
-                      <label>{t("Slug")}<input value={item.slug || ''} onChange={(e) => updateHomepage(['journeys', index, 'slug'], e.target.value)} />
-                      </label>
-                      <label>{t("天数")}<input value={item.duration || ''} onChange={(e) => updateHomepage(['journeys', index, 'duration'], e.target.value)} />
-                      </label>
-                      <label className="span-2">{t("标题")}<input value={item.title || ''} onChange={(e) => updateHomepage(['journeys', index, 'title'], e.target.value)} />
-                      </label>
-                      <label className="span-2">{t("简介")}<textarea rows={2} value={item.summary || ''} onChange={(e) => updateHomepage(['journeys', index, 'summary'], e.target.value)} />
-                      </label>
-                      <label>{t("图片路径")}<input value={item.image || ''} onChange={(e) => updateHomepage(['journeys', index, 'image'], e.target.value)} />
-                        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadHomepageImage(e.target.files?.[0], ['journeys', index, 'image'])} />
-                      </label>
-                      <label>{t("图片 alt")}<input value={item.imageAlt || ''} onChange={(e) => updateHomepage(['journeys', index, 'imageAlt'], e.target.value)} />
-                      </label>
-                      <label>{t("价格")}<input value={item.price || ''} onChange={(e) => updateHomepage(['journeys', index, 'price'], e.target.value)} />
-                      </label>
-                      <label><span><input type="checkbox" checked={item.showHomepagePrice === true} onChange={(event) => updateHomepage(['journeys',index,'showHomepagePrice'],event.target.checked)} />{t(" 首页显示已审批价格（默认关闭）")}</span></label>
-                      <label>{t("图片上的起价标签（如 From USD 299，留空不显示）")}<input value={item.priceBadge || ''} onChange={(e) => updateHomepage(['journeys', index, 'priceBadge'], e.target.value)} />
-                      </label>
-                      <label><input type="checkbox" checked={!!item.priceBadgeApproved} onChange={(e) => updateHomepage(['journeys', index, 'priceBadgeApproved'], e.target.checked)} />{t(" 起价标签已批准发布（不代表最终报价）")}</label>
-                      <label className="span-2">{t("标签（每行一个）")}<textarea rows={3} value={(item.tags || []).join('\n')} onChange={(e) => updateHomepageList(['journeys', index, 'tags'], e.target.value)} />
-                      </label>
-                      <label className="span-2">{t("团型说明")}<input value={item.groupBasis || ''} onChange={(e) => updateHomepage(['journeys', index, 'groupBasis'], e.target.value)} />
-                      </label>
-                      <label className="span-2"><input type="checkbox" checked={!!item.priceApproved} onChange={(e) => updateHomepage(['journeys', index, 'priceApproved'], e.target.checked)} />{t(" 价格和成团人数已批准发布")}</label>
-                      <label className="span-2"><input type="checkbox" checked={!!item.detailsApproved} onChange={(e) => updateHomepage(['journeys', index, 'detailsApproved'], e.target.checked)} />{t(" 路线详情已批准发布")}</label>
-                      <label className="span-2">{t("详情 highlights（每行一项）")}<textarea rows={4} value={(item.details?.highlights || []).join('\n')} onChange={(e) => updateHomepageList(['journeys', index, 'details', 'highlights'], e.target.value)} />
-                      </label>
-                      <label className="span-2">{t("详情 suggested flow（每行一项，未经批准保持空白）")}<textarea rows={4} value={(item.details?.flow || []).join('\n')} onChange={(e) => updateHomepageList(['journeys', index, 'details', 'flow'], e.target.value)} />
-                      </label>
-                      {t(['idealFor', 'note'].map((field) => <label className="span-2" key={field}>{t("详情 ")}{t(field)}
-                        <textarea rows={2} value={item.details?.[field] || ''} onChange={(e) => updateHomepage(['journeys', index, 'details', field], e.target.value)} />
-                      </label>))}
-                      <label className="span-2">{t("详情 gallery（每行：图片路径 | alt）")}<textarea rows={3} value={(item.details?.gallery || []).map((image) => `${image.src} | ${image.alt}`).join('\n')} onChange={(e) => updateHomepageGallery(['journeys', index, 'details', 'gallery'], e.target.value)} />
-                      </label>
-                    </div>
-                  </div>
-                )))}
-              </div>
-
-              <div className="admin-home-card">
-                <h2 className="font-serif">{t("Why / Steps / FAQ")}</h2>
-                {t((homepage.whyGallery || []).map((image, index) => <fieldset key={index} className="admin-form-grid">
-                  <legend>{t("轮播图片 ")}{t(index + 1)}</legend>
-                  <label>{t("图片路径")}<input value={image.src || ''} onChange={(e) => updateHomepage(['whyGallery', index, 'src'], e.target.value)} />
-                    <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadHomepageImage(e.target.files?.[0], ['whyGallery', index, 'src'])} />
-                  </label>
-                  <label>{t("图片 alt")}<input value={image.alt || ''} onChange={(e) => updateHomepage(['whyGallery', index, 'alt'], e.target.value)} /></label>
-                  <label><input type="checkbox" checked={!!image.aiGenerated} onChange={(e) => updateHomepage(['whyGallery', index, 'aiGenerated'], e.target.checked)} />{t(" AI 生成示意图（非真实客户或场地照片）")}</label>
-                </fieldset>))}
-                <div className="admin-form-grid">
-                  <label className="span-2">{t("Why 图片路径")}<input value={homepage.whyImage || ''} onChange={(e) => updateHomepage(['whyImage'], e.target.value)} />
-                    <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadHomepageImage(e.target.files?.[0], ['whyImage'])} />
-                  </label>
-                  <label className="span-2">{t("Why 图片 alt")}<input value={homepage.whyImageAlt || ''} onChange={(e) => updateHomepage(['whyImageAlt'], e.target.value)} />
-                  </label>
-                  <label className="span-2">{t("Why 条目（每行：标题 | 描述）")}<textarea rows={5} value={(homepage.whyItems || []).map((item) => item.join(' | ')).join('\n')} onChange={(e) => updateHomepagePairList(['whyItems'], e.target.value)} />
-                  </label>
-                  <label className="span-2">{t("步骤（每行：编号 | 标题 | 描述 | 标签）")}<textarea rows={7} value={(homepage.process?.steps || []).map((item) => [item.number, item.title, item.body, item.reassurance].join(' | ')).join('\n')} onChange={(e) => {
-                      const rows = e.target.value.split('\n').map((line) => line.split('|').map((part) => part.trim()))
-                      updateHomepage(['process', 'steps'], rows.map(([number, title, body, reassurance], i) => ({ order: i + 1, number, title, body, reassurance })))
-                      updateHomepage(['steps'], rows)
-                    }} />
-                  </label>
-                  <label className="span-2">{t("FAQ（每行：问题 | 答案）")}<textarea rows={8} value={(homepage.faqs || []).map((item) => item.join(' | ')).join('\n')} onChange={(e) => updateHomepagePairList(['faqs'], e.target.value)} />
-                  </label>
-                </div>
-              </div>
-              <div className="admin-home-card">
-                <h2 className="font-serif">{t("咨询表单文案")}</h2>
-                <div className="admin-form-grid">
-                  {t(Object.entries(homepage.formConfig || {}).map(([field, value]) => (
-                    <label className="span-2" key={field}>{t(field)}
-                      <input value={value} onChange={(e) => updateHomepage(['formConfig', field], e.target.value)} />
-                    </label>
-                  )))}
-                </div>
-              </div>
-              <div className="admin-home-card"><h2>{t("Journey Stories 静帧序列")}</h2><p>{t("三组各四帧；默认自动切换，可手动暂停，遵循减弱动态偏好。这里不是视频。")}</p>{t((homepage.storySequences || []).map((story,index) => <details key={story.id} className="admin-service-module"><summary>{t(story.title)}</summary><ContentFields value={story} path={['storySequences',index]} change={updateHomepage} /></details>))}</div>
-              <div className="admin-home-card"><h2>{t("页脚联系信息")}</h2><ContentFields value={homepage.footer || {}} path={['footer']} change={updateHomepage} /></div>
-              <div className="admin-home-card"><h2>{t("登记主体与登记地址（与联系地址分开）")}</h2><p>{t("附件登记地址为待核验草稿。填写审核人与生效日期并审核通过后，才对正式页面发布。")}</p><ContentFields value={homepage.legalIdentity || {}} path={['legalIdentity']} change={updateHomepage} /></div>
-              <div className="admin-home-card">
-                <h2 className="font-serif">{t("Guest Stories / 旅客评价")}</h2>
-                <p className="admin-muted">{t("首页标题和介绍可在上方 reviews 文案配置中修改。")}</p>
-                <p className="admin-muted">{t("照片和评价均需授权并审批。正式环境无真实授权评价时保留栏目空态；开发和测试环境显示明确标注的 AI 样例。")}</p>
-                {t((homepage.reviews || []).map((item, index) => (
-                  <div className="admin-home-repeat" key={index}>
-                    <div className="admin-form-grid">
-                      {t(['id', 'quote', 'guestDisplayName', 'tripContext', 'image', 'imageAlt', 'imageFocalPoint', 'imageConsentRecord', 'reviewConsentRecord', 'reviewSource'].map((field) => <label key={field}>{t(field)}<input value={item[field] || ''} onChange={(e) => updateHomepage(['reviews', index, field], e.target.value)} /></label>))}
-                      <label>{t("顺序")}<input type="number" min="1" value={item.order || index + 1} onChange={(e) => updateHomepage(['reviews', index, 'order'], Number(e.target.value))} /></label>
-                      <label>{t("审批")}<select value={item.status || 'draft'} onChange={(e) => updateHomepage(['reviews', index, 'status'], e.target.value)}><option value="draft">{t("草稿")}</option><option value="approved">{t("已审批")}</option></select></label>
-                      <label>{t("上传照片")}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadHomepageImage(e.target.files?.[0], ['reviews', index, 'image'])} /></label>
-                      <label><input type="checkbox" checked={!!item.published} onChange={(e) => updateHomepage(['reviews', index, 'published'], e.target.checked)} />{t(" 发布")}</label>
-                    </div>
-                    <button type="button" className="btn btn-outline" onClick={() => removeHomepageItem('reviews', index)}>{t("删除")}</button>
-                  </div>
-                )))}
-                <button type="button" className="btn btn-outline" onClick={() => addHomepageItem('reviews', { id: crypto.randomUUID(), order: (homepage.reviews?.length || 0) + 1, quote: '', guestDisplayName: '', tripContext: '', image: '', imageAlt: '', imageFocalPoint: '50% 50%', imageConsentRecord: '', reviewConsentRecord: '', reviewSource: '', layoutOnly: false, aiGenerated: false, status: 'draft', published: false })}>{t("新增 Review")}</button>
-              </div>
-            </div>
-          ))}
-
-          <div className="admin-modal__actions">
-            {t(homepageSaved && <span role="status">{t("配置已保存")}</span>)}
-            <button type="button" className="btn btn-gold" disabled={saving} onClick={saveHomepage}>
-              {t(saving ? '保存中…' : '保存首页配置')}
-            </button>
-          </div>
-        </section>
-      ))}
+      {/* Keep an edited page mounted when following a shortcut to another editor. */}
+      {(tab === 'translations' || dirty.translations) && <div hidden={tab !== 'translations'}>
+        <TranslationEditor onDirtyChange={value => markDirty('translations', value)} />
+      </div>}
+      {(tab === 'journeys' || dirty.journeys) && <div hidden={tab !== 'journeys'}>
+        <JourneysPageEditor onDirtyChange={value => markDirty('journeys', value)} />
+      </div>}
+      {(tab === 'services-page' || dirty['services-page']) && <div hidden={tab !== 'services-page'}>
+        <ServicesPageEditor onDirtyChange={value => markDirty('services-page', value)}
+          onSharedSettings={() => { setSection('pricing'); selectTab('homepage') }} />
+      </div>}
+      {tab === 'chat-history' && <AdminChatHistory />}
+      {tab === 'homepage' && <HomepageEditor home={homepage} section={section} onSection={setSection}
+        onTab={selectTab} onChange={updateHomepage} onUpload={uploadHomepageImage} onQuote={downloadQuotation}
+        onSave={saveHomepage} onReload={reloadHomepage} busy={saving || reloading} error={error}
+        saved={homepageSaved} dirty={dirty.homepage} />}
 
       {t(tab === 'inquiries' && (
         <section className="admin-homepage-editor">
