@@ -7,6 +7,7 @@ import { Link, Navigate, useLocation } from '../i18n/router.jsx'
 import { Users, Compass, CarFront, ShieldCheck, Headphones, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import defaultHomepage from '../data/homepage.js'
 import { normalizeHomepage } from '../lib/homepageContent.js'
+import { serviceReviews } from '../data/guestReviews.js'
 import { normalizeServicesPage, serviceModules, safeServiceLink, servicesPreview, visibleServiceMedia } from '../lib/servicesPage.js'
 import BookingPolicy from '../components/BookingPolicy.jsx'
 import { track } from '../lib/analytics.js'
@@ -96,7 +97,6 @@ function Education({ service }) {
 export default function Services({ educationOnly = false }) {
   const [content, setContent] = useState(() => normalizeServicesPage())
   const [home, setHome] = useState(defaultHomepage)
-  const [previewReviews, setPreviewReviews] = useState([])
   const [fullImage, setFullImage] = useState(null)
   const dialog = useRef(null)
   const opener = useRef(null)
@@ -106,9 +106,6 @@ export default function Services({ educationOnly = false }) {
     const controller = new AbortController()
     publicContent('/api/services-page.php', { signal: controller.signal }).then((r) => r.ok ? r.json() : Promise.reject()).then((data) => setContent(normalizeServicesPage(data.page))).catch(() => {})
     publicContent('/api/homepage.php', { signal: controller.signal }).then((r) => r.ok ? r.json() : Promise.reject()).then((data) => setHome(normalizeHomepage(data.homepage))).catch(() => {})
-    if (import.meta.env.DEV || import.meta.env.MODE === 'staging') import('../data/guestReviews.js').then(({ serviceReviews }) => {
-      if (!controller.signal.aborted) setPreviewReviews(serviceReviews)
-    })
     return () => controller.abort()
   }, [])
   useEffect(() => {
@@ -131,7 +128,7 @@ export default function Services({ educationOnly = false }) {
     setGalleryPage(Math.max(0, Math.min(galleryPages.length - 1, activeGalleryPage + direction)))
   }
   const [expandedService, setExpandedService] = useState(null)
-  const reviews = content.reviews.length ? content.reviews : servicesPreview ? previewReviews : []
+  const reviews = content.reviews.length ? content.reviews : serviceReviews
   const program = content.services.find(service => service.id === 'education')
   if (educationOnly) return <Education service={program} />
   const render = {

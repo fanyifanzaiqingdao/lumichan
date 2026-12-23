@@ -15,9 +15,7 @@ import { Car, UserRound, Route, ChevronDown } from 'lucide-react'
 import { journeyPriceBadge, normalizeHomepage, publishedReviews, serviceImage } from '../lib/homepageContent.js'
 import './HomeBase.css'
 
-const ReviewPreview = import.meta.env.DEV || import.meta.env.MODE === 'staging'
-  ? lazy(() => import('../components/ReviewPreview.jsx'))
-  : null
+const GuestReviews = lazy(() => import('../components/ReviewPreview.jsx'))
 
 function HeadingText({ text, accent }) {
   text = t(text)
@@ -222,7 +220,7 @@ export default function Home() {
         </div>
       </section>
 
-      {(reviews.length > 0 || ReviewPreview) && <section className="home-reviews section section-pad" id="reviews" aria-labelledby="reviews-heading">
+      <section className="home-reviews section section-pad" id="reviews" aria-labelledby="reviews-heading">
         <div className="section-head"><p className="eyebrow">{t(copy.reviews.eyebrow)}</p><h2 id="reviews-heading" className="font-serif"><HeadingText text={copy.reviews.title} accent="Stay With You." /></h2><p>{t(copy.reviews.intro)}</p></div>
         {reviews.length > 0
           ? <div className="review-grid">{reviews.map(item => (
@@ -230,8 +228,8 @@ export default function Home() {
                 image={{ src: item.image, alt: item.imageAlt, focalPoint: item.imageFocalPoint }}
                 byline={t(item.guestDisplayName) + ' · ' + t(item.tripContext)} />
             ))}</div>
-          : <Suspense fallback={null}><ReviewPreview /></Suspense>}
-      </section>}
+          : <Suspense fallback={null}><GuestReviews /></Suspense>}
+      </section>
 
       <section className="home-faq section-pad" id="faq">
         <div className="section">
