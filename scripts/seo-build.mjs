@@ -66,6 +66,11 @@ export async function writeSeoPages(root,staging){
   let html=template.replace(/<title>[\s\S]*?<\/title>/,`<title>${SEO_ROUTES[path].title}</title>`).replace('</head>','<meta name="robots" content="noindex,nofollow" />\n</head>')
   const directory=resolve(root,path.slice(1));await mkdir(directory,{recursive:true});await writeFile(resolve(directory,'index.html'),html)
  }
- if(!staging)await writeFile(resolve(root,'sitemap.xml'),sitemap())
+ if(!staging){
+  await writeFile(resolve(root,'sitemap.xml'),sitemap())
+  const robots = resolve(root,'robots.txt')
+  const rules = await readFile(robots,'utf8')
+  await writeFile(robots,rules.replace(/^Sitemap:.*$/m,'Sitemap: '+origin+'/sitemap.xml'))
+ }
 }
 if(process.argv.includes('--sitemap'))await writeFile(new URL('../public/sitemap.xml',import.meta.url),sitemap())
