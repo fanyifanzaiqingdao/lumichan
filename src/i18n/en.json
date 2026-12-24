@@ -534,5 +534,8 @@
   "文案范围": "Text source",
   "页面文案": "Page content",
   "卡片图片": "Card image",
-  "导航标题": "Navigation title"
+  "导航标题": "Navigation title",
+  "其他语言译文（可选）": "Other translations (optional)",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "If a translation is missing, visitors see a notice in that language followed by the English original.",
+  "翻译语言": "Translation language"
 }

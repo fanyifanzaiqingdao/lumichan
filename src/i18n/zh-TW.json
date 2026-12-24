@@ -1953,7 +1953,7 @@
   "Save translations": "儲存多語言文案",
   "Translations saved. Refresh the website to see changes.": "多語言文案已儲存，重新整理前台即可查看。",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "按語言分別維護文案。留空時沿用內建文字，不修改價格、連結或業務編號。",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "智慧客服答案目前提供英文和簡體中文，人工訊息保留原文。",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "你可以要求切換回覆語言。缺少譯文時將顯示英文原文，人工訊息保留原文。",
   "Explore selected cultural landscapes of western and northern Sichuan, where Tibetan and Qiang traditions are expressed through architecture, craftsmanship, festivals and everyday life.": "探索川西與川北精選文化景觀，藏羌傳統在建築、工藝、節慶與日常生活中展現。",
   "Explore the Cultural Layers of Sichuan": "探索四川的文化層理",
   "Explore this journey": "探索此旅程",
@@ -2444,5 +2444,8 @@
   "Academic, cultural expert or specialist exchanges when arranged": "依約安排學者、文化專家或專業人士交流",
   "Company and institutional visits when available": "視接待情況安排企業及機構參訪",
   "Private transportation, accommodation and dining coordination as quoted": "依報價協調專車、住宿和餐飲",
-  "Journey management from preparation through the agreed program": "從籌備到計畫結束的全程管理"
+  "Journey management from preparation through the agreed program": "從籌備到計畫結束的全程管理",
+  "其他语言译文（可选）": "其他語言譯文（選填）",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "若無譯文，會先以該語言提示訪客，再顯示英文原文。",
+  "翻译语言": "翻譯語言"
 }

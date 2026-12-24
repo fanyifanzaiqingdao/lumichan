@@ -22,14 +22,21 @@ try {
         $c=api_config();
         api_json(200,['ok'=>true,'conversations'=>array_slice($rows,0,100),'has_more'=>$more,'settings'=>support_settings()+['wecom_configured'=>!empty($c['support_wecom_webhook']),'mail_configured'=>!empty($c['send_mail']),'daily_ai_limit'=>$c['support_daily_ai_limit'] ?? 200]]);
     }
-    $b=support_body(); $action=$b['action'] ?? '';
+    $b=support_body(160000); $action=$b['action'] ?? '';
     if ($action==='knowledge') {
         if (!$staff['admin']) api_json(403,['ok'=>false,'error'=>'仅管理员可以维护知识库']);
         $id=support_text($b['id'] ?? '',32); if ($id==='') $id=bin2hex(random_bytes(16));
         if(!preg_match('/^[a-f0-9]{32}$/',$id)) throw new InvalidArgumentException('系统条目由网站内容维护，不能在此覆盖');
         if (!support_query('SELECT id FROM support_knowledge WHERE id=?',[$id])->fetchColumn() && (int)support_query('SELECT COUNT(*) FROM support_knowledge')->fetchColumn()>=200) throw new InvalidArgumentException('自定义知识条目上限为 200 条，请维护已有条目');
         $title=support_text($b['title'] ?? '',200,true); $en=support_text($b['answer_en'] ?? '',4000,true); $zh=support_text($b['answer_zh'] ?? '',4000,true);
-        support_query('INSERT INTO support_knowledge (id,title,answer_en,answer_zh,published,updated_at) VALUES (?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE title=VALUES(title),answer_en=VALUES(answer_en),answer_zh=VALUES(answer_zh),published=VALUES(published),updated_at=VALUES(updated_at)',[$id,$title,$en,$zh,($b['published'] ?? false)===true?1:0]);
+        // Older editors omit translations. Keep saved translations in that case.
+        $translations=array_key_exists('translations',$b)
+            ? json_encode(support_validate_translations($b['translations']),JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR) : null;
+        support_query('INSERT INTO support_knowledge (id,title,answer_en,answer_zh,translations,published,updated_at)
+            VALUES (?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE title=VALUES(title),answer_en=VALUES(answer_en),
+            answer_zh=VALUES(answer_zh),translations=COALESCE(VALUES(translations),translations),
+            published=VALUES(published),updated_at=VALUES(updated_at)',
+            [$id,$title,$en,$zh,$translations,($b['published'] ?? false)===true?1:0]);
         api_json(200,['ok'=>true]);
     }
     $id=support_text($b['id'] ?? '',32,true);

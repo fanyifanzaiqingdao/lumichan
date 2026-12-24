@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS support_conversations (
  assignee varchar(200) NOT NULL DEFAULT '',
  email varchar(200) NOT NULL DEFAULT '',
  language varchar(8) NOT NULL DEFAULT 'en',
+ language_explicit tinyint NOT NULL DEFAULT 0,
  ai_consent tinyint NOT NULL DEFAULT 0,
  consent_version varchar(40) NOT NULL,
  created_at datetime NOT NULL,
@@ -45,6 +46,7 @@ CREATE TABLE IF NOT EXISTS support_otp (
 CREATE TABLE IF NOT EXISTS support_knowledge (
  id char(32) PRIMARY KEY, title varchar(200) NOT NULL,
  answer_en text NOT NULL, answer_zh text NOT NULL,
+ translations mediumtext NULL,
  published tinyint NOT NULL DEFAULT 0, updated_at datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

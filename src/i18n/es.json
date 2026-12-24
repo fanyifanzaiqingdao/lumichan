@@ -1953,7 +1953,7 @@
   "Save translations": "Guardar traducciones",
   "Translations saved. Refresh the website to see changes.": "Traducciones guardadas. Actualiza el sitio para ver los cambios.",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "Edita cada idioma por separado. Los campos vacíos usan el texto predeterminado. Los precios, enlaces e identificadores no cambian.",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "Las respuestas automáticas están disponibles en inglés y chino simplificado. Los mensajes del equipo se muestran en su idioma original.",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "Puedes pedir un cambio de idioma. Si falta una traducción, verás el original en inglés. Los mensajes del equipo se muestran en su idioma original.",
   "PLACES, PRACTICES & LIVING TRADITIONS": "LUGARES, PRÁCTICAS Y TRADICIONES VIVAS",
   "PLAN THIS JOURNEY": "PLANIFICA ESTE VIAJE",
   "Panda viewing — AI illustration": "Observación de pandas — ilustración de IA",
@@ -2444,5 +2444,8 @@
   "Academic, cultural expert or specialist exchanges when arranged": "Intercambios acordados con académicos y especialistas",
   "Company and institutional visits when available": "Visitas a empresas e instituciones según disponibilidad",
   "Private transportation, accommodation and dining coordination as quoted": "Coordinación de transporte privado, alojamiento y comidas según presupuesto",
-  "Journey management from preparation through the agreed program": "Gestión del viaje desde la preparación hasta el final del programa"
+  "Journey management from preparation through the agreed program": "Gestión del viaje desde la preparación hasta el final del programa",
+  "其他语言译文（可选）": "Otras traducciones (opcionales)",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "Si falta la traducción, se muestra un aviso en ese idioma seguido del original en inglés.",
+  "翻译语言": "Idioma de traducción"
 }

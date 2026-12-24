@@ -1953,7 +1953,7 @@
   "Save translations": "Übersetzungen speichern",
   "Translations saved. Refresh the website to see changes.": "Übersetzungen gespeichert. Aktualisieren Sie die Website, um die Änderungen zu sehen.",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "Bearbeiten Sie jede Sprache separat. Leere Felder verwenden den Standardtext. Preise, Links und Geschäfts-IDs bleiben unverändert.",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "Automatische Antworten sind derzeit auf Englisch und vereinfachtem Chinesisch verfügbar. Nachrichten des Teams werden im Original angezeigt.",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "Sie können um einen Sprachwechsel bitten. Fehlt eine Übersetzung, wird der englische Originaltext angezeigt. Nachrichten des Teams bleiben im Original.",
   "Traditional courtyard — AI illustration": "Traditioneller Innenhof — KI-Illustration",
   "Traditional courtyard — AI illustrative concept": "Traditioneller Innenhof — KI-Illustrationskonzept",
   "Traditional courtyard — AI illustrative concept; not a verified location": "Traditioneller Innenhof — KI-Illustrationskonzept; kein verifizierter Ort",
@@ -2444,5 +2444,8 @@
   "Academic, cultural expert or specialist exchanges when arranged": "Vereinbarter Austausch mit Fachleuten aus Wissenschaft und Kultur",
   "Company and institutional visits when available": "Unternehmens- und Institutionsbesuche nach Verfügbarkeit",
   "Private transportation, accommodation and dining coordination as quoted": "Organisation von Privatfahrten, Unterkunft und Verpflegung laut Angebot",
-  "Journey management from preparation through the agreed program": "Reisebetreuung von der Vorbereitung bis zum Programmende"
+  "Journey management from preparation through the agreed program": "Reisebetreuung von der Vorbereitung bis zum Programmende",
+  "其他语言译文（可选）": "Weitere Übersetzungen (optional)",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "Fehlt die Übersetzung, erscheint ein Hinweis in dieser Sprache vor dem englischen Original.",
+  "翻译语言": "Übersetzungssprache"
 }

@@ -1953,7 +1953,7 @@
   "Save translations": "Salva le traduzioni",
   "Translations saved. Refresh the website to see changes.": "Traduzioni salvate. Aggiorna il sito per vedere le modifiche.",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "Modifica ogni lingua separatamente. I campi vuoti usano il testo predefinito. Prezzi, link e ID restano invariati.",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "Le risposte automatiche sono disponibili in inglese e cinese semplificato. I messaggi del team sono mostrati nella lingua originale.",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "Puoi chiedere di cambiare lingua. Se manca la traduzione, vedrai l’originale inglese. I messaggi del team restano nella lingua originale.",
   " account *": " account *",
   "A DEEPER WAY TO DISCOVER CHINESE CULTURE": "UN MODO PIÙ PROFONDO DI SCOPRIRE LA CULTURA CINESE",
   "A JOURNEY INTO WESTERN SICHUAN": "UN VIAGGIO NEL SICHUAN OCCIDENTALE",
@@ -2444,5 +2444,8 @@
   "Academic, cultural expert or specialist exchanges when arranged": "Incontri concordati con accademici ed esperti",
   "Company and institutional visits when available": "Visite ad aziende e istituzioni secondo disponibilità",
   "Private transportation, accommodation and dining coordination as quoted": "Coordinamento di trasporto privato, alloggio e pasti secondo preventivo",
-  "Journey management from preparation through the agreed program": "Gestione del viaggio dalla preparazione alla fine del programma"
+  "Journey management from preparation through the agreed program": "Gestione del viaggio dalla preparazione alla fine del programma",
+  "其他语言译文（可选）": "Altre traduzioni (facoltative)",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "Se manca la traduzione, un avviso in quella lingua precede il testo originale inglese.",
+  "翻译语言": "Lingua di traduzione"
 }

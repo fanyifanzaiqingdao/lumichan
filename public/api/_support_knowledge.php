@@ -6,8 +6,16 @@ function support_knowledge(): array {
     $home = homepage_public($home);
     $entries = [];
     $add = static function($id,$title,$en,$zh,$source='/traveler/services') use (&$entries) {
-        $entries[$id]=['id'=>$id,'title'=>$title,'answer_en'=>$en,'answer_zh'=>$zh,'source'=>$source,'published'=>true,'locked'=>true];
+        $translations=support_phrases()[$id] ?? [];
+        unset($translations['en'],$translations['zh']);
+        $entries[$id]=['id'=>$id,'translations'=>$translations,'title'=>$title,'answer_en'=>$en,'answer_zh'=>$zh,'source'=>$source,'published'=>true,'locked'=>true];
     };
+    $add('reply-language','Switch chat language / 切换回复语言',support_phrase('reply-language','en'),support_phrase('reply-language','zh'),'');
+    $add('languages','Supported chat languages / 支持哪些对话语言',support_phrase('languages','en'),support_phrase('languages','zh'),'');
+    $list="\n".implode(' · ',support_locale_names());
+    $entries['languages']['answer_en'].=$list;
+    $entries['languages']['answer_zh'].=$list;
+    foreach ($entries['languages']['translations'] as $code=>$label) $entries['languages']['translations'][$code].=$list;
     $add('services','Services / 四类服务','Choose planning and local support, a private road trip, a signature private journey, or an educational and cultural program. Which kind of support would help you most?','可选择行程规划与当地支持、私人公路旅行、私人定制旅程，或教育与文化交流项目。你更需要哪类支持？');
     $add('about-lumichan','About Lumichan company / 公司介绍','Lumichan is rooted in Chengdu and designs private journeys around travelers’ interests, pace and service needs. Its core expertise is Sichuan, Western Sichuan and Chongqing. The registered entity presented in the company profile is Sichuan Fourth Branch of Huanyu Zongheng International Travel Agency (Chongqing) Co., Ltd. For a partnership, the team should confirm the contracting entity and operating permissions against current original documents.','Lumichan 立足成都，围绕旅客兴趣、节奏和服务需求设计私人旅程，核心目的地为四川、川西和重庆。公司介绍中的主体为寰宇纵横国际旅行社（重庆）有限公司四川第四分公司；合作签约主体及经营权限须由团队结合现行原件核实。','/traveler/about');
     $add('destinations','Destinations Sichuan Chongqing Yunnan Xinjiang / 目的地覆盖','Our home ground is Sichuan, Western Sichuan and Chongqing. Examples include Chengdu culture, Tibetan culture and mountain road trips, Taoist heritage, Sanxingdui and the Leshan Giant Buddha. Guizhou and Yunnan, and Southern Xinjiang are sample journey possibilities; local resources, availability and service requirements must be checked before confirmation.','我们的核心目的地为四川、川西和重庆，体验包括成都文化、藏文化与山地公路旅行、道教文化、三星堆和乐山大佛。贵州与云南、南疆属于可讨论的示例路线，需核实当地资源、可订情况及服务需求后确认。','/traveler/about');
@@ -42,6 +50,7 @@ function support_knowledge(): array {
     $add('inquiry','Inquiry booking payment / 咨询预订付款','Submitting an inquiry requires no payment and does not confirm a booking. The team will clarify scope, price and terms with you.','提交咨询无需付款，也不代表预订成功。团队会进一步确认范围、价格和条款。','/traveler#inquiry');
     $add('contact','Human contact office hours / 人工联系时间', 'Contact '.SUPPORT_EMAIL.'. WeChat: lumichan_china. Mon-Fri 08:30-16:00; Sat-Sun 09:00-13:00, China time (UTC+8). These are office hours, not a guaranteed response time. WhatsApp is not currently offered.', '人工邮箱：'.SUPPORT_EMAIL.'。微信：lumichan_china。周一至周五 08:30–16:00，周六至周日 09:00–13:00，中国时间。此为接待时间，不承诺具体回复时限；暂不使用 WhatsApp。','/traveler/contact');
     foreach(support_query('SELECT * FROM support_knowledge ORDER BY updated_at DESC LIMIT 200')->fetchAll() as $row) {
+        $row['translations']=json_decode($row['translations'] ?? '{}',true) ?: [];
         $entries[$row['id']]=$row+['locked'=>false,'source'=>''];
         $entries[$row['id']]['published']=(bool)$row['published'];
     }
