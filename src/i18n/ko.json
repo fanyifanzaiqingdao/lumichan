@@ -1953,7 +1953,7 @@
   "Save translations": "번역 저장",
   "Translations saved. Refresh the website to see changes.": "번역을 저장했습니다. 사이트를 새로고침하면 변경 사항을 볼 수 있습니다.",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "언어별로 문구를 편집합니다. 비워 두면 기본 문구를 사용하며 가격, 링크, 업무 ID는 변경되지 않습니다.",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "자동 응답은 현재 영어와 중국어 간체로 제공됩니다. 상담원 메시지는 원문으로 표시됩니다.",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "답변 언어 변경을 요청할 수 있습니다. 번역이 없으면 영어 원문이 표시되며 상담원 메시지는 원문으로 표시됩니다.",
   " account *": " account *",
   "A DEEPER WAY TO DISCOVER CHINESE CULTURE": "중국 문화를 더 깊이 발견하는 방법",
   "A JOURNEY INTO WESTERN SICHUAN": "서천으로 떠나는 여행",
@@ -2444,5 +2444,8 @@
   "Academic, cultural expert or specialist exchanges when arranged": "사전 협의한 학자 및 문화·분야별 전문가와의 교류",
   "Company and institutional visits when available": "가능한 경우 기업과 기관 방문",
   "Private transportation, accommodation and dining coordination as quoted": "견적에 따른 전용 차량, 숙박 및 식사 준비",
-  "Journey management from preparation through the agreed program": "준비부터 약정 프로그램 종료까지 여행 관리"
+  "Journey management from preparation through the agreed program": "준비부터 약정 프로그램 종료까지 여행 관리",
+  "其他语言译文（可选）": "다른 언어 번역(선택)",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "번역이 없으면 해당 언어로 안내한 후 영어 원문을 표시합니다.",
+  "翻译语言": "번역 언어"
 }

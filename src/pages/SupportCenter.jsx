@@ -1,7 +1,6 @@
 import { href } from '../i18n/router.jsx'
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
-import { getDateLocale } from '../i18n/runtime.js'
-import { t } from '../i18n/runtime.js'
+import { getDateLocale, LOCALES, t } from '../i18n/runtime.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
 import { MessageSquare, BookOpen, Settings, LogOut, Send, UserRoundCheck, Bot, Check, Trash2, Bell, ArrowLeft, Plus, Save, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -11,7 +10,27 @@ import SupportMessageText from '../components/SupportMessageText.jsx'
 
 const STATES = { ai: '自动咨询', waiting: '待人工接待', human: '人工接待中', closed: '已结束' }
 const NOTIFICATIONS = { none: '未触发', pending: '待发送', sending: '发送中', failed: '发送失败，待重试', sent: '已通知', unconfigured: '未配置' }
+const EXTRA_LANGUAGES = LOCALES.filter(({ code }) => !['en', 'zh'].includes(code))
 const EMPTY_ENTRY = { id: '', title: '', answer_en: '', answer_zh: '', published: false }
+
+function AnswerTranslations({ entry, setEntry, disabled }) {
+  const [language, setLanguage] = useState(EXTRA_LANGUAGES[0].code)
+  const translations = entry.translations || {}
+  const filled = code => Boolean(translations[code]?.trim())
+  return <details className="sc-translations">
+    <summary>{t('其他语言译文（可选）')} · {EXTRA_LANGUAGES.filter(l => filled(l.code)).length}/{EXTRA_LANGUAGES.length}</summary>
+    <label>{t('翻译语言')}
+      <select value={language} onChange={e => setLanguage(e.target.value)}>
+        {EXTRA_LANGUAGES.map(({ code, name }) => <option key={code} value={code}>{name}{filled(code) ? ' ✓' : ''}</option>)}
+      </select>
+    </label>
+    <label>{EXTRA_LANGUAGES.find(l => l.code === language).name}
+      <textarea lang={language} rows={6} maxLength={4000} disabled={disabled} value={translations[language] || ''}
+        onChange={e => setEntry({ ...entry, translations: { ...translations, [language]: e.target.value } })} />
+    </label>
+    <p className="sc-muted">{t('没有译文时，会先用该语言提示访客，再显示英文原文。')}</p>
+  </details>
+}
 
 export default function SupportCenter() {
   const [staff, setStaff] = useState(null), [checking, setChecking] = useState(true)
@@ -147,7 +166,9 @@ export default function SupportCenter() {
     </div>)}
     {t(tab === 'knowledge' && <section className="sc-knowledge"><header><h2>{t("客服知识库")}</h2>{t(staff.admin && <button className="sc-primary" onClick={() => setEntry({ ...EMPTY_ENTRY })}><Plus size={17} />{t("新增条目")}</button>)}</header>
       <div className="sc-knowledge-layout"><div className="sc-knowledge-list">{t(entries.map(e => <button key={e.id} className={entry?.id === e.id ? 'is-selected' : ''} onClick={() => setEntry({ ...e })}><strong>{t(e.title)}</strong><span>{t(e.locked ? '网站同步 · 已发布' : e.published ? '已发布' : '草稿')}</span></button>))}</div>
-      <div className="sc-knowledge-editor">{t(!entry ? <p className="sc-empty">{t("选择知识条目")}</p> : <form onSubmit={e => { e.preventDefault(); mutate('knowledge', entry) }}><h3>{t(entry.locked ? '网站同步条目' : entry.id ? '编辑条目' : '新增条目')}</h3><label>{t("主题")}<input required maxLength={200} disabled={entry.locked || !staff.admin} value={entry.title} onChange={e => setEntry({ ...entry, title: e.target.value })} /></label><label>{t("英文回答")}<textarea required rows={8} maxLength={4000} disabled={entry.locked || !staff.admin} value={entry.answer_en} onChange={e => setEntry({ ...entry, answer_en: e.target.value })} /></label><label>{t("中文回答")}<textarea required rows={8} maxLength={4000} disabled={entry.locked || !staff.admin} value={entry.answer_zh} onChange={e => setEntry({ ...entry, answer_zh: e.target.value })} /></label>{t(entry.source && <a href={href(entry.source)} target="_blank" rel="noreferrer">{t("查看网站原文")}</a>)}{t(!entry.locked && staff.admin && <><label className="sc-check"><input type="checkbox" checked={entry.published} onChange={e => setEntry({ ...entry, published: e.target.checked })} />{t("发布给访客")}</label><button className="sc-primary" disabled={busy}><Save size={17} />{t("保存")}</button></>)}</form>)}</div></div>
+      <div className="sc-knowledge-editor">{t(!entry ? <p className="sc-empty">{t("选择知识条目")}</p> : <form onSubmit={e => { e.preventDefault(); mutate('knowledge', entry) }}><h3>{t(entry.locked ? '网站同步条目' : entry.id ? '编辑条目' : '新增条目')}</h3><label>{t("主题")}<input required maxLength={200} disabled={entry.locked || !staff.admin} value={entry.title} onChange={e => setEntry({ ...entry, title: e.target.value })} /></label><label>{t("英文回答")}<textarea required rows={8} maxLength={4000} disabled={entry.locked || !staff.admin} value={entry.answer_en} onChange={e => setEntry({ ...entry, answer_en: e.target.value })} /></label><label>{t("中文回答")}<textarea required rows={8} maxLength={4000} disabled={entry.locked || !staff.admin} value={entry.answer_zh} onChange={e => setEntry({ ...entry, answer_zh: e.target.value })} /></label>
+        <AnswerTranslations key={entry.id} entry={entry} setEntry={setEntry} disabled={entry.locked || !staff.admin} />
+        {t(entry.source && <a href={href(entry.source)} target="_blank" rel="noreferrer">{t("查看网站原文")}</a>)}{t(!entry.locked && staff.admin && <><label className="sc-check"><input type="checkbox" checked={entry.published} onChange={e => setEntry({ ...entry, published: e.target.checked })} />{t("发布给访客")}</label><button className="sc-primary" disabled={busy}><Save size={17} />{t("保存")}</button></>)}</form>)}</div></div>
     </section>)}
     {t(tab === 'settings' && <section className="sc-settings"><h2>{t("接入状态")}</h2>{t(!settings ? <p>{t("正在读取…")}</p> : <><dl>{t([['网站聊天', settings.enabled ? '已启用' : '未启用'], ['DeepSeek', settings.ai_configured ? '已配置密钥（未检测连通性）' : '未配置，可转人工客服'], ['企业微信', settings.wecom_configured ? '已配置（实际发送结果见会话）' : '未配置'], ['邮件发送', settings.mail_configured ? '已开启（以验证码实际送达为准）' : '未开启'], ['每日模型请求上限', settings.daily_ai_limit], ['主要接待邮箱', settings.email], ['工作日接待', '周一至周五 08:30–16:00'], ['周末接待', '周六至周日 09:00–13:00'], ['时区', '中国时间 UTC+8'], ['聊天保留', '创建后 30 天；需启用服务器清理计划任务']].map(([k,v]) => <div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>))}</dl><h3>{t("待确认的业务政策")}</h3><p>{t("退款起算、提前天数计算、部分退款公式仍由人工核实。")}</p></>)}</section>)}
   </main>

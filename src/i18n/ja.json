@@ -1953,7 +1953,7 @@
   "Save translations": "翻訳を保存",
   "Translations saved. Refresh the website to see changes.": "翻訳を保存しました。サイトを更新して変更を確認してください。",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "言語ごとに編集できます。空欄の場合は既定の文言を使用します。価格、リンク、業務IDは変更されません。",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "自動応答は現在、英語と簡体字中国語に対応しています。担当者のメッセージは原文で表示されます。",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "返信言語の変更をリクエストできます。翻訳がない場合は英語の原文を表示します。スタッフのメッセージは原文のままです。",
   "Traditional courtyard — AI illustration": "伝統的な中庭 — AIイラスト",
   "Traditional courtyard — AI illustrative concept": "伝統的な中庭 — AIによるコンセプトイメージ",
   "Traditional courtyard — AI illustrative concept; not a verified location": "伝統的な中庭 — AIによるコンセプトイメージ；実際の場所として確認されたものではありません",
@@ -2444,5 +2444,8 @@
   "Academic, cultural expert or specialist exchanges when arranged": "事前に合意した研究者や文化・各分野の専門家との交流",
   "Company and institutional visits when available": "受け入れ可能な企業や機関の訪問",
   "Private transportation, accommodation and dining coordination as quoted": "見積もりに沿った専用車、宿泊、食事の手配",
-  "Journey management from preparation through the agreed program": "準備からプログラム終了までの旅行管理"
+  "Journey management from preparation through the agreed program": "準備からプログラム終了までの旅行管理",
+  "其他语言译文（可选）": "他の言語の翻訳（任意）",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "翻訳がない場合は、その言語で案内してから英語の原文を表示します。",
+  "翻译语言": "翻訳言語"
 }

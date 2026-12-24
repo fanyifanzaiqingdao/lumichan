@@ -146,10 +146,11 @@ export default function SupportChat({ initiallyOpen = false }) {
         </div>
         <button title={t("Close chat")} aria-label={t("Close chat")} onClick={() => { setOpen(false); setTimeout(() => launcher.current?.focus(), 0) }}><X size={21} /></button>
       </header>
-      {replyInfo && <p className="lc-chat-note" role="status">{(replyReasons[replyInfo.reason] || unavailableReply)[getLanguage().startsWith('zh') ? 1 : 0]}</p>}
+      {replyInfo && ['en', 'zh'].includes(chat?.language) && <p className="lc-chat-note" role="status" lang={chat.language}>{(replyReasons[replyInfo.reason] || unavailableReply)[chat.language === 'zh' ? 1 : 0]}</p>}
       {t(error && <p className="lc-chat-error" role="alert">{t(error)}</p>)}
       {t(!session ? <div className="lc-chat-welcome">
-        {!['en','zh'].includes(getLanguage())&&<p className="lc-chat-note">{t('Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.')}</p>}<MessageCircle size={32} /><h2>{t("Where would you like to begin?")}</h2><p>{t("Ask about journeys, planning support or how to book.")}</p>
+        <p className="lc-chat-note">{t('You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.')}</p>
+        <MessageCircle size={32} /><h2>{t("Where would you like to begin?")}</h2><p>{t("Ask about journeys, planning support or how to book.")}</p>
         {t(!settings && !error && <p role="status">{t("Connecting…")}</p>)}
         {t(settings?.enabled && <form onSubmit={e => { e.preventDefault(); run('start', { consent, ai_consent: aiConsent, consent_version: settings.consent_version, language: getLanguage() }) }}>
           <label className="lc-chat-check"><input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} /><span>{t("I agree to storage of this chat and any contact details for 30 days from the start of this conversation, accessible to authorized Lumichan staff. ")}<a href={href("/traveler/privacy")} target="_blank" rel="noreferrer">{t("Privacy Policy")}</a></span></label>

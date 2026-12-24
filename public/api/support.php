@@ -16,7 +16,7 @@ try {
         $id=bin2hex(random_bytes(16)); $token=bin2hex(random_bytes(32)); $ai=($body['ai_consent'] ?? false)===true;
         $language=support_language($body['language'] ?? 'en');
         support_query('INSERT INTO support_conversations (id,token_hash,language,ai_consent,consent_version,created_at,updated_at,expires_at) VALUES (?,?,?,?,?,UTC_TIMESTAMP(),UTC_TIMESTAMP(),DATE_ADD(UTC_TIMESTAMP(),INTERVAL 30 DAY))',[$id,hash('sha256',$token),$language,$ai?1:0,SUPPORT_CONSENT]);
-        support_message($id,'system',support_content_language($language)==='zh'?'你好，我是 Lumichan 咨询助手。你想了解哪类服务？':'Welcome to Lumichan. Which service would you like to explore?');
+        support_message($id,'system',support_phrase('welcome',$language));
         api_json(201,['ok'=>true,'token'=>$token,'conversation'=>support_snapshot(support_conversation($id))]);
     }
     $id=support_text($body['id'] ?? '',32,true);
@@ -55,28 +55,41 @@ try {
         $entries=array_filter(support_knowledge(),static fn($e)=>$e['published']);
         $topic=is_string($body['topic'] ?? null)?$body['topic']:'';
         $handoff=support_wants_human($text);
-        $greeting=(bool)preg_match('/^(?:你好[啊呀吗]?|您好|嗨|哈喽|hello|hi|hey)[!！。.?？\s]*$/iu',trim($text));
-        $selected=isset($entries[$topic])?[$topic]:[];
+        $switch=support_language_request($text);
+        $requested=$switch ?? support_language_instruction($text);
+        $greeting=support_greeting_language($text);
+        $selected=isset($entries[$topic]) && $topic!=='reply-language'?[$topic]:[];
+        if ($switch) $selected=['reply-language'];
         $replyInfo['reason']=$handoff?'human_required':($selected?'quick_answer':(!$row['ai_consent']?'consent_required':'no_match'));
         $replyInfo['source']=$selected?'quick_answer':'none';
-        if ($greeting && !$selected) $replyInfo['reason']='greeting';
+        if ($greeting && !$selected) {
+            $replyInfo['reason']='greeting';
+            $replyInfo['ai']['detected_language']=$greeting;
+        }
         if (!$selected && !$handoff && !$greeting && $row['ai_consent']) {
-            $history=support_query("SELECT body FROM support_messages WHERE conversation_id=? AND role='visitor' ORDER BY id DESC LIMIT 4",[$id])->fetchAll();
+            $history=support_query("SELECT body FROM support_messages WHERE conversation_id=? AND role='visitor'
+                AND id<=(SELECT id FROM support_messages WHERE conversation_id=? AND request_id=?)
+                ORDER BY id DESC LIMIT 4",[$id,$id,$request])->fetchAll();
             try { $selected=support_select(array_reverse($history),$entries,$replyInfo['ai']); $replyInfo['reason']=$replyInfo['ai']['status']; $replyInfo['source']=$selected?'ai_selected_knowledge':'none'; }
             catch (Throwable $e) { $selected=[]; $replyInfo['reason']='internal_error'; $replyInfo['ai']['status']='internal_error'; }
         }
         $replyInfo['matched_ids']=$selected;
         db()->beginTransaction(); $latest=support_conversation($id,true);
-        if ($latest['state']==='ai') {
+        $lastRequest=support_query("SELECT request_id FROM support_messages WHERE conversation_id=? AND role='visitor' ORDER BY id DESC LIMIT 1",[$id])->fetchColumn();
+        if ($latest['state']==='ai' && ($handoff || $lastRequest===$request)) {
+            $language=support_reply_language($latest,$requested,$replyInfo['ai']);
+            $explicit=$requested!==null || isset($replyInfo['ai']['requested_language']);
+            if ($language!==$latest['language'] || ($explicit && !$latest['language_explicit'])) {
+                support_query('UPDATE support_conversations SET language=?,language_explicit=? WHERE id=?',[$language,$explicit?1:0,$id]);
+            }
             if ($handoff) {
                 support_handoff($id);
-                support_message($id,'system',support_content_language($row['language'])==='zh'?'此问题已加入人工待处理列表。你可以留下邮箱，或发邮件至 '.SUPPORT_EMAIL.'。人工回复时间以接待安排为准。':'This question is in the team queue. You can leave your email or contact '.SUPPORT_EMAIL.'. Replies are handled during office hours.');
+                support_message($id,'system',support_phrase('handoff',$language));
             } elseif (!$selected) {
                 $replyInfo['source']='automatic_guidance';
-                support_message($id,'assistant',support_auto_fallback($replyInfo['reason'],support_content_language($row['language'])==='zh'));
+                support_message($id,'assistant',support_guidance($replyInfo['reason'],$language));
             } else {
-                $answers=[];
-                foreach($selected as $entryId) { $e=$entries[$entryId]; $answers[]=$e['answer_'.support_content_language($row['language'])].($e['source']?"\n".$e['source']:''); }
+                $answers=array_map(static fn($entryId)=>support_answer($entries[$entryId],$language),$selected);
                 support_message($id,'assistant',implode("\n\n",$answers));
             }
         }

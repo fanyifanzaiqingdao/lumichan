@@ -1953,7 +1953,7 @@
   "Save translations": "Enregistrer les traductions",
   "Translations saved. Refresh the website to see changes.": "Traductions enregistrées. Actualisez le site pour voir les modifications.",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "Modifiez chaque langue séparément. Les champs vides utilisent le texte intégré. Les prix, liens et identifiants restent inchangés.",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "Les réponses automatiques sont disponibles en anglais et en chinois simplifié. Les messages de l’équipe sont affichés dans leur langue d’origine.",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "Vous pouvez demander à changer de langue. Sans traduction, le texte anglais s’affiche. Les messages de l’équipe restent dans leur langue d’origine.",
   "Explore selected cultural landscapes of western and northern Sichuan, where Tibetan and Qiang traditions are expressed through architecture, craftsmanship, festivals and everyday life.": "Explore selected cultural landscapes of western and northern Sichuan, where Tibetan and Qiang traditions are expressed through architecture, craftsmanship, festivals and everyday life.",
   "Explore the Cultural Layers of Sichuan": "Explore the Cultural Layers of Sichuan",
   "Explore this journey": "Explore this journey",
@@ -2444,5 +2444,8 @@
   "Academic, cultural expert or specialist exchanges when arranged": "Échanges avec des universitaires ou des spécialistes selon accord",
   "Company and institutional visits when available": "Visites d’entreprises et d’institutions selon disponibilité",
   "Private transportation, accommodation and dining coordination as quoted": "Organisation des transports privés, des nuitées et des repas selon devis",
-  "Journey management from preparation through the agreed program": "Suivi du voyage depuis la préparation jusqu’à la fin du programme"
+  "Journey management from preparation through the agreed program": "Suivi du voyage depuis la préparation jusqu’à la fin du programme",
+  "其他语言译文（可选）": "Autres traductions (facultatif)",
+  "没有译文时，会先用该语言提示访客，再显示英文原文。": "En l’absence de traduction, un avis dans cette langue précède l’original en anglais.",
+  "翻译语言": "Langue de traduction"
 }

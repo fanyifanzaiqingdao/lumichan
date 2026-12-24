@@ -1507,7 +1507,7 @@
   "Save translations": "保存多语言文案",
   "Translations saved. Refresh the website to see changes.": "多语言文案已保存，刷新前台即可查看。",
   "Edit each language separately. Blank translations use the built-in text. Prices, links and business IDs stay unchanged.": "按语言分别维护文案。留空时沿用内置文字，不修改价格、链接或业务编号。",
-  "Automated support answers are currently available in English and Simplified Chinese. Human messages are shown in their original language.": "智能客服答案目前提供英文和简体中文，人工消息保留原文。",
+  "You can ask to switch languages. If a translation is missing, we’ll show the English original. Human messages stay in their original language.": "你可以要求切换回复语言。缺少译文时将显示英文原文，人工消息保留原文。",
   " account *": " account *",
   "A DEEPER WAY TO DISCOVER CHINESE CULTURE": "A DEEPER WAY TO DISCOVER CHINESE CULTURE",
   "A JOURNEY INTO WESTERN SICHUAN": "A JOURNEY INTO WESTERN SICHUAN",

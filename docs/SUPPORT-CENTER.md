@@ -10,8 +10,10 @@
 
 ## 宝塔部署
 
+已有客服数据库请在更新代码前执行一次 `public/api/support-languages-schema.sql`。脚本按需新增会话语言偏好标记和知识库译文字段，可重复执行。新安装直接使用 `support-schema.sql`。
+
 1. 使用 **dev** 构建 `npm run build:dev`，上传 `dist-dev` 内文件到测试站点。不要覆盖正式站。现有 `api/config.php`、上传文件、`api/data/homepage.live.json` 必须保留。
-2. 在测试站数据库导入 `api/support-schema.sql`（新增 6 张 `support_*` 表，不删除原有业务表）。数据库账号需具有对应表的读写/删除权限。
+2. 在测试站数据库导入 `api/support-schema.sql`（创建缺失的客服表）。数据库账号需具有对应表的读写/删除权限。
 3. PHP 8.2+ 启用 `pdo_mysql`、`mbstring`、`curl`、`openssl`。整站 HTTPS。宝塔伪静态保留 SPA 路由 `try_files $uri $uri/ /index.html;`，PHP `/api/*.php` 仍须交给 PHP 执行，不能返回 index.html。
 4. 在服务器现有 `api/config.php` 添加下列字段（不要把真实密钥放进 Git 或前端 `.env`）：
 
@@ -45,9 +47,11 @@
 
 ## 回答规则与知识库
 
-- DeepSeek 只选择已发布知识条目，不直接编造给访客看的价格、政策。实现依据 [DeepSeek Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/) 和 [JSON Output](https://api-docs.deepseek.com/guides/json_mode/)。模型可在服务器配置中更换。
-- 首页已确认服务、价格与退款政策同步为锁定条目；管理员新增的中英文知识可存草稿或发布。草稿不会送给模型或访客。
-- 没有密钥、达到每日上限（UTC 自然日）、API 超时/异常、知识未覆盖或要求人工时，转入人工队列；快捷问题不调用模型。
+- 经访客同意，DeepSeek 只返回已发布的知识条目编号、当前输入语言和明确要求的回复语言。访客看到的是已发布的文本，模型不生成或翻译答案。实现依据 [DeepSeek Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/) 和 [JSON Output](https://api-docs.deepseek.com/guides/json_mode/)。模型可在服务器配置中更换。
+- 网站同步的服务、价格与退款政策为锁定条目。管理员可在“客服中心 → 知识库”编辑自定义条目。英文、简体中文必填，展开“其他语言译文”可逐个选择繁体中文、日语、韩语、西班牙语、法语、德语和意大利语。保存后发布才对访客可见，草稿不发送给模型。
+- 访客可以直接说“can you say chinese?”或“请用日语回答”。明确选择的语言在本会话内持续有效，新的要求可以覆盖。没有明确选择时，根据问题的语言匹配。语言和旅行问题同时出现时，优先显示问题的答案。缺少目标语言译文时，先用该语言提示，再原样展示英文及来源。
+- 回归检查可运行 `php tests/support-languages.php`。
+- 常见的语言切换、问候和快捷问题在本地处理。模型未授权、未配置、超出限额、超时或无匹配时显示预设引导，继续自动咨询。访客明确要求人工时进入队列。
 - 人工接管立即暂停自动回答。退款起算、提前天数与部分退款计算仍未确认，不能由 AI 判断；仅展示已批准一般条款，个案转人工。
 - 五天规划支持采用第一价格档 USD 99，区间为 1–5 天 / 6–10 天；不代表整段旅程总价。
 - 人工时间：周一至周五 08:30–16:00，周六至周日 09:00–13:00，中国时间。接待时间不等于承诺回复时限。暂不提供 WhatsApp。
