@@ -104,7 +104,7 @@ export function structuredData(url, locale, page) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', ...website, url: home, name: SITE.brand, publisher: organization },
+      { '@type': 'WebSite', ...website, url: home, name: SITE.brand, alternateName: SITE.businessName, publisher: organization },
       {
         '@type': 'Organization', ...organization,
         name: SITE.businessName, alternateName: SITE.brand, url: home,

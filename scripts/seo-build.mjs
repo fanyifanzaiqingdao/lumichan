@@ -7,6 +7,23 @@ import { SITE } from '../src/config/site.js'
 const origin = SITE.siteUrl
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const alternates=()=>[...LOCALES,{code:'en',html:'x-default'}]
+// Give script-free clients the same page summary and public navigation.
+// Keep it in noscript so a slow bundle never flashes a second layout.
+function fallback(page, locale, translate) {
+ const nav = [
+  ['/', 'Home'], ['/journeys', 'Journeys'], ['/traveler/services', 'Services'],
+  ['/traveler/about', 'About'], ['/traveler/contact', 'Contact Us'], ['/guide', 'Become a Guide'],
+ ]
+ const links = nav.map(([path, label]) =>
+  `<a href="${canonicalPath(path,locale.code)}">${escape(translate(label))}</a>`
+ ).join(' · ')
+ return `<noscript><main style="max-width:48rem;margin:8vh auto;padding:1.5rem">
+  <strong>${escape(SITE.businessName)}</strong>
+  <h1>${escape(page.title)}</h1>
+  <p>${escape(page.description)}</p>
+  <nav>${links}</nav>
+ </main></noscript>`
+}
 export function sitemap(){
  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+PUBLIC_PATHS.flatMap(path=>LOCALES.map(locale=>{
   const links=alternates().map(other=>`    <xhtml:link rel="alternate" hreflang="${other.html}" href="${origin}${escape(canonicalPath(path,other.code))}" />`).join('\n')
@@ -21,7 +38,8 @@ export async function writeSeoPages(root,staging){
   for(const path of PUBLIC_PATHS){
    const localized=canonicalPath(path,locale.code),url=origin+localized
    if (!SEO_ROUTES[path]) throw new Error('Missing page metadata for ' + path)
-   const page = pageSeo(path, locale.code, value => dictionary[value] || value)
+   const translate = value => dictionary[value] || value
+   const page = pageSeo(path, locale.code, translate)
    const metadata = [
      ['name', 'description', page.description],
      ['name', 'keywords', page.keywords],
@@ -49,6 +67,7 @@ export async function writeSeoPages(root,staging){
    const html = template.replace('<html lang="en"', '<html lang="' + locale.html + '"')
      .replace(/<title>[\s\S]*?<\/title>/, () => '<title>' + escape(page.title) + '</title>')
      .replace('</head>', () => head + '\n</head>')
+     .replace('<div id="root"></div>', () => '<div id="root">' + fallback(page,locale,translate) + '</div>')
    const directory=resolve(root,localized.replace(/^\//,''));await mkdir(directory,{recursive:true});await writeFile(resolve(directory,'index.html'),html)
   }
   // Keep old static entrances usable even before the Nginx 301 snippet is installed.

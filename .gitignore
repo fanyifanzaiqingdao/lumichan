@@ -2,6 +2,7 @@ node_modules
 dist
 dist-dev
 dist-travel
+dist-legacy
 dist.zip
 *.zip
 .env

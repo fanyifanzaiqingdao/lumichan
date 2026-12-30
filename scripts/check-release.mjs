@@ -20,18 +20,25 @@ async function inspect(directory) {
 }
 
 await inspect(root)
-if (process.argv.includes('--travel')) {
-  const origin = 'https://www.lumichantravel.com'
+if (!staging) {
+  const legacy = process.argv.includes('--legacy')
+  const origin = legacy ? 'https://lumichan.com.cn' : 'https://www.lumichantravel.com'
   const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8')
   const robots = await readFile(join(root, 'robots.txt'), 'utf8')
-  assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'))
+  assert.deepEqual(robots.match(/^Sitemap: .*$/gm), ['Sitemap: ' + origin + '/sitemap.xml'])
+  assert.equal(sitemap.match(/<loc>/g)?.length, PUBLIC_PATHS.length * LOCALES.length)
+  assert.ok(!sitemap.includes(legacy ? 'https://www.lumichantravel.com/' : 'https://lumichan.com.cn/'))
   for (const path of PUBLIC_PATHS) {
     for (const { code } of LOCALES) {
       const route = canonicalPath(path, code)
       const html = await readFile(join(root, route, 'index.html'), 'utf8')
       assert.ok(html.includes(`rel="canonical" href="${origin}${route}"`), route)
       assert.ok(html.includes(`property="og:url" content="${origin}${route}"`), route)
-      assert.ok(!html.includes('https://lumichan.com.cn/'), route)
+      assert.ok(!html.includes(legacy ? 'https://www.lumichantravel.com/' : 'https://lumichan.com.cn/'), route)
+      assert.doesNotMatch(html, /<meta name="robots" content="noindex/i, route)
+      const hosts = legacy ? ['lumichan.com.cn', 'www.lumichan.com.cn'] : ['www.lumichantravel.com']
+      assert.ok(html.includes(JSON.stringify(hosts) + '.includes(location.hostname)'), 'Wrong index hosts at ' + route)
+      assert.ok(html.includes('<noscript><main') && html.includes('<nav>'), route)
       assert.ok(sitemap.includes(`<loc>${origin}${route}</loc>`), route)
     }
   }

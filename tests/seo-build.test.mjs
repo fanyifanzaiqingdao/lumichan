@@ -6,10 +6,31 @@ import assert from 'node:assert/strict'
 import {readFile,access} from 'node:fs/promises'
 import {PUBLIC_PATHS,canonicalPath} from '../src/i18n/routes.js'
 import {sitemap} from '../scripts/seo-build.mjs'
+import {runInNewContext} from 'node:vm'
+
+test('the new www site is indexable, other hosts and private screens are not', async () => {
+ const origin = 'https://www.lumichantravel.com'
+ assert.equal(SITE.siteUrl, origin)
+ assert.deepEqual(SITE.indexHosts, ['www.lumichantravel.com'])
+ const html = await readFile('dist/index.html','utf8')
+ const guard = html.match(/<script>(if\(![^<]+location\.hostname[^<]*)<\/script>/)[1]
+ for (const hostname of ['www.lumichantravel.com','lumichantravel.com','lumichan.com.cn','www.lumichan.com.cn','test.lumichan.com.cn','localhost']) {
+  const tags = []
+  runInNewContext(guard, { location: {hostname}, document: {
+    createElement: () => ({}), head: { appendChild: tag => tags.push(tag.content) },
+  }})
+  assert.deepEqual(tags, hostname === 'www.lumichantravel.com' ? [] : ['noindex,nofollow'], hostname)
+ }
+ const robots = await readFile('dist/robots.txt','utf8')
+ assert.match(robots, /^Allow: \/api\/homepage\.php$/m)
+ assert.deepEqual(robots.match(/^Sitemap: .*$/gm), ['Sitemap: '+origin+'/sitemap.xml'])
+ assert.equal(await readFile('public/sitemap.xml','utf8'),sitemap())
+ assert.equal(await readFile('dist/sitemap.xml','utf8'),sitemap())
+})
 test('sitemap pairs all language URLs with reciprocal and self-referencing alternates',()=>{
  const xml=sitemap();assert.equal((xml.match(/<url>/g)||[]).length,PUBLIC_PATHS.length*LOCALES.length)
- for(const path of PUBLIC_PATHS)for(const {code:lang} of LOCALES)assert.ok(xml.includes(`<loc>https://lumichan.com.cn${canonicalPath(path,lang)}</loc>`))
- assert.ok(!xml.includes('<loc>https://lumichan.com.cn/traveler</loc>'))
+ for(const path of PUBLIC_PATHS)for(const {code:lang} of LOCALES)assert.ok(xml.includes(`<loc>https://www.lumichantravel.com${canonicalPath(path,lang)}</loc>`))
+ assert.ok(!xml.includes('<loc>https://www.lumichantravel.com/traveler</loc>'))
  assert.equal((xml.match(/hreflang="x-default"/g)||[]).length,PUBLIC_PATHS.length*LOCALES.length)
 })
 test('built HTML has the correct language and canonical before JavaScript',async()=>{
@@ -17,8 +38,8 @@ test('built HTML has the correct language and canonical before JavaScript',async
   const localized=canonicalPath(path,language)
   const html=await readFile(`${root}${localized.replace(/\/$/,'')}/index.html`,'utf8')
   assert.ok(html.includes(`<html lang="${htmlLanguage}"`))
-  assert.ok(html.includes(`<link rel="canonical" href="https://lumichan.com.cn${localized}"`),root+localized)
-  for(const [code,lang]of [...LOCALES.map(locale=>[locale.html,locale.code]),['x-default','en']])assert.ok(html.includes(`hreflang="${code}" href="https://lumichan.com.cn${canonicalPath(path,lang)}"`))
+  assert.ok(html.includes(`<link rel="canonical" href="https://www.lumichantravel.com${localized}"`),root+localized)
+  for(const [code,lang]of [...LOCALES.map(locale=>[locale.html,locale.code]),['x-default','en']])assert.ok(html.includes(`hreflang="${code}" href="https://www.lumichantravel.com${canonicalPath(path,lang)}"`))
   if(root==='dist-dev')assert.match(html,/name="robots" content="noindex,nofollow"/)
  }
  for(const path of ['admin','support'])assert.match(await readFile(`dist/${path}/index.html`,'utf8'),/name="robots" content="noindex,nofollow"/)
@@ -47,6 +68,13 @@ test('six search intents, sharing previews, CMS seeds and all locale pages agree
       const html = await readFile('dist'+canonical+'index.html','utf8')
       const graph = JSON.parse(html.match(/id="lumichan-brand">(.+?)<\/script>/)[1])['@graph']
       const org = graph.find(node => node['@type'] === 'Organization')
+      const site = graph.find(node => node['@type'] === 'WebSite')
+      assert.equal(site.name, 'Lumichan')
+      assert.equal(site.alternateName, 'Lumichan Travel')
+      assert.equal(site.url, SITE.siteUrl + '/')
+      assert.equal(org.url, site.url)
+      assert.ok(html.includes('<noscript><main'))
+      assert.ok(html.includes('<a href="' + canonicalPath('/journeys',locale.code) + '">'))
       const page = graph.find(node => node['@type'] === 'WebPage')
       assert.equal(org.email, SITE.contactEmail)
       assert.equal(org.name, 'Lumichan Travel')

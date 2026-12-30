@@ -1,5 +1,6 @@
 // The static SEO generator and Vite client must use the same release target.
-const travel = process.env.LUMICHAN_TRAVEL_DOMAIN === '1'
+// Old-domain builds are only for rolling back a domain migration.
+const travel = process.env.LUMICHAN_TRAVEL_DOMAIN !== '0'
 const host = travel ? 'www.lumichantravel.com' : 'lumichan.com.cn'
 
 /** Site-wide contact settings */
