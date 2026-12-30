@@ -16,6 +16,15 @@ try {
   const errors = []
   page.setDefaultTimeout(6500)
   page.on('pageerror', e => errors.push(e.message))
+  // Exercise the production hostname in the browser, serving only local build
+  // files and fixtures. Neither the site nor a live API receives a request.
+  await page.route('**/*', async r => {
+    const url = new URL(r.request().url())
+    if (url.origin === base) return r.continue()
+    if (![SITE.siteUrl, 'https://lumichan.com.cn'].includes(url.origin)) return r.abort()
+    const response = await r.fetch({url: base + url.pathname + url.search, maxRedirects: 0})
+    return r.fulfill({response})
+  })
   await page.route('**/api/**', r => {
     const url = new URL(r.request().url()).pathname
     const json = url.endsWith('/homepage.php') ? {ok:true, homepage:home}
@@ -35,6 +44,28 @@ try {
     assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title())
     assert.equal(await page.locator('.footer-contact a').getAttribute('href'), 'mailto:'+SITE.contactEmail)
   }
+  for (const path of ['/', '/journeys/', '/zh/', '/traveler/services/']) {
+    await page.goto(SITE.siteUrl + path)
+    await page.locator('h1').first().waitFor()
+    await page.locator('meta[name="robots"][content="index,follow"]').waitFor({state:'attached'})
+    assert.equal(await page.locator('meta[name="robots"]').count(),1)
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),SITE.siteUrl + path)
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),SITE.siteUrl + path)
+  }
+  const reminder = 'https://lumichan.com.cn/traveler/?chat=1'
+  await page.goto(reminder)
+  await page.waitForURL(SITE.siteUrl + '/?chat=1')
+  await page.addInitScript(() => {
+    if (location.hostname === 'lumichan.com.cn') {
+      localStorage.setItem('lumichan-support-v1', JSON.stringify({
+        id:'old-browser-session', token:'local-fixture', expires:new Date(Date.now()+60000).toISOString()
+      }))
+    }
+  })
+  const resumed = page.waitForRequest(req => req.url().startsWith('https://lumichan.com.cn/api/support.php?id=old-browser-session'))
+  await page.goto(reminder)
+  await resumed
+  assert.equal(new URL(page.url()).hostname,'lumichan.com.cn')
   const study = '/traveler/services/educational-tours'
   await page.goto(base + '/traveler/services/')
   await page.locator('.sp-education a').click()

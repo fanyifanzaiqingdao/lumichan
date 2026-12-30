@@ -24,7 +24,7 @@ const unavailableReply = ['AI is temporarily unavailable. You can continue with 
 const KEY = 'lumichan-support-v1'
 const EMAIL = SITE.contactEmail
 const states = { ai: 'Automated support', human: 'Team conversation', closed: 'Conversation closed' }
-function readSession() {
+export function readSession() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY))
     if (s?.id && s?.token && Date.parse(s.expires) > Date.now()) return s

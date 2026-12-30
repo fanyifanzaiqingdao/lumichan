@@ -1,8 +1,12 @@
 User-agent: *
 Allow: /
 
-# Block admin and internal APIs from indexing
-Disallow: /admin
+# Staff pages carry their own noindex. Allow the public content used to render pages.
 Disallow: /api/
+Allow: /api/homepage.php
+Allow: /api/journeys.php
+Allow: /api/services-page.php
+Allow: /api/translations.php
+Allow: /api/products.php
 
-Sitemap: https://lumichan.com.cn/sitemap.xml
+Sitemap: https://www.lumichantravel.com/sitemap.xml

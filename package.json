@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/check-release.mjs",
+    "build": "vite build && node scripts/check-release.mjs dist --travel",
+    "build:legacy": "LUMICHAN_TRAVEL_DOMAIN=0 vite build --outDir dist-legacy && node scripts/check-release.mjs dist-legacy --legacy",
+    "build:travel": "LUMICHAN_TRAVEL_DOMAIN=1 vite build --outDir dist-travel && node scripts/check-release.mjs dist-travel --travel",
     "build:dev": "vite build --mode staging && node scripts/check-release.mjs dist-dev --staging",
     "preview:dev": "vite preview --mode staging --host 127.0.0.1",
     "preview": "vite preview"

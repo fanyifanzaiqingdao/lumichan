@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { MessageCircle } from 'lucide-react'
 import { useLocation } from '../i18n/router.jsx'
 import { t } from '../i18n/runtime.js'
+import { SITE } from '../config/site.js'
 import './SupportChat.css'
 
 // Keep the launcher immediate; download conversation code only on first use.
@@ -15,6 +16,14 @@ export default function SupportChatLoader() {
     setLoading(true); setError(false)
     try {
       const module = await import('./SupportChat.jsx')
+      // Reminder emails may still point to the original site. Keep existing
+      // sessions there, otherwise try the new site without forwarding tokens.
+      if (SITE.siteUrl === 'https://www.lumichantravel.com' &&
+          ['lumichan.com.cn', 'www.lumichan.com.cn'].includes(location.hostname) &&
+          location.search === '?chat=1' && !module.readSession()) {
+        location.replace(SITE.siteUrl + '/?chat=1')
+        return
+      }
       setChat(() => module.default)
     } catch { setError(true) } finally { setLoading(false) }
   }

@@ -19,7 +19,7 @@ try{
   await selectLanguage(page,locale.code)
   await page.waitForURL(base+localizedPath('/?utm_source=locale-test#inquiry',locale.code))
   assert.equal(await page.locator('input[name=name]').inputValue(),'Language-switch draft')
-  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://lumichan.com.cn'+canonicalPath('/',locale.code))
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.lumichantravel.com'+canonicalPath('/',locale.code))
   assert.equal(await page.locator('link[hreflang]').count(),LOCALES.length+1)
   const expected=locale.code==='en'?homepage.hero.title:JSON.parse(await readFile(`src/i18n/${locale.code}.json`,'utf8'))[homepage.hero.title]
   assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' '),expected.replace(/\s+/g,' '))
@@ -39,7 +39,7 @@ try{
  await page.keyboard.press('End');assert.equal(await page.getByRole('menuitemradio',{name:'Italiano',exact:true}).evaluate(el=>el===document.activeElement),true)
  await page.keyboard.press('Escape');assert.equal(await page.locator('.language-trigger').getAttribute('aria-expanded'),'false')
  await page.goto(base+'/de/traveler/services/');await page.locator('h1').waitFor();assert.equal(await page.locator('html').getAttribute('lang'),'de')
- assert.equal(await page.locator('link[hreflang="ja"]').getAttribute('href'),'https://lumichan.com.cn/ja/traveler/services/')
+ assert.equal(await page.locator('link[hreflang="ja"]').getAttribute('href'),'https://www.lumichantravel.com/ja/traveler/services/')
  await page.goto(base+'/ja/traveler/contact/?service=road-trip');await page.locator('[name=preferred_service]').waitFor({state:'attached'});assert.equal(await page.locator('[name=preferred_service]').inputValue(),'road-trip')
  await page.setViewportSize({width:390,height:844});await page.goto(base+'/ja/');await page.locator('h1').waitFor();await page.screenshot({path:'/tmp/lumichan-nine-languages-mobile.png'})
  await page.locator('.language-trigger').click();await page.screenshot({path:'/tmp/lumichan-nine-languages-menu.png'})

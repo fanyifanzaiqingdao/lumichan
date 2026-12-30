@@ -53,7 +53,7 @@ try {
  assert.equal(payload.journey_id,'cultural-gateway');assert.equal(payload.journey_name,'A culture journey for our family');assert.equal(payload.source_page,'/journeys/cultural-gateway')
  failSubmission=false;await page.locator('.inquiry-form button[type=submit]').click();await page.locator('.inquiry-success').waitFor()
  await page.goto(base+'/traveler/journeys/chengdu-cultural-gateway?test=legacy#journey-experiences');await page.waitForURL('**/journeys/cultural-gateway?test=legacy#journey-experiences');await page.locator('.jv-page h1').waitFor()
- assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://lumichan.com.cn/journeys/cultural-gateway/')
+ assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.lumichantravel.com/journeys/cultural-gateway/')
  await page.goto(base+'/ja/journeys/deep-cultural-journey/');await page.locator('.jv-page h1').waitFor();assert.equal(await page.locator('html').getAttribute('lang'),'ja')
  await page.goto(base+'/journeys');await page.locator('.jv-page h1').waitFor();await page.setViewportSize({width:1440,height:1000});await page.locator('.jv-page').evaluate(async el=>{for(const img of el.querySelectorAll('img')) img.loading='eager';await Promise.all([...el.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})))});await page.screenshot({path:'/tmp/lumichan-journey-landing-desktop.png',fullPage:true})
  assert.deepEqual(errors,[])

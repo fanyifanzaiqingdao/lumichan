@@ -39,6 +39,9 @@ function stripPrivateFiles(staging) {
 }
 
 export default defineConfig(({ mode }) => ({
+  define: {
+    'process.env.LUMICHAN_TRAVEL_DOMAIN': JSON.stringify(process.env.LUMICHAN_TRAVEL_DOMAIN || ''),
+  },
   plugins: [react(), stripPrivateFiles(mode === 'staging')],
   build: { outDir: mode === 'staging' ? 'dist-dev' : 'dist' },
   base: '/',
