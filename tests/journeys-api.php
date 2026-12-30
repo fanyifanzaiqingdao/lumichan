@@ -56,3 +56,13 @@ check($newSeo['journeys'][0]['seoDescription'] === 'Editor text', 'Keep edited d
 check($newSeo['journeys'][0]['seoTitle'] === $seed['journeys'][2]['seoTitle'], 'New Heritage SEO');
 check($newSeo['journeys'][2]['seoDescription'] === $seed['journeys'][0]['seoDescription'], 'New Chengdu SEO');
 check(journeys_upgrade_seo($newSeo, $seed) === $newSeo, 'Idempotent SEO upgrade');
+$previous = ['seoRevision'=>1, 'journeys'=>[
+    ['slug'=>'deep-cultural-journey', 'seoTitle'=>'China Cultural Tours & Heritage Experiences | Lumichan', 'seoDescription'=>'Edited heritage overview'],
+    ['slug'=>'western-sichuan-private-road-trip', 'seoTitle'=>'Editor title', 'seoDescription'=>'Start your Western Sichuan road trip in Chengdu. Choose your pace through mountain valleys, Tibetan villages and the grasslands of Tagong with a private driver.'],
+    ['slug'=>'cultural-gateway', 'seoTitle'=>'Chengdu Private Tours & Local Experiences | Lumichan', 'seoDescription'=>'Explore Chengdu with a private guide. Pair a panda visit with a neighborhood teahouse, local food and Sichuan opera, or continue to Chongqing.'],
+]];
+$next = journeys_upgrade_seo($previous, $seed);
+check($next['seoRevision'] === 2, 'Revision 2 SEO enabled');
+check($next['journeys'][0]['seoTitle'] === $seed['journeys'][2]['seoTitle'] && $next['journeys'][0]['seoDescription'] === 'Edited heritage overview', 'Upgrade only default heritage title');
+check($next['journeys'][1]['seoTitle'] === 'Editor title' && $next['journeys'][1]['seoDescription'] === $seed['journeys'][1]['seoDescription'], 'Upgrade only default road trip description');
+foreach (['seoTitle','seoDescription'] as $field) check($next['journeys'][2][$field] === $seed['journeys'][0][$field], 'Upgrade city default '.$field);

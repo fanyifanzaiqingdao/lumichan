@@ -45,12 +45,27 @@ function journeys_upgrade_seo(array $page, array $seed): array {
             $legacy[$path[1]['value']][$path[2]] = $op['value'];
         }
     }
+    $previous = [
+        'western-sichuan-private-road-trip' => [
+            'seoTitle' => 'Western Sichuan Road Trip | Sichuan Private Tours | Lumichan',
+            'seoDescription' => 'Start your Western Sichuan road trip in Chengdu. Choose your pace through mountain valleys, Tibetan villages and the grasslands of Tagong with a private driver.',
+        ],
+        'cultural-gateway' => [
+            'seoTitle' => 'Chengdu Private Tours & Local Experiences | Lumichan',
+            'seoDescription' => 'Explore Chengdu with a private guide. Pair a panda visit with a neighborhood teahouse, local food and Sichuan opera, or continue to Chongqing.',
+        ],
+        'deep-cultural-journey' => [
+            'seoTitle' => 'China Cultural Tours & Heritage Experiences | Lumichan',
+            'seoDescription' => 'Find authentic China experiences in Sichuan. Explore Daoist temples, learn bamboo weaving, visit a Chinese herbal pharmacy or trace your family roots.',
+        ],
+    ];
     foreach ($page['journeys'] as $index => $journey) {
         $slug = $journey['slug'];
         if (!isset($defaults[$slug])) continue;
         foreach (['seoTitle','seoDescription'] as $key) {
             $old = $journey[$key] ?? '';
             if ($old === '' || $old === ($legacy[$slug][$key] ?? null) ||
+                $old === ($previous[$slug][$key] ?? null) ||
                 ($slug === 'deep-cultural-journey' && $key === 'seoDescription' &&
                  $old === 'Discover Daoist traditions, heritage crafts, Chinese medicine and your family roots through personalized experiences.')) {
                 $page['journeys'][$index][$key] = $defaults[$slug][$key];

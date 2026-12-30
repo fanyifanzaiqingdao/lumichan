@@ -2,25 +2,56 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { PUBLIC_PATHS, canonicalPath } from '../src/i18n/routes.js'
 import { LOCALES } from '../src/i18n/locales.js'
-import { SEO_ROUTES, pageSeo, structuredData } from '../src/i18n/seo.js'
+import { JOURNEY_LINKS, SEO_ROUTES, pageSeo, structuredData } from '../src/i18n/seo.js'
+import { ABOUT_INTRO } from '../src/data/aboutIntro.js'
+import home from '../public/api/data/homepage.json' with { type: 'json' }
+import journeys from '../public/api/data/journeys.json' with { type: 'json' }
+import services from '../public/api/data/services-page.json' with { type: 'json' }
+import { journeyPath } from '../src/lib/journeys.js'
 import { SITE } from '../src/config/site.js'
 const origin = SITE.siteUrl
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const alternates=()=>[...LOCALES,{code:'en',html:'x-default'}]
-// Give script-free clients the same page summary and public navigation.
-// Keep it in noscript so a slow bundle never flashes a second layout.
-function fallback(page, locale, translate) {
+// Reuse public copy, never raw CMS objects, in the English script-free view.
+function englishContent(path) {
+ const paragraph = text => '<p>' + escape(text) + '</p>'
+ const item = (title, body) => '<h2>' + escape(title) + '</h2>' + paragraph(body)
+ if (path === '/') return {
+  heading: home.hero.title,
+  body: paragraph(home.copy.why.intro) + home.journeys.filter(j => j.published !== false)
+   .map(j => item(j.title, j.summary)).join(''),
+ }
+ if (path === '/traveler/about') return {
+  heading: ABOUT_INTRO.eyebrow,
+  body: ABOUT_INTRO.paragraphs.slice(0, 2).map(paragraph).join(''),
+ }
+ if (path === '/traveler/services') return {
+  heading: services.modules.find(m => m.id === 'hero').title,
+  body: services.services.filter(s => s.visible).map(s => item(s.title, s.subtitle)).join(''),
+ }
+ const journey = journeys.journeys.find(j => j.status === 'published' && journeyPath(j.slug) === path)
+ if (journey) return {
+  heading: journey.title,
+  body: paragraph(journey.body) + '<ul>' + journey.experience.items.map(i => '<li>' + escape(i.title) + '</li>').join('') + '</ul>',
+ }
+}
+
+// Keep this in noscript so a slow bundle never flashes a second layout.
+function fallback(path, page, locale, translate) {
+ const content = locale.code === 'en' ? englishContent(path) : null
  const nav = [
-  ['/', 'Home'], ['/journeys', 'Journeys'], ['/traveler/services', 'Services'],
-  ['/traveler/about', 'About'], ['/traveler/contact', 'Contact Us'], ['/guide', 'Become a Guide'],
+  ['/', 'Home'], ['/journeys', 'Journeys'], ...JOURNEY_LINKS,
+  ['/traveler/services', 'Private Travel Services'], ['/traveler/about', 'About Lumichan'],
+  ['/traveler/contact', 'Contact Us'], ['/guide', 'Become a Guide'],
  ]
  const links = nav.map(([path, label]) =>
   `<a href="${canonicalPath(path,locale.code)}">${escape(translate(label))}</a>`
  ).join(' · ')
  return `<noscript><main style="max-width:48rem;margin:8vh auto;padding:1.5rem">
   <strong>${escape(SITE.businessName)}</strong>
-  <h1>${escape(page.title)}</h1>
+  <h1>${escape(content?.heading || page.title)}</h1>
   <p>${escape(page.description)}</p>
+  ${content?.body || ''}
   <nav>${links}</nav>
  </main></noscript>`
 }
@@ -67,7 +98,7 @@ export async function writeSeoPages(root,staging){
    const html = template.replace('<html lang="en"', '<html lang="' + locale.html + '"')
      .replace(/<title>[\s\S]*?<\/title>/, () => '<title>' + escape(page.title) + '</title>')
      .replace('</head>', () => head + '\n</head>')
-     .replace('<div id="root"></div>', () => '<div id="root">' + fallback(page,locale,translate) + '</div>')
+     .replace('<div id="root"></div>', () => '<div id="root">' + fallback(path,page,locale,translate) + '</div>')
    const directory=resolve(root,localized.replace(/^\//,''));await mkdir(directory,{recursive:true});await writeFile(resolve(directory,'index.html'),html)
   }
   // Keep old static entrances usable even before the Nginx 301 snippet is installed.

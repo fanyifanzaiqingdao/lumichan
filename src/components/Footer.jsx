@@ -2,6 +2,7 @@ import { publicContent } from '../lib/publicContent.js'
 import { t } from '../i18n/runtime.js'
 import { useEffect, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
+import { JOURNEY_LINKS } from '../i18n/seo.js'
 import { SITE } from '../config/site.js'
 import BrandLogo from './BrandLogo.jsx'
 import './Footer.css'
@@ -58,7 +59,7 @@ export default function Footer({ dark = false }) {
 
         <div>
           <h3>{t("Company")}</h3>
-          <Link to="/traveler/about">{t("About Us")}</Link>
+          <Link to="/traveler/about">{t("About Lumichan")}</Link>
           <Link to="/traveler/contact">{t("Contact Us")}</Link>
           <Link to="/guide">{t("Become a Guide")}</Link>
           <Link to="/traveler/careers">{t("Careers")}</Link>
@@ -74,8 +75,8 @@ export default function Footer({ dark = false }) {
         <div>
           <h3>{t("Explore")}</h3>
           <Link to="/journeys">{t("Journeys")}</Link>
-          <Link to="/traveler/services">{t("Services")}</Link>
-
+          {JOURNEY_LINKS.map(([path, label]) => <Link key={path} to={path}>{t(label)}</Link>)}
+          <Link to="/traveler/services">{t("Private Travel Services")}</Link>
         </div>
       </div>
       <div className="section site-footer__contact-row"><div className="footer-socials">{SOCIALS.map(({ label, url, Icon }) => <a key={label} href={url} className="footer-social" target="_blank" rel="noopener noreferrer" aria-label={t(label)}><Icon /></a>)}</div><address>{t(contact.contactAddress && !contact.contactAddress.includes('Annex of Tianfu Avenue') ? contact.contactAddress : SITE.address)}</address></div>

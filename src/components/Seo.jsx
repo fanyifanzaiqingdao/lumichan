@@ -44,8 +44,8 @@ export default function Seo() {
     const journey = journeys?.find(item => item.slug === pathname.split('/')[2])
     const published = PUBLIC_PATHS.includes(pathname) && (!journeys || !!journey)
     // Older CMS responses may arrive briefly during a rolling release.
-    const cms = home?.seoRevision ? home.seo
-      : journey && content.page.seoRevision ? { title: journey.seoTitle, description: journey.seoDescription } : null
+    const cms = home?.seoRevision >= 2 ? home.seo
+      : journey && content.page.seoRevision >= 2 ? { title: journey.seoTitle, description: journey.seoDescription } : null
     const page = pageSeo(pathname, language, t, cms)
     const url = SITE.siteUrl + canonicalPath(pathname, language)
     const indexable = published && import.meta.env.MODE === 'production' && SITE.indexHosts.includes(window.location.hostname)

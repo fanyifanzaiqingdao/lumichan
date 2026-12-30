@@ -55,6 +55,17 @@ $legacySeo['seo']['title'] = 'Lumichan — Private Journeys in China & Western S
 $legacySeo['seo']['description'] = 'Editor description';
 $migratedSeo = homepage_upgrade($legacySeo);
 expect_valid($migratedSeo['seo']['title'] === $homepage['seo']['title'] && $migratedSeo['seo']['description'] === 'Editor description', 'upgrade legacy SEO without overwriting editor content');
+$previous = $homepage;
+$previous['seoRevision'] = 1;
+$previous['seo'] = [
+    'title' => 'Private China Tours & Tailor-Made Travel | Lumichan',
+    'description' => 'Plan a private China tour with Lumichan Travel. Our Chengdu team designs tailor-made China travel around local food, living traditions and the Sichuan highlands.',
+];
+expect_valid(homepage_upgrade($previous)['seo'] === $homepage['seo'], 'Upgrade both previous home defaults');
+$previous['seo']['title'] = 'Editor title';
+$migratedSeo = homepage_upgrade($previous);
+expect_valid($migratedSeo['seo']['title'] === 'Editor title' && $migratedSeo['seoRevision'] === 2, 'Preserve custom homepage SEO on revision 2');
+expect_valid(homepage_upgrade($migratedSeo)['seo'] === $migratedSeo['seo'], 'Home SEO upgrade is idempotent');
 $inventory = translations_page_strings([
     'homepage' => $homepage,
     'services-page' => ['modules' => [['id'=>'idea', 'title'=>'Old'], ['id'=>'services', 'title'=>'Current']]],

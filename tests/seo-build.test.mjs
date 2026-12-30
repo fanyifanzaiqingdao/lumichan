@@ -1,5 +1,6 @@
 import { SITE } from '../src/config/site.js'
 import { SEO_ROUTES } from '../src/i18n/seo.js'
+import handoff from './fixtures/seo-pages-v1.1.json' with { type: 'json' }
 import {LOCALES} from '../src/i18n/locales.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -47,12 +48,63 @@ test('built HTML has the correct language and canonical before JavaScript',async
  await assert.rejects(access('dist/api/data/translations.live.json'))
 })
 
-test('six search intents, sharing previews, CMS seeds and all locale pages agree', async () => {
+test('V1.1 titles, descriptions, canonical URLs, rich navigation and page schema match the handoff', async () => {
+  assert.equal(handoff.pages.length, 6)
+  const icon = await readFile('dist/favicon.png')
+  assert.ok(icon.readUInt32BE(16) >= 48)
+  assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20))
+  const escaped = value => value.replaceAll('&', '&amp;')
+  for (const root of ['dist', 'dist-dev']) for (const expected of handoff.pages) {
+    const html = await readFile(root + expected.path + 'index.html', 'utf8')
+    const single = pattern => assert.equal(html.match(pattern)?.length, 1, root + expected.path + ' ' + pattern)
+    single(/<title>/g)
+    single(/<link rel="canonical"/g)
+    single(/<link rel="icon"/g)
+    single(/<script type="application\/ld\+json"/g)
+    single(/<h1>/g)
+    assert.ok(html.includes('<title>' + escaped(expected.title) + '</title>'))
+    assert.ok(html.includes('rel="canonical" href="' + expected.canonical + '"'))
+    assert.ok(html.includes('rel="icon" type="image/png" href="/favicon.png"'))
+    assert.doesNotMatch(html, /name="keywords"|targetSitelinkLabel|previewSnippet/)
+    for (const [attr, key, value] of [
+      ['name', 'description', expected.description],
+      ['property', 'og:site_name', handoff.siteName],
+      ['property', 'og:url', expected.canonical],
+      ['property', 'og:title', expected.title],
+      ['property', 'og:description', expected.description],
+      ['name', 'twitter:title', expected.title],
+      ['name', 'twitter:description', expected.description],
+    ]) {
+      const tag = '<meta ' + attr + '="' + key + '"'
+      assert.equal(html.split(tag).length, 2, key)
+      assert.ok(html.includes(tag + ' content="' + escaped(value) + '"'), key)
+    }
+    const graph = JSON.parse(html.match(/id="lumichan-brand">(.+?)<\/script>/)[1])['@graph']
+    for (const type of ['WebSite', 'Organization', 'WebPage']) assert.equal(graph.filter(n => n['@type'] === type).length, 1)
+    const page = graph.find(n => n['@type'] === 'WebPage')
+    const site = graph.find(n => n['@type'] === 'WebSite')
+    const org = graph.find(n => n['@type'] === 'Organization')
+    assert.deepEqual([page.name, page.description, page.url], [expected.title, expected.description, expected.canonical])
+    assert.equal(site.publisher['@id'], org['@id'])
+    assert.equal(page.isPartOf['@id'], site['@id'])
+    assert.equal(site['@id'], handoff.baseUrl + '/#website')
+    assert.equal(org['@id'], handoff.baseUrl + '/#organization')
+    await access(root + new URL(org.logo).pathname)
+    const main = html.match(/<noscript><main[^>]*>([\s\S]+?)<\/main>/)[1]
+    assert.ok(main.split('<p>').length >= 3, expected.path)
+    for (const entry of handoff.pages.filter(p => p.targetSitelinkLabel)) {
+      assert.ok(main.includes('<a href="' + entry.path + '">' + escaped(entry.targetSitelinkLabel) + '</a>'), entry.path)
+    }
+  }
+})
+
+test('sharing previews, CMS seeds and all locale pages agree', async () => {
   const journeys = JSON.parse(await readFile('public/api/data/journeys.json','utf8')).journeys
   const homepage = JSON.parse(await readFile('public/api/data/homepage.json','utf8'))
-  const targeted = PUBLIC_PATHS.filter(path => SEO_ROUTES[path].keywords)
-  assert.equal(targeted.length, 6)
-  assert.equal(SEO_ROUTES['/'].title, 'Private China Tours & Tailor-Made Travel | Lumichan')
+  const targeted = handoff.pages.map(p => p.path.replace(/\/$/, '') || '/')
+  assert.ok(!targeted.includes('/journeys') && PUBLIC_PATHS.includes('/journeys'))
+  assert.equal(homepage.seoRevision, 2)
+  assert.equal(JSON.parse(await readFile('public/api/data/journeys.json','utf8')).seoRevision, 2)
   assert.equal(homepage.footer.email, SITE.contactEmail)
   assert.equal(homepage.seo.title, SEO_ROUTES['/'].title)
   assert.equal(homepage.seo.description, SEO_ROUTES['/'].description)
@@ -87,11 +139,13 @@ test('six search intents, sharing previews, CMS seeds and all locale pages agree
       assert.equal(html.match(/name="twitter:title" content="([^"]+)"/)[1], title)
       assert.ok(!html.includes('name="robots" content="noindex'))
       await access('dist' + new URL(page.image).pathname)
-      if (locale.code === 'en' && targeted.includes(path)) {
+      if (locale.code === 'en' && SEO_ROUTES[path].keywords) {
         assert.ok(html.includes('name="keywords" content="' + SEO_ROUTES[path].keywords + '"'))
-        assert.equal(page.name, SEO_ROUTES[path].title)
       } else assert.ok(!html.includes('name="keywords"'))
-      if (locale.code !== 'en' && targeted.includes(path)) {
+      if (locale.code === 'en') {
+        assert.equal(page.name, SEO_ROUTES[path].title)
+        assert.equal(page.description, SEO_ROUTES[path].description)
+      } else if (targeted.includes(path) || path === '/traveler/services/educational-tours') {
         assert.notEqual(page.name, SEO_ROUTES[path].title)
         assert.notEqual(page.description, SEO_ROUTES[path].description)
       }
