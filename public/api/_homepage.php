@@ -160,10 +160,10 @@ function homepage_upgrade(array $homepage): array
     $homepage['legalIdentity'] ??= $seed['legalIdentity'];
     $homepage = sample_copy_upgrade($homepage, 'homepage');
     if (($homepage['seoRevision'] ?? 0) < $seed['seoRevision']) {
-        if (in_array($homepage['seo']['title'] ?? '', ['', 'Lumichan — Private Journeys in China & Western Sichuan', 'Lumichan | Private China Tours & Cultural Journeys'], true)) {
+        if (in_array($homepage['seo']['title'] ?? '', ['', 'Lumichan — Private Journeys in China & Western Sichuan', 'Lumichan | Private China Tours & Cultural Journeys', 'Private China Tours & Tailor-Made Travel | Lumichan'], true)) {
             $homepage['seo']['title'] = $seed['seo']['title'];
         }
-        if (in_array($homepage['seo']['description'] ?? '', ['', 'Plan private journeys in China and Western Sichuan with local knowledge, clear planning and support tailored to your way of traveling.'], true)) {
+        if (in_array($homepage['seo']['description'] ?? '', ['', 'Plan private journeys in China and Western Sichuan with local knowledge, clear planning and support tailored to your way of traveling.', 'Plan a private China tour with Lumichan Travel. Our Chengdu team designs tailor-made China travel around local food, living traditions and the Sichuan highlands.'], true)) {
             $homepage['seo']['description'] = $seed['seo']['description'];
         }
         $homepage['seoRevision'] = $seed['seoRevision'];

@@ -1,5 +1,5 @@
 {
-  "seoRevision": 1,
+  "seoRevision": 2,
   "schemaVersion": 1,
   "landing": {
     "title": "Find Your Journey",
@@ -161,8 +161,8 @@
       "eyebrow": "CITY LIFE & LOCAL EXPERIENCES",
       "subtitle": "",
       "body": "Discover the character of Chengdu, Chongqing and their surroundings through pandas, teahouses, local food, vibrant neighborhoods and iconic regional highlights.",
-      "seoTitle": "Chengdu Private Tours & Local Experiences | Lumichan",
-      "seoDescription": "Explore Chengdu with a private guide. Pair a panda visit with a neighborhood teahouse, local food and Sichuan opera, or continue to Chongqing.",
+      "seoTitle": "Chengdu City Discovery | Private Chengdu Tours | Lumichan",
+      "seoDescription": "Explore Chengdu with a private guide, from giant pandas and Sichuan cuisine to traditional teahouses, historic streets and local life.",
       "status": "published",
       "inquiryJourneyId": "cultural-gateway",
       "hero": {
@@ -655,8 +655,8 @@
       "eyebrow": "SCENIC ROADS & HIGHLANDS",
       "subtitle": "",
       "body": "Journey through dramatic mountain valleys, open grasslands and Kham Tibetan cultural landscapes, with the freedom to explore at your own pace.",
-      "seoTitle": "Western Sichuan Road Trip | Sichuan Private Tours | Lumichan",
-      "seoDescription": "Start your Western Sichuan road trip in Chengdu. Choose your pace through mountain valleys, Tibetan villages and the grasslands of Tagong with a private driver.",
+      "seoTitle": "Western Sichuan Road Trip | Private Sichuan Tours | Lumichan",
+      "seoDescription": "Discover Western Sichuan with a private driver. Explore mountain valleys, Tibetan villages and the grasslands of Tagong at your own pace.",
       "status": "published",
       "inquiryJourneyId": "western-sichuan-private-road-trip",
       "hero": {
@@ -1236,8 +1236,8 @@
         ],
         "primaryLabel": "Start planning my journey"
       },
-      "seoTitle": "China Cultural Tours & Heritage Experiences | Lumichan",
-      "seoDescription": "Find authentic China experiences in Sichuan. Explore Daoist temples, learn bamboo weaving, visit a Chinese herbal pharmacy or trace your family roots."
+      "seoTitle": "China Cultural Tours & Heritage Journeys | Lumichan",
+      "seoDescription": "Discover China's living traditions through Daoist culture, traditional crafts, Chinese medicine and personalized family heritage journeys."
     }
   ],
   "sampleCopyRevision": "2026-11-24"

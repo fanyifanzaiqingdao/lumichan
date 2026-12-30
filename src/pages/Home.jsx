@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageProvider.jsx'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from '../i18n/router.jsx'
 import { homeGalleryPhoto } from '../lib/galleryPhotos.js'
+import { journeyPath } from '../lib/journeys.js'
 import SoftImage from '../components/SoftImage.jsx'
 import HomeReviewCard from '../components/HomeReviewCard.jsx'
 import HomePlanningCard from '../components/HomePlanningCard.jsx'
@@ -126,13 +127,17 @@ export default function Home() {
                   {journey.showHomepagePrice === true && journeyPriceBadge(journey) && <span>{t(journeyPriceBadge(journey))}</span>}
                 </div>
                 <div className="journey-card__body">
-                  <h3 className="font-serif">{t(journey.title)}</h3>
+                  <h3 className="font-serif">
+                    <Link to={journeyPath(journey.slug)} onClick={() => track('journey_view', { journey_slug: journey.slug, placeholder: false })}>
+                      {t(journey.title)}
+                      <span className="home-journey-arrow" aria-hidden="true">↗</span>
+                    </Link>
+                  </h3>
                   <p>{t(journey.summary)}</p>
                   <div className="journey-card__tags">{safeList(journey.tags, []).map((tag, i) => <span key={tag}>{journey.slug === 'deep-cultural-journey' && i > 0 && '· '}{t(tag)}</span>)}</div>
                   {journey.showHomepagePrice === true && journey.priceApproved && journey.price && journey.groupBasis && !/\[|placeholder|RMB\s*[—-]/i.test(`${journey.price} ${journey.groupBasis}`) ? (
                     <div className="journey-card__price"><strong>{t(journey.price)}</strong><small>{t(journey.groupBasis)}</small></div>
                   ) : null}
-                  <Link to={`/journeys/${journey.slug === 'chengdu-cultural-gateway' ? 'cultural-gateway' : journey.slug}`} className="home-journey-arrow" aria-label={`${t("View journey")} — ${t(journey.title)}`} onClick={() => track('journey_view', { journey_slug: journey.slug, placeholder: false })}><span aria-hidden="true">↗</span></Link>
                 </div>
               </article>
             ))}

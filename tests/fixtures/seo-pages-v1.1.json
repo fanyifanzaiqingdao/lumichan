@@ -1,0 +1,69 @@
+{
+  "version": "1.1",
+  "siteName": "Lumichan",
+  "alternateName": "Lumichan Travel",
+  "baseUrl": "https://www.lumichantravel.com",
+  "note": "SEO configuration handoff; targetSitelinkLabel and previewSnippet are editorial preferences, not Google Sitelinks schema fields. Do not publish this configuration as JSON-LD. Google decides actual Sitelinks and snippets.",
+  "pages": [
+    {
+      "key": "home",
+      "page": "Homepage",
+      "path": "/",
+      "targetSitelinkLabel": null,
+      "title": "Lumichan Travel | Private China Tours & Tailor-Made Journeys",
+      "description": "Explore China with Lumichan, a Chengdu-based team offering tailor-made private tours, Western Sichuan road trips and local cultural experiences.",
+      "previewSnippet": null,
+      "canonical": "https://www.lumichantravel.com/"
+    },
+    {
+      "key": "western-sichuan",
+      "page": "Western Sichuan Road Trip",
+      "path": "/journeys/western-sichuan-private-road-trip/",
+      "targetSitelinkLabel": "Western Sichuan Road Trip",
+      "title": "Western Sichuan Road Trip | Private Sichuan Tours | Lumichan",
+      "description": "Discover Western Sichuan with a private driver. Explore mountain valleys, Tibetan villages and the grasslands of Tagong at your own pace.",
+      "previewSnippet": "Explore snow-capped mountains, Tibetan villages and grasslands at your own pace.",
+      "canonical": "https://www.lumichantravel.com/journeys/western-sichuan-private-road-trip/"
+    },
+    {
+      "key": "city-discovery",
+      "page": "City Discovery",
+      "path": "/journeys/cultural-gateway/",
+      "targetSitelinkLabel": "Chengdu City Discovery",
+      "title": "Chengdu City Discovery | Private Chengdu Tours | Lumichan",
+      "description": "Explore Chengdu with a private guide, from giant pandas and Sichuan cuisine to traditional teahouses, historic streets and local life.",
+      "previewSnippet": "Discover pandas, local cuisine, traditional teahouses and authentic city life.",
+      "canonical": "https://www.lumichantravel.com/journeys/cultural-gateway/"
+    },
+    {
+      "key": "heritage-journey",
+      "page": "Heritage Journey",
+      "path": "/journeys/deep-cultural-journey/",
+      "targetSitelinkLabel": "China Cultural & Heritage Journeys",
+      "title": "China Cultural Tours & Heritage Journeys | Lumichan",
+      "description": "Discover China's living traditions through Daoist culture, traditional crafts, Chinese medicine and personalized family heritage journeys.",
+      "previewSnippet": "Explore living traditions, Daoist culture, traditional crafts and family roots.",
+      "canonical": "https://www.lumichantravel.com/journeys/deep-cultural-journey/"
+    },
+    {
+      "key": "services",
+      "page": "Services",
+      "path": "/traveler/services/",
+      "targetSitelinkLabel": "Private Travel Services",
+      "title": "Private China Travel Services & Trip Planning | Lumichan",
+      "description": "Travel your way with personalized itinerary planning, local support, private vehicles, English-speaking guides and tailored cultural journeys.",
+      "previewSnippet": "Choose from personalized travel planning, private road trips and fully tailored journeys.",
+      "canonical": "https://www.lumichantravel.com/traveler/services/"
+    },
+    {
+      "key": "about",
+      "page": "About Us",
+      "path": "/traveler/about/",
+      "targetSitelinkLabel": "About Lumichan",
+      "title": "About Lumichan | Your Local China Travel Experts",
+      "description": "Meet Lumichan, a Chengdu-based travel team connecting travelers with China's landscapes, living traditions and local communities through private journeys.",
+      "previewSnippet": "Meet our Chengdu-based team and discover our approach to deeper, more personal travel in China.",
+      "canonical": "https://www.lumichantravel.com/traveler/about/"
+    }
+  ]
+}

@@ -460,7 +460,8 @@
 
 /* Sample card markers and compact journey navigation. */
 .page .home.home--v22 .home-why__number{font:400 10px/1.6 var(--font-sans);color:#d2a487;letter-spacing:.12em}
-.page .home.home--v22 .home-journey-arrow{position:absolute;right:0;bottom:3px;width:32px;height:32px;border:1px solid #fffa;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none}
+.page .home.home--v22 .home-journey-arrow{position:absolute;right:0;bottom:3px;width:32px;height:32px;border:1px solid #fffa;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font:400 16px/1 var(--font-sans);letter-spacing:normal}
+.page .home.home--v22 .journey-card h3 a:is(:hover,:focus-visible) .home-journey-arrow{background:#ffffff26}
 .page .home.home--v22 .journey-card:first-child .home-journey-arrow{width:40px;height:40px}
 .page .home.home--v22 .journey-card__body>p{padding-right:48px}
 
